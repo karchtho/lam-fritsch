@@ -1,5 +1,5 @@
 <?php
-require_once './assets/php/connexion_bdd.php';
+require_once './assets/php/connexion_bdd.php'; 
 
 // Fetch all plats
 $stmt = $pdo->query("SELECT * FROM carte WHERE visible = 1 ORDER BY categorie, ordre, nom");
