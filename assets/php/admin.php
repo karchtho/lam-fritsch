@@ -5,8 +5,8 @@ require_once("./admin_session.php");
 // Connexion à la bdd
 require_once("./connexion_bdd.php");
 
-require_once("../partials/header.php");
-require_once("../partials/footer.php");
+require_once("./partials/header.php");
+require_once("./partials/footer.php");
 
 // Récupérer les entrées et plats existants
 try {
@@ -170,7 +170,7 @@ try {
   </main>
     <script src="../js/cats.js"></script>
     <script src="../js/global.js"></script>
-    <script src="../js/partials.js"></script>
+    <!-- <script src="../js/partials.js"></script> -->
     <script src="../js/admin-pdj.js"></script>
     <script src="../js/admin-suggestions.js"></script>
     <script src="../js/admin-carte.js"></script>
