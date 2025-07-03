@@ -234,9 +234,10 @@ document.addEventListener('DOMContentLoaded', function() {
         hidden.name = 'description_ids[]';
         hidden.value = '';
 
+        const div = document.querySelector(".description-text-area")
         // Insère avant le bouton "+"
-        form.insertBefore(textarea, addBtn);
-        form.insertBefore(hidden, addBtn);
+        div.appendChild(textarea);
+        div.appendChild(hidden);
 
         // Optionnel : auto-focus
         textarea.focus();

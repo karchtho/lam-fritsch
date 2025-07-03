@@ -2,6 +2,20 @@
 CREATE DATABASE IF NOT EXISTS restaurant CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE restaurant;
 
+-- drop table if exists entrees;
+
+-- drop table if exists plats;
+
+-- drop table if exists menus_du_jour;
+
+-- drop table if exists contact_messages;
+
+drop table if exists suggestions;
+
+drop table if exists carte_descriptions;
+
+drop table if exists carte;
+
 -- Table des admins
 CREATE TABLE IF NOT EXISTS admins (
   id INT PRIMARY KEY AUTO_INCREMENT,
@@ -54,10 +68,6 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   subscribeNews BOOLEAN
 );
 
-drop table if exists carte_descriptions;
-
-drop table if exists carte;
-
 CREATE TABLE IF NOT EXISTS carte (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nom VARCHAR(255) NOT NULL UNIQUE,
@@ -77,7 +87,7 @@ CREATE TABLE IF NOT EXISTS carte_descriptions (
 );
 
 
-INSERT INTO carte (nom, categorie, prix, ordre, visible)
+INSERT INTO carte (nom, categorie, ordre, prix,  visible)
 VALUES
   ('Saumon fumé par nos soins', 'plats', 0, 13.50, 1),
   ('Kaesknepfle à la crème', 'plats', 1, 16.00, 1),
@@ -119,4 +129,11 @@ VALUES
   ((SELECT id FROM carte WHERE nom='Champignons gratinée'), 'Crème, oignons, lardons, champignons, emmental'),
   ((SELECT id FROM carte WHERE nom='Munster'), 'Crème, oignons, lardons, munster'),
   ((SELECT id FROM carte WHERE nom='Pommes'), 'Canelle, flambée au calvados')
+;
+
+INSERT INTO suggestions (nom, prix, visible) 
+VALUES 
+  ("Véritable rosbeef à l'alsacienne", 18.50 , 0),
+  ("Camembert frit, pommes de terre sautées, salade", 16.50 , 0),
+  ("Hampe de bœuf à l'échalotte, frites 'fait-maison'", 16.50 , 0)
 ;

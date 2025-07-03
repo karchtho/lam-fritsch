@@ -409,53 +409,11 @@ input.input-success {
   transform: translate(-50%, -50%) scale(1);
   transition: all 0.5 ease-in;
 }
-/* 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 1.5rem;
+
+.carte-form {
+  border-bottom: 1px solid var(--bleu-fritsch);
+  padding: 16px;
 }
-
-th, td {
-  padding: 8px;
-  border: 1px solid #ccc;
-  text-align: left;
-} */
-
-/* @media (max-width: 1024px) {
-  table,
-  thead,
-  tbody,
-  th,
-  td,
-  tr {
-    display: block;
-  }
-
-  thead {
-    display: none;
-  }
-
-  tr {
-    margin-bottom: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 8px;
-  }
-
-  td {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px;
-    border: none;
-    border-bottom: 1px solid #eee;
-  }
-
-  td::before {
-    content: attr(data-label);
-    font-weight: bold;
-  }
-} */
 
 .carte-form textarea,
 .carte-form input,
@@ -466,6 +424,63 @@ th, td {
   margin-left: 4px;
 }
 
-.carte table {
-  padding: 8px;
+
+.description-text-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
+
+
+.carte {
+  background-color: rgb(248, 250, 252);
+  border: 10px;
+}
+
+/* Conteneur global des lignes (en-têtes + lignes de formulaire) */
+.carte-ligne, .carte-form {
+    display: flex;
+    align-items: flex-start; /* aligne en haut */
+    gap: 8px;
+    padding: 6px 0;
+    width: 100%;
+    border-bottom: 1px solid #ddd; /* fine séparation pour lisibilité */
+}
+
+/* En-têtes : mise en valeur */
+.carte-ligne.entetes {
+    display: flex;
+    gap: 8px;
+    background-color: #f8f8f8;
+    font-weight: bold;
+    padding: 8px 0;
+    border-bottom: 2px solid #bbb;
+}
+
+/* Colonnes individuelles */
+.colonne,
+.colonne-description {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1; /* prend l'espace dispo également */
+    min-width: 100px; /* évite les colonnes trop petites */
+}
+
+/* Description textarea groupée */
+.description-text-area {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Inputs généraux */
+/* .gestion-input {
+    padding: 4px 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical; 
+} */
+
