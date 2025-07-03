@@ -5,6 +5,9 @@ require_once("./admin_session.php");
 // Connexion à la bdd
 require_once("./connexion_bdd.php");
 
+require_once("../partials/header.php");
+require_once("../partials/footer.php");
+
 // Récupérer les entrées et plats existants
 try {
   $entrees = $pdo->query("SELECT id, nom FROM entrees ORDER BY nom")->fetchAll();
