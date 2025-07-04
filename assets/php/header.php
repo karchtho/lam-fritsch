@@ -1,7 +1,7 @@
 <header role="banner">
   <a class="logo-desktop-top-wrapper" href="/lami-fritsch-version-backend/index.html">
     <span class="sr-only">Retour à l'accueil</span>
-    <img src="/lami-fritsch-version-backend/assets/img/svg/logo-horizontal-grand.svg" alt="Logo du restaurant L'ami Fritsch">
+    <img src="../img/svg/logo-horizontal-grand.svg" alt="Logo du restaurant L'ami Fritsch">
   </a>
   <a class="logo-mobile-top-wrapper" href="index.html">
     <span class="sr-only">Retour à l'accueil</span>
@@ -12,9 +12,9 @@
   <div id="burger-overlap" class="burger-overlap" aria-label="Menu mobile">
     <nav class="liens" role="navigation" aria-label="Menu mobile">
       <ul>
-        <li><a href="/lami-fritsch-version-backend/carte-et-menus.php">Carte et menus</a></li>
-        <li><a href="/lami-fritsch-version-backend/reservations.html">Réservations</a></li>
-        <li><a href="/lami-fritsch-version-backend/contact.html">Groupe</a></li>
+        <li><a href="/carte-et-menus.php">Carte et menus</a></li>
+        <li><a href="/reservations.html">Réservations</a></li>
+        <li><a href="/contact.html">Groupe</a></li>
         <li class="mobile-only"><a href="/lami-fritsch-version-backend/mentions-legales.html">Mentions légales</a></li>
         <li class="mobile-only"><a href="/lami-fritsch-version-backend/protections-donees.html">Protections des données</a></li>
       </ul>
