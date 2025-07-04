@@ -1,14 +1,16 @@
 -- Création de la base de données (optionnel)
+drop database restaurant;
+
 CREATE DATABASE IF NOT EXISTS restaurant CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE restaurant;
 
--- drop table if exists entrees;
+drop table if exists entrees;
 
--- drop table if exists plats;
+drop table if exists plats;
 
--- drop table if exists menus_du_jour;
+drop table if exists menus_du_jour;
 
--- drop table if exists contact_messages;
+drop table if exists contact_messages;
 
 drop table if exists suggestions;
 
@@ -92,12 +94,12 @@ VALUES
   ('Saumon fumé par nos soins', 'plats', 0, 13.50, 1),
   ('Kaesknepfle à la crème', 'plats', 1, 16.00, 1),
   ('Kaesknepfle à la paysanne', 'plats', 2, 16.90, 1),
-  ('Joues de porc braisées au pinot noir', 3, 'plats', 16.50, 1),
+  ('Joues de porc braisées au pinot noir', 'plats', 3,  16.50, 1),
   ('Waedele braisé à la bière', 'plats', 4, 18.90, 1),
-  ('Rognons de veaux à la moutarde', 5, 'plats', 19.90, 1),
+  ('Rognons de veaux à la moutarde','plats', 5,  19.90, 1),
   ('Bouchées à la reine', 'plats', 6, 18.50, 1),
   ('Cordon bleu de veau', 'plats', 7, 22.00, 1),
-  ('Cordon bleu de veau munster', 8, 'plats', 24.00, 1),
+  ('Cordon bleu de veau munster', 'plats', 8, 24.00, 1),
   ('Bibeleskaes maison', 'plats', 9, 22.00, 1),
 
   ('Tradition', 'tartes_flambees', 1, 9.50, 1),
@@ -108,9 +110,9 @@ VALUES
   ('Pommes', 'tartes_flambees', 6, 12.00, 1),
 
   ('Tarte du moment', 'desserts', 1, 5.20, 1),
-  ('Crème brulée à la fève de tonka', 2, 'desserts', 6.10, 1),
+  ('Crème brulée à la fève de tonka', 'desserts', 2,  6.10, 1),
   ('Vacherin glacé', 'desserts', 3, 6.80, 1),
-  ('Kougelhopf glacé maison au kirsch', 4, 'desserts', 6.50, 1)
+  ('Kougelhopf glacé maison au kirsch', 'desserts', 4, 6.50, 1)
 ;
 
 INSERT INTO carte_descriptions (carte_id, description)

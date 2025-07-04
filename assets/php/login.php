@@ -52,7 +52,6 @@ try {
   </form>
   </main>
   <script src="../js/partials.js"></script>
-      <script src="../js/global.js"></script>
-    <script src="../js/partials.js"></script>
+  <script src="../js/global.js"></script>
 </body>
 </html>
