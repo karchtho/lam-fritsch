@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS admins (
 );
 
 -- Ajout d'un admin par défaut (remplace le hash par le tien)
--- INSERT INTO admins (username, password) VALUES ('admin', 'COLLE_TON_HASH_ICI');
+INSERT INTO admins (username, password) VALUES ('admin', '1234');
 
 -- Table des entrées
 CREATE TABLE IF NOT EXISTS entrees (
