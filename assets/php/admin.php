@@ -10,7 +10,6 @@ require_once("./admin_session.php");
 require_once("./connexion_bdd.php");
 
 require_once("./header.php");
-require_once("./footer.php");
 
 // Récupérer les entrées et plats existants
 try {
@@ -169,9 +168,12 @@ try {
       <button class="cta" id="reload">Reload</button>
     </div>
 
-    
-    
   </main>
+  
+<?php
+  require_once("./footer.php");
+?>
+
     <script src="../js/cats.js"></script>
     <script src="../js/global.js"></script>
     <!-- <script src="../js/partials.js"></script> -->

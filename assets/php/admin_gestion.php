@@ -48,7 +48,7 @@ $pdo = null;
 </head>
 
 <body>
-  <?php // require_once("../partials/header.php"); ?>
+  <?php require_once("./partials/header.php"); ?>
 
   <div class="utilities">         
       <a class="cta" href="./admin.php">Retour</a>
@@ -280,7 +280,7 @@ $pdo = null;
   <script src="../js/admin-gestion-carte.js"></script>
 
   </main>
-  <?php //require_once("../partials/footer.php"); ?> 
+  <?php require_once("./partials/footer.php"); ?> 
 
 </body>
 </html>
