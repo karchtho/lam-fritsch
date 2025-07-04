@@ -42,6 +42,9 @@ try {
   <link rel="stylesheet" href="../css/admin-php.css">
 </head>
 <body>
+  
+   <?php require_once("./header.php"); ?>
+
   <main class="login-page">
   <h1>Connexion admin</h1>
   <?php if ($erreur): ?><p class="login-error"><?= htmlspecialchars($erreur) ?></p><?php endif; ?>
@@ -51,7 +54,10 @@ try {
     <input class="cta" type="submit" value="Se connecter">
   </form>
   </main>
-  <script src="../js/partials.js"></script>
+  <?php
+  require_once("./footer.php");
+?>
+  <!-- <script src="../js/partials.js"></script> -->
   <script src="../js/global.js"></script>
 </body>
 </html>

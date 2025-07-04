@@ -9,7 +9,7 @@ require_once("./admin_session.php");
 // Connexion à la bdd
 require_once("./connexion_bdd.php");
 
-require_once("./header.php");
+
 
 // Récupérer les entrées et plats existants
 try {
@@ -37,6 +37,8 @@ try {
   <link rel="stylesheet" href="../css/admin-php.css">
 </head>
 <body>
+
+ <?php require_once("./header.php"); ?>
 
   <div class="confirm-display">
     <p class="texte-confirm"></p>
@@ -170,9 +172,9 @@ try {
 
   </main>
   
-<?php
-  require_once("./footer.php");
-?>
+<?php require_once("./footer.php"); ?>
+
+  
 
     <script src="../js/cats.js"></script>
     <script src="../js/global.js"></script>
