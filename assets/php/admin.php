@@ -9,8 +9,8 @@ require_once("./admin_session.php");
 // Connexion à la bdd
 require_once("./connexion_bdd.php");
 
-require_once("./partials/header.php");
-require_once("./partials/footer.php");
+require_once("./header.php");
+require_once("./footer.php");
 
 // Récupérer les entrées et plats existants
 try {
