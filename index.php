@@ -16,7 +16,7 @@
 
   <body>
 
-    <!--------------------------- header ------------------------------>
+    <?php require_once("./includes/header.php") ?>
      
     <main class="index">
    
