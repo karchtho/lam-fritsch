@@ -101,7 +101,7 @@
     </main>
 
     <!--------------------- footer ------------------>
-  <?php require_once("./includes/header.php") ?>
+  <?php require_once("./includes/footer.php") ?>
 
     <!-- JavaScript -->
     <script src="./assets/js/global.js"></script>

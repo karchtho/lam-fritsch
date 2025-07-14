@@ -5,7 +5,7 @@
   </a>
   <a class="logo-mobile-top-wrapper" href="index.html">
     <span class="sr-only">Retour à l'accueil</span>
-    <img src="./assets/img/svg/logo-horizontal-petit.svg" alt="Logo du restaurant L'ami Fritsch">
+    <img src="/../assets/img/svg/logo-horizontal-petit.svg" alt="Logo du restaurant L'ami Fritsch">
   </a>
   <button id="burger" class="burger" aria-label="Ouvrir le menu principal"><span class="bar"></span></button>
 
@@ -36,11 +36,11 @@
     <div class="socials">
       <a class="pastille" target="_blank" href="https://www.instagram.com/lamifritsch/">
         <span class="sr-only">Suivez-nous sur Instagram</span>
-        <img src="/lami-fritsch-version-backend/assets/icons/instagram-brands.svg" alt="Logo Instagram">
+        <img src="/../assets/icons/instagram-brands.svg" alt="Logo Instagram">
       </a>
       <a class="pastille" target="_blank" href="https://www.facebook.com/Lamifritsch/">
         <span class="sr-only">Suivez-nous sur Facebook</span>
-        <img src="/lami-fritsch-version-backend/assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
+        <img src="/../assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
       </a>
     </div>
   </div>
