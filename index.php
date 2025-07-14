@@ -28,8 +28,8 @@
           <h2>Saveurs d’Alsace au cœur de votre assiette</h2>
           <p>Un cadre chaleureux, des plats généreux, et une équipe qui vous accueille comme à la maison.</p>
           <div class="call-to-action"> 
-            <a href="/reservations.html" class="cta" id="un">Réservez une table</a>
-            <a href="/carte-et-menus.php" class="cta" id="deux">Consulter la carte</a>
+            <a href="./pages/reservations.php" class="cta" id="un">Réservez une table</a>
+            <a href="./pages/carte-et-menus.php" class="cta" id="deux">Consulter la carte</a>
           </div> 
         </div>
         <img class="cigogne" src="./assets/img/svg/cigogne-blanche-seule-mirror.svg" alt="Cigogne du logo, en filigrane, et mirroir">
@@ -48,7 +48,7 @@
             Alsaciennes ainsi que des suggestions gourmandes et originales <strong>“fait-maison”</strong>et élaborées 
             avec des produits locaux.
           </p>
-          <a class="cta" href="carte-et-menus.php">Carte et menus</a>
+          <a class="cta" href="./pages/carte-et-menus.php">Carte et menus</a>
         </div>
       </section>
 
@@ -66,7 +66,7 @@
              Recusandae reiciendis id rerum omnis sapiente distinctio, 
             voluptatibus excepturi architecto quibusdam! Officia incidunt 
             provident perspiciatis asperiores deleniti voluptatem iste veniam nisi qui!</p>
-          <a class="cta" href="reservations.html">Réservations</a>
+          <a class="cta" href="./pages/reservations.html">Réservations</a>
         </div>
         <img class="img-mobile" src="./assets/img/index-tarte-flambée-730.jpg" alt="Photo d'une tarte flambée" loading="lazy">
         <img class="img-desktop"  src="./assets/img/index-tarte-flambée-1200.jpg" alt="Photo d'une tarte flambée" loading="lazy">
@@ -92,7 +92,7 @@
             blanditiis minus sit inventore officia enim, et molestiae 
             maiores amet vel deserunt ab illo autem nisi accusantium recusandae nemo?
           </p>
-          <a class="cta" href="contact.html">Groupes</a>
+          <a class="cta" href="./pages/contact.html">Groupes</a>
           <!-- <a href="./assets/php/admin.php" target="_blank" class="cta">Test php</a> -->
         </div>
 
@@ -101,12 +101,13 @@
     </main>
 
     <!--------------------- footer ------------------>
-
+  <?php require_once("./includes/header.php") ?>
 
     <!-- JavaScript -->
     <script src="./assets/js/global.js"></script>
-    <script src="./assets/js/partials.js"></script>
+    <!-- <script src="./assets/js/partials.js"></script> -->
   </body>
-</html>
+
+  </html>
 
 
