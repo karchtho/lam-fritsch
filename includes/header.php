@@ -1,13 +1,21 @@
 
+<?php
+// Trouver config.php quelle que soit la profondeur
+if (file_exists(__DIR__ . '/../config.php')) {
+    require_once __DIR__ . '/../config.php';
+} elseif (file_exists(__DIR__ . '/../../config.php')) {
+    require_once __DIR__ . '/../../config.php';
+} else {
+    die('Fichier de configuration introuvable !');
+} ?>
 <header role="banner">
   <a class="logo-desktop-top-wrapper" href="/lami-fritsch-version-backend/index.html">
     <span class="sr-only">Retour à l'accueil</span>
-    <php? require_once __DIR__ . '/../config/config.php'; ?>
     <img src="<?= BASE_URL ?>/assets/img/svg/logo-horizontal-grand.svg" alt="Logo du restaurant L'ami Fritsch">
   </a>
   <a class="logo-mobile-top-wrapper" href="index.html">
     <span class="sr-only">Retour à l'accueil</span>
-    <img src="/lami-fritsch-version-backend/assets/img/svg/logo-horizontal-petit.svg" alt="Logo du restaurant L'ami Fritsch">
+    <img src="./assets/img/svg/logo-horizontal-petit.svg" alt="Logo du restaurant L'ami Fritsch">
   </a>
   <button id="burger" class="burger" aria-label="Ouvrir le menu principal"><span class="bar"></span></button>
 
