@@ -1,19 +1,19 @@
 <header role="banner">
-  <a class="logo-desktop-top-wrapper" href="/lami-fritsch-version-backend/index.html">
+  <a class="logo-desktop-top-wrapper" href="/../index.php">
     <span class="sr-only">Retour à l'accueil</span>
-    <img src="/../assets/img/svg/logo-horizontal-grand.svg" alt="Logo du restaurant L'ami Fritsch">
+    <img src="/./../assets/img/svg/logo-horizontal-grand.svg" alt="Logo du restaurant L'ami Fritsch">
   </a>
-  <a class="logo-mobile-top-wrapper" href="index.html">
+  <a class="logo-mobile-top-wrapper" href="/../index.php">
     <span class="sr-only">Retour à l'accueil</span>
-    <img src="/../assets/img/svg/logo-horizontal-petit.svg" alt="Logo du restaurant L'ami Fritsch">
+    <img src="/./../assets/img/svg/logo-horizontal-petit.svg" alt="Logo du restaurant L'ami Fritsch">
   </a>
   <button id="burger" class="burger" aria-label="Ouvrir le menu principal"><span class="bar"></span></button>
 
   <div id="burger-overlap" class="burger-overlap" aria-label="Menu mobile">
     <nav class="liens" role="navigation" aria-label="Menu mobile">
       <ul>
-        <li><a href="./pages/carte-et-menus.php">Carte et menus</a></li>
-        <li><a href="./pages/reservations.php">Réservations</a></li>
+        <li><a href="/../pages/carte-et-menus.php">Carte et menus</a></li>
+        <li><a href="/../pages/reservations.php">Réservations</a></li>
         <li><a href="/contact.html">Groupe</a></li>
         <li class="mobile-only"><a href="/lami-fritsch-version-backend/mentions-legales.html">Mentions légales</a></li>
         <li class="mobile-only"><a href="/lami-fritsch-version-backend/protections-donees.html">Protections des données</a></li>
@@ -30,17 +30,17 @@
           Mail : <a href="mailto:lamifritsch@orange.fr">lamifritsch@orange.fr</a>
         </address>
       </div>
-      <a class="cta" href="./reservations.html">Réserver</a>
+      <a class="cta" href="/../reservations.html">Réserver</a>
     </div>
     <div class="dash"></div>
     <div class="socials">
       <a class="pastille" target="_blank" href="https://www.instagram.com/lamifritsch/">
         <span class="sr-only">Suivez-nous sur Instagram</span>
-        <img src="/../assets/icons/instagram-brands.svg" alt="Logo Instagram">
+        <img src="/./../assets/icons/instagram-brands.svg" alt="Logo Instagram">
       </a>
       <a class="pastille" target="_blank" href="https://www.facebook.com/Lamifritsch/">
         <span class="sr-only">Suivez-nous sur Facebook</span>
-        <img src="/../assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
+        <img src="/./../assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
       </a>
     </div>
   </div>

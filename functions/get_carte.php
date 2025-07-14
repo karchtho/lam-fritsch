@@ -8,7 +8,7 @@ if (empty($_SESSION['admin'])) {
 }
 
 // Connexion à la bdd
-require_once("./connexion_bdd.php");
+require_once("/../connexion_bdd.php");
 
 try{
 $carte = $pdo->query("SELECT id, nom, ordre prix, categorie FROM carte WHERE visible = 1 ORDER BY ordre")->fetchAll(PDO::FETCH_ASSOC);

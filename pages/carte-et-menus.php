@@ -3,7 +3,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require_once './assets/php/connexion_bdd.php'; 
+require_once '/../assets/php/connexion_bdd.php'; 
 
 // Fetch all plats
 $stmt = $pdo->query("SELECT * FROM carte WHERE visible = 1 ORDER BY categorie, ordre, nom");
@@ -30,10 +30,10 @@ foreach ($descs as $desc) {
     <meta name="description" content="Découvrez la carte, les plats du jour et les suggestions du restaurant L'ami Fritsch à Ettendorf. Spécialités alsaciennes, tartes flambées, fait maison">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/x-icon" href="./assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="./assets/css/styleguide.css">
-    <link rel="stylesheet" href="./assets/css/globals.css">
-    <link rel="stylesheet" href="./assets/css/carte-et-menus.css">
+    <link rel="icon" type="image/x-icon" href="/../assets/icons/Favicon.svg">
+    <link rel="stylesheet" href="/../assets/css/styleguide.css">
+    <link rel="stylesheet" href="/../assets/css/globals.css">
+    <link rel="stylesheet" href="/../assets/css/carte-et-menus.css">
   </head>
 
   <body>
@@ -226,14 +226,14 @@ foreach ($descs as $desc) {
     </main>
 
    <!-- footer -->
-    <script src="./assets/js/global.js"></script>
-    <script src="./assets/js/partials.js"></script>
-    <script src="./assets/js/pdj.js"></script>
-    <script src="./assets/js/pdj-php.js"></script>
-    <script src="./assets/js/suggestions-php.js"></script>
-    <!-- <script src="./assets/js/carte-php.js"></script> -->
-    <script src="./assets/js/intersectionobserver.js"></script>
-    <script src="./assets/js/filtres.js"></script>
+    <script src="/../assets/js/global.js"></script>
+    <script src="/../assets/js/partials.js"></script>
+    <script src="/../assets/js/pdj.js"></script>
+    <script src="/../assets/js/pdj-php.js"></script>
+    <script src="/../assets/js/suggestions-php.js"></script>
+    <!-- <script src="/../assets/js/carte-php.js"></script> -->
+    <script src="/../assets/js/intersectionobserver.js"></script>
+    <script src="/../assets/js/filtres.js"></script>
   </body>
 </html>
 

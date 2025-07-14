@@ -31,7 +31,7 @@ function handleCarteFormSubmit(e) {
 
   const formData = new FormData(form);
 
-  fetch("../php/admin_save_carte.php", {
+  fetch("./../php/admin_save_carte.php", {
       method: "POST",
       body: formData
   })
@@ -103,7 +103,7 @@ function handleCarteResponse(data, carteMessage, cartePlatInput, carteDescriptio
 let allCarte = [];
 
 function loadCarte() {
-  fetch("../php/admin_get_carte.php")
+  fetch("./../php/admin_get_carte.php")
     .then(response => response.json())
     .then(data => {
       allCarte = data;

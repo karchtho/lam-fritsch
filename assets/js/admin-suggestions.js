@@ -30,7 +30,7 @@ function handleFormSubmit(e) {
 
   const formData = new FormData(form);
 
-  fetch("../php/admin_save_suggestion.php", {
+  fetch("./../php/admin_save_suggestion.php", {
     method: "POST",
     body: formData
   })
@@ -99,7 +99,7 @@ function handleResponse(data, message, suggestionInput, prixInput) {
 let allSuggestions = [];
 
 function loadSuggestions() {
-  fetch('../php/admin_get_suggestions.php')
+  fetch('./../php/admin_get_suggestions.php')
     .then(res => res.json())
     .then(data => {
       allSuggestions = data;

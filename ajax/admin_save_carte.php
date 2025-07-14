@@ -13,7 +13,7 @@ if (empty($_SESSION["admin"])) {
     exit();
 }
 // Connexion à la BDD
-    require_once("./connexion_bdd.php");
+    require_once("/../connexion_bdd.php");
 
 try {
     if (

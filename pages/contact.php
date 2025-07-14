@@ -7,10 +7,10 @@
     <meta name="description" content="Contactez L'ami Fritsch pour organiser vos événements, réserver pour votre groupe.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/x-icon" href="./assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="./assets/css/styleguide.css">
-    <link rel="stylesheet" href="./assets/css/globals.css">
-    <link rel="stylesheet" href="./assets/css/contact.css">
+    <link rel="icon" type="image/x-icon" href="/../assets/icons/Favicon.svg">
+    <link rel="stylesheet" href="/../assets/css/styleguide.css">
+    <link rel="stylesheet" href="/../assets/css/globals.css">
+    <link rel="stylesheet" href="/../assets/css/contact.css">
 </head>
   <body>
 
@@ -47,20 +47,20 @@
 
       <section class="photo-grid">
         <div class="photo-container">
-          <img class="img-mobile un" src="./assets/img/contacts-party-490.jpg" alt="Photos de groupe avec buffet de desserts">
-          <img class="img-desktop un" src="./assets/img/contacts-party-1380.jpg" alt="Photos de groupe avec buffet de desserts">
+          <img class="img-mobile un" src="/../assets/img/contacts-party-490.jpg" alt="Photos de groupe avec buffet de desserts">
+          <img class="img-desktop un" src="/../assets/img/contacts-party-1380.jpg" alt="Photos de groupe avec buffet de desserts">
         </div>
         <div class="photo-container">
-          <img class="img-mobile deux" src="./assets/img/contacts-dressage-groupe-490.jpg" alt="Photo d'assiettes en cours de dressage, pour un groupe">
-          <img class="img-desktop deux" src="./assets/img/contacts-dressage-groupe-1380.jpg" alt="Photo d'assiettes en cours de dressage, pour un groupe">
+          <img class="img-mobile deux" src="/../assets/img/contacts-dressage-groupe-490.jpg" alt="Photo d'assiettes en cours de dressage, pour un groupe">
+          <img class="img-desktop deux" src="/../assets/img/contacts-dressage-groupe-1380.jpg" alt="Photo d'assiettes en cours de dressage, pour un groupe">
         </div>
         <div class="photo-container">
-          <img class="img-mobile trois" src="./assets/img/contacts-sanglier-broche-490.jpg" alt="Photo de sangliers à la broche">
-          <img class="img-desktop trois" src="./assets/img/contacts-sanglier-broche-1380.jpg" alt="Photo de sangliers à la broche">
+          <img class="img-mobile trois" src="/../assets/img/contacts-sanglier-broche-490.jpg" alt="Photo de sangliers à la broche">
+          <img class="img-desktop trois" src="/../assets/img/contacts-sanglier-broche-1380.jpg" alt="Photo de sangliers à la broche">
         </div>
         <div class="photo-container">
-          <img class="img-mobile quatre" src="./assets/img/contacts-birthday-490.jpg" alt="Photo du coin stammtisch préparé pour un anniversaire">
-          <img class="img-desktop quatre" src="./assets/img/contacts-birthday-1380.jpg" alt="Photo du coin stammtisch préparé pour un anniversaire">
+          <img class="img-mobile quatre" src="/../assets/img/contacts-birthday-490.jpg" alt="Photo du coin stammtisch préparé pour un anniversaire">
+          <img class="img-desktop quatre" src="/../assets/img/contacts-birthday-1380.jpg" alt="Photo du coin stammtisch préparé pour un anniversaire">
 
         </div>
       </section>
@@ -69,7 +69,7 @@
 
       <section class="formulaire">
         
-        <form action="./assets/php/contact_save.php" method="post">
+        <form action="/../assets/php/contact_save.php" method="post">
           <h2>Réservations</h2>
           <p class="rgpd">Les champs marquées d’un astérisque sont obligatoires</p>
           <div class="nom-prenom">
@@ -127,7 +127,7 @@
             Pour plus de détails, consultez notre politique de protection des données.
           </p>
         </form>
-        <a href="./affichage-contact.html" style="margin-top:32px" target="_blank" rel="noopener noreferrer">Page d'affichage du contenu pour présentation</a>
+        <a href="/../affichage-contact.html" style="margin-top:32px" target="_blank" rel="noopener noreferrer">Page d'affichage du contenu pour présentation</a>
       </section>
 
       <!--------------------- API google maps ---------------------->
@@ -160,10 +160,10 @@
 
         <!---------------- footer ------------------------------->
 
-    <script src="./assets/js/contact-php.js"></script>
-    <script src="./assets/js/global.js"></script>
-    <script src="./assets/js/partials.js"></script>
-    <!-- <script src="./assets/js/maps.js"></script> -->
+    <script src="/../assets/js/contact-php.js"></script>
+    <script src="/../assets/js/global.js"></script>
+    <script src="/../assets/js/partials.js"></script>
+    <!-- <script src="/../assets/js/maps.js"></script> -->
   </body>
 </html>
   

@@ -8,7 +8,7 @@ try {
       $pass = $_POST['pass'] ?? '';
 
       // Connexion à la base
-      require_once("./connexion_bdd.php");    
+      require_once("/../connexion_bdd.php");    
 
       
       $stmt = $pdo->prepare("SELECT password FROM admins WHERE username = :user");
@@ -35,15 +35,15 @@ try {
 <head>
   <meta charset="UTF-8" />
   <title>Connexion admin</title>
-  <link rel="stylesheet" href="../css/styleguide.css">
-  <link rel="stylesheet" href="../css/globals.css">
-  <link rel="stylesheet" href="../css/contact.css">
-  <link rel="stylesheet" href="../css/admin.css">
-  <link rel="stylesheet" href="../css/admin-php.css">
+  <link rel="stylesheet" href="./../css/styleguide.css">
+  <link rel="stylesheet" href="./../css/globals.css">
+  <link rel="stylesheet" href="./../css/contact.css">
+  <link rel="stylesheet" href="./../css/admin.css">
+  <link rel="stylesheet" href="./../css/admin-php.css">
 </head>
 <body>
   
-   <?php require_once("./header.php"); ?>
+   <?php require_once("/../header.php"); ?>
 
   <main class="login-page">
   <h1>Connexion admin</h1>
@@ -55,9 +55,9 @@ try {
   </form>
   </main>
   <?php
-  require_once("./footer.php");
+  require_once("/../footer.php");
 ?>
-  <!-- <script src="../js/partials.js"></script> -->
-  <script src="../js/global.js"></script>
+  <!-- <script src="./../js/partials.js"></script> -->
+  <script src="./../js/global.js"></script>
 </body>
 </html>

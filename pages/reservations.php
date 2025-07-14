@@ -7,15 +7,15 @@
     <meta name="description" content="Réservez votre table jusqu’à 15 personnes à l’Ami Fritsch et profitez d’un moment convivial autour de plats typiques alsaciens.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/x-icon" href="./assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="../assets/css/styleguide.css">
-    <link rel="stylesheet" href="../assets/css/globals.css">
-    <link rel="stylesheet" href="../assets/css/reservations.css">
+    <link rel="icon" type="image/x-icon" href="/../assets/icons/Favicon.svg">
+    <link rel="stylesheet" href="./../assets/css/styleguide.css">
+    <link rel="stylesheet" href="./../assets/css/globals.css">
+    <link rel="stylesheet" href="./../assets/css/reservations.css">
 </head>
 
   <body>
     
-    <?php require_once("../includes/header.php") ?>
+    <?php require_once("./../includes/header.php") ?>
 
     <main>
 
@@ -59,18 +59,18 @@
       </section>
       <section class="carousel">
         <div class="carousel-track">
-          <img src="./assets/img/tarte-abricots-800.jpg" alt="Photo de tarte aux abricots">
-          <img src="./assets/img/salade-pissenlit-800.jpg" alt="Photo d'une salade de pissenlit">
-          <img src="./assets/img/taglietelles-saumon-800.jpg" alt="Photo de taglietelles aux saumon">
-          <img src="./assets/img/tarte-abricots-800.jpg" alt="Photo de tarte aux abricots" aria-hidden="true">
+          <img src="/../assets/img/tarte-abricots-800.jpg" alt="Photo de tarte aux abricots">
+          <img src="/../assets/img/salade-pissenlit-800.jpg" alt="Photo d'une salade de pissenlit">
+          <img src="/../assets/img/taglietelles-saumon-800.jpg" alt="Photo de taglietelles aux saumon">
+          <img src="/../assets/img/tarte-abricots-800.jpg" alt="Photo de tarte aux abricots" aria-hidden="true">
         </div>
       </section>
     </main>   
 
       <!----------------- footer -------------------->
      
-    <script src="./assets/js/global.js" defer></script>   
-    <script src="./assets/js/partials.js"></script>  
+    <script src="/../assets/js/global.js" defer></script>   
+    <script src="/../assets/js/partials.js"></script>  
   </body>
 </html>
   

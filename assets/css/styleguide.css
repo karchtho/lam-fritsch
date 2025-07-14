@@ -2,14 +2,14 @@
 
 @font-face {
   font-family: "Dancing Script";
-  src: url(../fonts/DancingScript-VariableFont_wght.ttf) format('truetype');
+  src: url(./../fonts/DancingScript-VariableFont_wght.ttf) format('truetype');
   font-weight: 400 700;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Gothique";
-  src: url(../fonts/UNIFRAKTURMAGUNTIA-REGULAR.TTF) format('truetype');
+  src: url(./../fonts/UNIFRAKTURMAGUNTIA-REGULAR.TTF) format('truetype');
   font-weight: normal;
   font-style: normal;
 }
@@ -17,14 +17,14 @@
 
 @font-face {
   font-family: "Lato";
-  src: url(../fonts/LATO-REGULAR.TTF) format('truetype');
+  src: url(./../fonts/LATO-REGULAR.TTF) format('truetype');
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Lato";
-  src: url(../fonts/LATO-BOLD.TTF) format('truetype');
+  src: url(./../fonts/LATO-BOLD.TTF) format('truetype');
   font-weight: bold;
   font-style: normal;
 }

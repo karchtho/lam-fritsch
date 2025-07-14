@@ -98,7 +98,7 @@ form.addEventListener('submit', function(e){
              check: subscribeNews
         };
 
-       fetch("./assets/php/contact_save.php", {
+       fetch("/../assets/php/contact_save.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(contact)

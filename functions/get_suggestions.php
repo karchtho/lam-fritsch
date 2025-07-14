@@ -8,7 +8,7 @@ if (empty($_SESSION['admin'])) {
 }
 
 // Connexion à la bdd
-require_once("./connexion_bdd.php");
+require_once("/../connexion_bdd.php");
 
 try{
 $suggestions = $pdo->query("SELECT id, nom, prix FROM suggestions WHERE visible = 1 ORDER BY nom")->fetchAll(PDO::FETCH_ASSOC);

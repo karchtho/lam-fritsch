@@ -4,10 +4,10 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 //session admin
-require_once("./admin_session.php");
+require_once("/../admin_session.php");
 
 // Connexion à la bdd
-require_once("./connexion_bdd.php");
+require_once("/../connexion_bdd.php");
 
 
 
@@ -32,13 +32,13 @@ try {
 <head>
   <meta charset="UTF-8" />
   <title>Admin - Menu du jour</title>
-  <link rel="stylesheet" href="../css/styleguide.css">
-  <link rel="stylesheet" href="../css/globals.css">
-  <link rel="stylesheet" href="../css/admin-php.css">
+  <link rel="stylesheet" href="./../css/styleguide.css">
+  <link rel="stylesheet" href="./../css/globals.css">
+  <link rel="stylesheet" href="./../css/admin-php.css">
 </head>
 <body>
 
- <?php require_once("./header.php"); ?>
+ <?php require_once("/../header.php"); ?>
 
   <div class="confirm-display">
     <p class="texte-confirm"></p>
@@ -172,15 +172,15 @@ try {
 
   </main>
   
-<?php require_once("./footer.php"); ?>
+<?php require_once("/../footer.php"); ?>
 
   
 
-    <script src="../js/cats.js"></script>
-    <script src="../js/global.js"></script>
-    <!-- <script src="../js/partials.js"></script> -->
-    <script src="../js/admin-pdj.js"></script>
-    <script src="../js/admin-suggestions.js"></script>
-    <script src="../js/admin-carte.js"></script>
+    <script src="./../js/cats.js"></script>
+    <script src="./../js/global.js"></script>
+    <!-- <script src="./../js/partials.js"></script> -->
+    <script src="./../js/admin-pdj.js"></script>
+    <script src="./../js/admin-suggestions.js"></script>
+    <script src="./../js/admin-carte.js"></script>
 </body>
 </html>

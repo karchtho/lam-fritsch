@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const form = btn.closest("form");
     const id = form.querySelector("input[name='id']").value;
 
-    fetch("./admin_gestion_carte.php", {
+    fetch("/../admin_gestion_carte.php", {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded"
@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    fetch("./admin_gestion_carte.php", {
+    fetch("/../admin_gestion_carte.php", {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded"

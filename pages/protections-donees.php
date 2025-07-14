@@ -7,10 +7,10 @@
     <meta name="description" content="Politique de protection des données personnelles du restaurant L'ami Fritsch : collecte, finalités, sécurité, droits RGPD et contacts.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/x-icon" href="./assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="./assets/css/styleguide.css">
-    <link rel="stylesheet" href="./assets/css/globals.css">
-    <link rel="stylesheet" href="./assets/css/legale.css">
+    <link rel="icon" type="image/x-icon" href="/../assets/icons/Favicon.svg">
+    <link rel="stylesheet" href="/../assets/css/styleguide.css">
+    <link rel="stylesheet" href="/../assets/css/globals.css">
+    <link rel="stylesheet" href="/../assets/css/legale.css">
 </head>
 
   <body>
@@ -117,8 +117,8 @@
 
        <!-- footer -->
 
-    <script src="./assets/js/global.js"></script>    
-    <script src="./assets/js/partials.js"></script>
+    <script src="/../assets/js/global.js"></script>    
+    <script src="/../assets/js/partials.js"></script>
   </body>
 </html>
   

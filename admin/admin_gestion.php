@@ -2,10 +2,10 @@
 
 // filepath: c:\xampp\htdocs\lami-fritsch-live\assets\php\admin_gestion.php
 //session admin
-require_once("./admin_session.php");
+require_once("/../admin_session.php");
 
 // Connexion à la bdd
-require_once("./connexion_bdd.php");
+require_once("/../connexion_bdd.php");
 
 try{
 
@@ -42,16 +42,16 @@ $pdo = null;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestion des entrées et plats</title>
-    <link rel="stylesheet" href="../css/styleguide.css">
-    <link rel="stylesheet" href="../css/globals.css">
-    <link rel="stylesheet" href="../css/admin-php.css">
+    <link rel="stylesheet" href="./../css/styleguide.css">
+    <link rel="stylesheet" href="./../css/globals.css">
+    <link rel="stylesheet" href="./../css/admin-php.css">
 </head>
 
 <body>
-  <?php require_once("./header.php"); ?>
+  <?php require_once("/../header.php"); ?>
 
   <div class="utilities">         
-      <a class="cta" href="./admin.php">Retour</a>
+      <a class="cta" href="/../admin.php">Retour</a>
   </div>
   <main>
     
@@ -274,13 +274,13 @@ $pdo = null;
 <?php endforeach; ?>
 </section>
 
-  <script src="../js/global.js"></script>
-  <script src="../js/partials.js"></script>
-  <script src="../js/admin-gestion-suggestions.js"></script>
-  <script src="../js/admin-gestion-carte.js"></script>
+  <script src="./../js/global.js"></script>
+  <script src="./../js/partials.js"></script>
+  <script src="./../js/admin-gestion-suggestions.js"></script>
+  <script src="./../js/admin-gestion-carte.js"></script>
 
   </main>
-  <?php require_once("./footer.php"); ?> 
+  <?php require_once("/../footer.php"); ?> 
 
 </body>
 </html>

@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
     //Récupération du fichier php pour gérer la modif dans la bdd, en AJAX
-      fetch("./admin_gestion_suggestions.php", {
+      fetch("/../admin_gestion_suggestions.php", {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded"

@@ -1,8 +1,8 @@
 <footer role="contentinfo">
   <section class="logo-info">
-    <a class="logo-desktop-bottom-wrapper" href="/index.html">
+    <a class="logo-desktop-bottom-wrapper" href="./../index.php">
       <span class="sr-only">Retour à l'accueil</span>
-      <img class="logo-desktop-vertical" src="../img/svg/logo-vertical.svg" alt="Logo vertical du restaurant L'ami Fritsch">
+      <img class="logo-desktop-vertical" src="./../assets/img/svg/logo-vertical.svg" alt="Logo vertical du restaurant L'ami Fritsch">
     </a>
     <div class="horaires-cards">
       <p class="horaires">
@@ -20,7 +20,7 @@
         </div>
         <div class="navigation-card" role="navigation" aria-label="Liens du pied de page">
           <ul class="gauche">
-            <li><a href="/index.html">Accueil</a></li>
+            <li><a href="/index.php">Accueil</a></li>
             <li><a href="/carte-et-menus.php">Carte et menus</a></li>
             <li><a href="/reservations.html">Réservations</a></li>
           </ul>
@@ -35,13 +35,13 @@
     <div class="socials">
       <a class="pastille" target="_blank" href="https://www.instagram.com/lamifritsch/">
         <span class="sr-only">Suivez-nous sur Instagram</span>
-        <img src="../icons/instagram-brands.svg" alt="Logo Instagram">
+        <img src="./../assets/icons/instagram-brands.svg" alt="Logo Instagram">
       </a>
       <a class="pastille" target="_blank" href="https://www.facebook.com/Lamifritsch/">
         <span class="sr-only">Suivez-nous sur Facebook</span>
-        <img src="../icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
+        <img src="./../assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
       </a>
     </div>
   </section>
 </footer>
-<!-- <a href="./"></a> -->
+<!-- <a href="/../"></a> -->

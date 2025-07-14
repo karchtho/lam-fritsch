@@ -1,4 +1,4 @@
-fetch('./assets/php/get_menus_du_jour.php')
+fetch('/../assets/php/get_menus_du_jour.php')
   .then(res => res.json())
   .then(menus => {
     document.querySelectorAll('.card-jour').forEach(card => {
