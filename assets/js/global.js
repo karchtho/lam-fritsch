@@ -47,3 +47,9 @@ window.addEventListener("resize", function() {
   updateHeaderHeight();
   updateBurgerHeight();
 });
+
+window.addEventListener("DOMContentLoaded", function() {
+  updateHeaderHeight();
+  updateBurgerHeight();
+  menuMobile();
+});

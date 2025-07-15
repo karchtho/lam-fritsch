@@ -7,16 +7,16 @@
     <meta name="description" content="Situé au coeur de la plaine d’Alsace, toute l’équipe de l’Ami Fritsch a le plaisir de vous accueillir dans une winstub  familiale.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/x-icon" href="/../assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="/../assets/css/styleguide.css">
-    <link rel="stylesheet" href="/../assets/css/globals.css">
-    <link rel="stylesheet" href="/../assets/css/index.css">
+    <link rel="icon" type="image/x-icon" href="./assets/icons/Favicon.svg">
+    <link rel="stylesheet" href="./assets/css/styleguide.css">
+    <link rel="stylesheet" href="./assets/css/globals.css">
+    <link rel="stylesheet" href="./assets/css/index.css">
 </head>
 
 
   <body>
 
-    <?php require_once("/../includes/header.php") ?>
+    <?php require_once("./includes/header.php") ?>
      
     <main class="index">
    
@@ -28,18 +28,18 @@
           <h2>Saveurs d’Alsace au cœur de votre assiette</h2>
           <p>Un cadre chaleureux, des plats généreux, et une équipe qui vous accueille comme à la maison.</p>
           <div class="call-to-action"> 
-            <a href="/../pages/reservations.php" class="cta" id="un">Réservez une table</a>
-            <a href="/../pages/carte-et-menus.php" class="cta" id="deux">Consulter la carte</a>
+            <a href="./pages/reservations.php" class="cta" id="un">Réservez une table</a>
+            <a href="./pages/carte-et-menus.php" class="cta" id="deux">Consulter la carte</a>
           </div> 
         </div>
-        <img class="cigogne" src="/../assets/img/svg/cigogne-blanche-seule-mirror.svg" alt="Cigogne du logo, en filigrane, et mirroir">
+        <img class="cigogne" src="./assets/img/svg/cigogne-blanche-seule-mirror.svg" alt="Cigogne du logo, en filigrane, et mirroir">
       </section>
 
       <!--------------------------------- about --------------------------------------->
 
       <section class="about">
-        <img class="img-mobile" src="/../assets/img/index-maison-colombage-730.jpg" alt="Photo de l'extérieur du restaurant" loading="lazy">
-        <img class="img-desktop"  src="/../assets/img/index-maison-colombage-1200.jpg" alt="Photo de l'extérieur du restaurant" loading="lazy">
+        <img class="img-mobile" src="./assets/img/index-maison-colombage-730.jpg" alt="Photo de l'extérieur du restaurant" loading="lazy">
+        <img class="img-desktop"  src="./assets/img/index-maison-colombage-1200.jpg" alt="Photo de l'extérieur du restaurant" loading="lazy">
         <div class="texte">
           <h2>Winstub familliale depuis 2021</h2>
           <p>Situé au coeur de la plaine d’Alsace, toute l’équipe de l’Ami 
@@ -48,7 +48,7 @@
             Alsaciennes ainsi que des suggestions gourmandes et originales <strong>“fait-maison”</strong>et élaborées 
             avec des produits locaux.
           </p>
-          <a class="cta" href="/../pages/carte-et-menus.php">Carte et menus</a>
+          <a class="cta" href="./pages/carte-et-menus.php">Carte et menus</a>
         </div>
       </section>
 
@@ -66,18 +66,18 @@
              Recusandae reiciendis id rerum omnis sapiente distinctio, 
             voluptatibus excepturi architecto quibusdam! Officia incidunt 
             provident perspiciatis asperiores deleniti voluptatem iste veniam nisi qui!</p>
-          <a class="cta" href="/../pages/reservations.html">Réservations</a>
+          <a class="cta" href="./pages/reservations.html">Réservations</a>
         </div>
-        <img class="img-mobile" src="/../assets/img/index-tarte-flambée-730.jpg" alt="Photo d'une tarte flambée" loading="lazy">
-        <img class="img-desktop"  src="/../assets/img/index-tarte-flambée-1200.jpg" alt="Photo d'une tarte flambée" loading="lazy">
+        <img class="img-mobile" src="./assets/img/index-tarte-flambée-730.jpg" alt="Photo d'une tarte flambée" loading="lazy">
+        <img class="img-desktop"  src="./assets/img/index-tarte-flambée-1200.jpg" alt="Photo d'une tarte flambée" loading="lazy">
 
       </section>
 
       <!--------------------------------------- contact ----------------------------------->
 
       <section class="groupe">
-        <img class="img-mobile" src="/../assets/img/index-groupe-730.jpg" alt="Photo de la salle du restaurant avec les table organisées pour acueillir un groupe" loading="lazy">
-        <img class="img-desktop" src="/../assets/img/index-groupe-1200.jpg" alt="Photo de la salle du restaurant avec les table organisées pour acueillir un groupe" loading="lazy">
+        <img class="img-mobile" src="./assets/img/index-groupe-730.jpg" alt="Photo de la salle du restaurant avec les table organisées pour acueillir un groupe" loading="lazy">
+        <img class="img-desktop" src="./assets/img/index-groupe-1200.jpg" alt="Photo de la salle du restaurant avec les table organisées pour acueillir un groupe" loading="lazy">
         <div class="texte">
           <h2> Groupes, événements spéciaux.</h2>
           <p>Notre espace nous permet d'accueillir des groupes 
@@ -92,8 +92,8 @@
             blanditiis minus sit inventore officia enim, et molestiae 
             maiores amet vel deserunt ab illo autem nisi accusantium recusandae nemo?
           </p>
-          <a class="cta" href="/../pages/contact.html">Groupes</a>
-          <!-- <a href="/../assets/php/admin.php" target="_blank" class="cta">Test php</a> -->
+          <a class="cta" href="./pages/contact.html">Groupes</a>
+          <!-- <a href="./assets/php/admin.php" target="_blank" class="cta">Test php</a> -->
         </div>
 
         
@@ -101,11 +101,11 @@
     </main>
 
     <!--------------------- footer ------------------>
-  <?php require_once("/../includes/footer.php") ?>
+  <?php require_once("./includes/footer.php") ?>
 
     <!-- JavaScript -->
     <script src="/../assets/js/global.js"></script>
-    <!-- <script src="/../assets/js/partials.js"></script> -->
+    <!-- <script src="./assets/js/partials.js"></script> -->
   </body>
 
   </html>
