@@ -3,7 +3,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require_once '/../assets/php/connexion_bdd.php'; 
+require_once "../connexion/db_connexion.php"; 
 
 // Fetch all plats
 $stmt = $pdo->query("SELECT * FROM carte WHERE visible = 1 ORDER BY categorie, ordre, nom");
@@ -39,7 +39,8 @@ foreach ($descs as $desc) {
   <body>
 
     <!-------------------- header ------------------------------>
-  
+    <?php require_once("./../includes/header.php") ?>
+
     <main>
       
       <h1>Carte et menus</h1>
@@ -221,13 +222,14 @@ foreach ($descs as $desc) {
               </div>
             </div>
 
-      <a class="cta" href="reservations.html">Réservations</a>
+      <a class="cta" href="./reservations.php">Réservations</a>
       
     </main>
 
-   <!-- footer -->
+    <!-- footer -->
+    <?php require_once("./../includes/footer.php") ?>
+
     <script src="/../assets/js/global.js"></script>
-    <script src="/../assets/js/partials.js"></script>
     <script src="/../assets/js/pdj.js"></script>
     <script src="/../assets/js/pdj-php.js"></script>
     <script src="/../assets/js/suggestions-php.js"></script>

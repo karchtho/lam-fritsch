@@ -1,47 +1,56 @@
-<header role="banner">
-  <a class="logo-desktop-top-wrapper" href="/../index.php">
+<header>
+ <a href="/../index.php">
     <span class="sr-only">Retour à l'accueil</span>
-    <img src="/./../assets/img/svg/logo-horizontal-grand.svg" alt="Logo du restaurant L'ami Fritsch">
-  </a>
-  <a class="logo-mobile-top-wrapper" href="/../index.php">
-    <span class="sr-only">Retour à l'accueil</span>
-    <img src="/./../assets/img/svg/logo-horizontal-petit.svg" alt="Logo du restaurant L'ami Fritsch">
+    <img class="logo-mobile" src="/../assets/img/svg/logo-horizontal-petit.svg" alt="Logo du restaurant L'ami Fritsch">
+    <img class="logo-desktop" src="/../assets/img/svg/logo-horizontal-grand.svg" alt="Logo du restaurant L'ami Fritsch">
   </a>
   <button id="burger" class="burger" aria-label="Ouvrir le menu principal"><span class="bar"></span></button>
-
-  <div id="burger-overlap" class="burger-overlap" aria-label="Menu mobile">
-    <nav class="liens" role="navigation" aria-label="Menu mobile">
+  <section id="burger-overlap" class="burger-overlap" aria-label="Menu mobile">
+    <nav aria-label="Menu de navigation">
       <ul>
-        <li><a href="/../pages/carte-et-menus.php">Carte et menus</a></li>
-        <li><a href="/../pages/reservations.php">Réservations</a></li>
-        <li><a href="/contact.html">Groupe</a></li>
-        <li class="mobile-only"><a href="/lami-fritsch-version-backend/mentions-legales.html">Mentions légales</a></li>
-        <li class="mobile-only"><a href="/lami-fritsch-version-backend/protections-donees.html">Protections des données</a></li>
+        <li>
+          <a href="/../pages/carte-et-menus.php">
+            <img src="/../assets/icons/carte.svg" alt="Icône repésentant une carte de restaurant">Carte et menus</a>
+        </li>
+        <li>
+          <a href="/../pages/reservations.php">
+            <img src="/../assets/icons/reservation.svg" alt="Icône rprésentant un agenda, pour les réservations">
+            Réservations
+          </a>
+        </li>
+        <li>
+          <a href="/../pages/contact.php">
+            <img src="/../assets/icons/groupe.svg" alt="Icône représtant un groupe, pour les réservations d'événements">
+            Groupe
+          </a>
+        </li>
+        <li class="mobile-only"><a href="/../pages/mentions-legales.php">Mentions légales</a></li>
+        <li class="mobile-only"><a href="/../pages/protections-donees.php">Protections des données</a></li>
       </ul>
     </nav>
-    <div class="dash"></div>
-    <div class="contacts">
-      <div class="contact-card">
-        <address>
-          L'ami Fritsch<br>
-          9, rue principale, 67350<br>
-          Ettendorf<br>
-          Tél : <a href="tel:0368038167">03.68.03.81.67</a><br>
-          Mail : <a href="mailto:lamifritsch@orange.fr">lamifritsch@orange.fr</a>
-        </address>
-      </div>
-      <a class="cta" href="/../reservations.html">Réserver</a>
-    </div>
-    <div class="dash"></div>
-    <div class="socials">
-      <a class="pastille" target="_blank" href="https://www.instagram.com/lamifritsch/">
-        <span class="sr-only">Suivez-nous sur Instagram</span>
-        <img src="/./../assets/icons/instagram-brands.svg" alt="Logo Instagram">
-      </a>
-      <a class="pastille" target="_blank" href="https://www.facebook.com/Lamifritsch/">
-        <span class="sr-only">Suivez-nous sur Facebook</span>
-        <img src="/./../assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
-      </a>
-    </div>
-  </div>
+    <div id="contact-container">
+      <address>
+        <p>L'ami Fritsch</p>
+        <p>9, rue principale, 67350</p>
+        <p>Ettendorf</p>
+        <p>Tél : <a href="tel:0368038167">03.68.03.81.67</a></p>
+        <p>Mail : <a href="mailto:lamifritsch@orange.fr">lamifritsch@orange.fr</a></p> 
+      </address>
+      <a class="cta" href="/../pasges/reservations.php">Réserver</a>
+    </div>  
+    <ul class="socials">
+      <li>
+        <a target="_blank" href="https://www.instagram.com/lamifritsch/">
+          <span class="sr-only">Suivez-nous sur Instagram</span>
+          <img src="/../assets/icons/instagram-brands.svg" alt="Logo Instagram">
+        </a>
+      </li>
+      <li>
+        <a target="_blank" href="https://www.facebook.com/Lamifritsch/">
+          <span class="sr-only">Suivez-nous sur Facebook</span>
+          <img src="/../assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
+        </a>
+      </li>
+    </ul>
+  </section>
 </header>

@@ -14,7 +14,8 @@
 </head>
   <body>
 
-        <!----------------------- header -------------------------------------->
+    <!----------------------- header -------------------------------------->
+    <?php require_once("./../includes/header.php") ?>
 
 
     <main>
@@ -82,10 +83,10 @@
       </section> 
     </main>
 
-       <!-- footer --> 
+    <!-- footer --> 
+    <?php require_once("./../includes/footer.php") ?>
 
     <script src="/../assets/js/global.js"></script>    
-    <script src="/../assets/js/partials.js"></script>
   </body>
 </html>
   

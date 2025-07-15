@@ -15,6 +15,7 @@
   <body>
 
     <!----------------------- header -------------------------------------->
+    <?php require_once("./../includes/header.php") ?>
 
 
 
@@ -127,7 +128,7 @@
             Pour plus de détails, consultez notre politique de protection des données.
           </p>
         </form>
-        <a href="/../affichage-contact.html" style="margin-top:32px" target="_blank" rel="noopener noreferrer">Page d'affichage du contenu pour présentation</a>
+        <a href="/../affichage-contact.php" style="margin-top:32px" target="_blank" rel="noopener noreferrer">Page d'affichage du contenu pour présentation</a>
       </section>
 
       <!--------------------- API google maps ---------------------->
@@ -158,12 +159,13 @@
 
     </main>
 
-        <!---------------- footer ------------------------------->
+    <!-- footer --> 
+    <?php require_once("./../includes/footer.php") ?>
+
+
 
     <script src="/../assets/js/contact-php.js"></script>
     <script src="/../assets/js/global.js"></script>
-    <script src="/../assets/js/partials.js"></script>
-    <!-- <script src="/../assets/js/maps.js"></script> -->
   </body>
 </html>
   

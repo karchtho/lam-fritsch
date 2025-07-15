@@ -57,7 +57,6 @@ try {
   <?php
   require_once("/../footer.php");
 ?>
-  <!-- <script src="./../js/partials.js"></script> -->
   <script src="./../js/global.js"></script>
 </body>
 </html>

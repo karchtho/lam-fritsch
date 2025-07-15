@@ -1,47 +1,69 @@
 <footer role="contentinfo">
-  <section class="logo-info">
-    <a class="logo-desktop-bottom-wrapper" href="./../index.php">
+    <a class="logo-desktop-bottom-wrapper" href="index.php">
       <span class="sr-only">Retour à l'accueil</span>
-      <img class="logo-desktop-vertical" src="./../assets/img/svg/logo-vertical.svg" alt="Logo vertical du restaurant L'ami Fritsch">
+      <img class="logo-desktop" src="/../assets/img/svg/logo-vertical.svg" alt="Logo vertical du restaurant L'ami Fritsch">
     </a>
     <div class="horaires-cards">
-      <p class="horaires">
+
+      <p>
         Ouvert de mercredi à vendredi entre 12h et 14h et de jeudi à dimanche entre 18h45 et 22h
       </p>
-      <div class="cards">
-        <div class="contact-card">
-          <address>
-            L'ami Fritsch<br>
-            9, rue principale, 67350<br>
-            Ettendorf<br>
-            Tél : <a href="tel:0368038167">03.68.03.81.67</a><br>
-            Mail : <a href="mailto:lamifritsch@orange.fr">lamifritsch@orange.fr</a>
-          </address>
-        </div>
-        <div class="navigation-card" role="navigation" aria-label="Liens du pied de page">
-          <ul class="gauche">
-            <li><a href="/index.php">Accueil</a></li>
-            <li><a href="/carte-et-menus.php">Carte et menus</a></li>
-            <li><a href="/reservations.html">Réservations</a></li>
-          </ul>
-          <ul class="droite">
-            <li><a href="/contact.html">Groupe</a></li>
-            <li><a href="/mentions-legales.html" rel="nofollow">Mentions légales</a></li>
-            <li><a href="/protections-donees.html" rel="nofollow">Protections des données</a></li>
-          </ul>
-        </div>
-      </div>
+
+      <nav class="contact-container">
+        
+        <address>
+          <p>L'ami Fritsch</p>
+          <p>9, rue principale, 67350</p>
+          <p>Ettendorf</p>
+          <p>Tél : <a href="tel:0368038167">03.68.03.81.67</a></p>
+          <p>Mail : <a href="mailto:lamifritsch@orange.fr">lamifritsch@orange.fr</a></p> 
+        </address>
+
+        <ul aria-label="Liens du pied de page">
+         <li>
+            <ul class="gauche">
+              <li>
+                <a href="/../pages/index.php">Accueil</a>
+              </li>
+              <li>
+                <a href="/../pages/carte-et-menus.php">Carte et menus</a>
+              </li>
+              <li>
+                <a href="/../pages/reservations.php">Réservations</a>
+              </li>
+            </ul>
+          </li> 
+          <li>
+            <ul class="droite">
+              <li>
+                <a href="/../pages/contact.php">Groupe</a>
+              </li>
+              <li>
+                <a href="/../pages/mentions-legales.php" rel="nofollow">Mentions légales</a>
+              </li>
+              <li>
+                <a href="/../pages/protections-donees.php" rel="nofollow">Protections des données</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+      </nav>
+
     </div>
-    <div class="socials">
-      <a class="pastille" target="_blank" href="https://www.instagram.com/lamifritsch/">
-        <span class="sr-only">Suivez-nous sur Instagram</span>
-        <img src="./../assets/icons/instagram-brands.svg" alt="Logo Instagram">
-      </a>
-      <a class="pastille" target="_blank" href="https://www.facebook.com/Lamifritsch/">
-        <span class="sr-only">Suivez-nous sur Facebook</span>
-        <img src="./../assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
-      </a>
-    </div>
-  </section>
+
+    <ul class="socials">
+      <li>
+        <a target="_blank" href="https://www.instagram.com/lamifritsch/">
+          <span class="sr-only">Suivez-nous sur Instagram</span>
+          <img src="/../assets/icons/instagram-brands.svg" alt="Logo Instagram">
+        </a>
+      </li>
+      <li>
+        <a target="_blank" href="https://www.facebook.com/Lamifritsch/">
+          <span class="sr-only">Suivez-nous sur Facebook</span>
+          <img src="/../assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
+        </a>
+      </li>
+    </ul>
 </footer>
-<!-- <a href="/../"></a> -->

@@ -178,7 +178,6 @@ try {
 
     <script src="./../js/cats.js"></script>
     <script src="./../js/global.js"></script>
-    <!-- <script src="./../js/partials.js"></script> -->
     <script src="./../js/admin-pdj.js"></script>
     <script src="./../js/admin-suggestions.js"></script>
     <script src="./../js/admin-carte.js"></script>

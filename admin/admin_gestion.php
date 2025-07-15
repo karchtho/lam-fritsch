@@ -275,7 +275,6 @@ $pdo = null;
 </section>
 
   <script src="./../js/global.js"></script>
-  <script src="./../js/partials.js"></script>
   <script src="./../js/admin-gestion-suggestions.js"></script>
   <script src="./../js/admin-gestion-carte.js"></script>
 
