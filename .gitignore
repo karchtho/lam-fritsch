@@ -1,6 +1,6 @@
 # Fichiers sensibles
-./config/config.php
-./db/connexion_bdd.php
+config/config.php
+connexion/db_connexion.php
 
 # Node modules (si tu utilises Node.js)
 node_modules/
