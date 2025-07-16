@@ -7,15 +7,15 @@
     <meta name="description" content="Contactez L'ami Fritsch pour organiser vos événements, réserver pour votre groupe.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/x-icon" href="/../assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="/../assets/css/styleguide.css">
-    <link rel="stylesheet" href="/../assets/css/globals.css">
-    <link rel="stylesheet" href="/../assets/css/contact.css">
+    <link rel="icon" type="image/x-icon" href="/lami-fritsch/assets/icons/Favicon.svg">
+    <link rel="stylesheet" href="/lami-fritsch/assets/css/styleguide.css">
+    <link rel="stylesheet" href="/lami-fritsch/assets/css/globals.css">
+    <link rel="stylesheet" href="/lami-fritsch/assets/css/contact.css">
 </head>
   <body>
 
     <!----------------------- header -------------------------------------->
-    <?php require_once("./../includes/header.php") ?>
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
 
 
 
@@ -48,20 +48,20 @@
 
       <section class="photo-grid">
         <div class="photo-container">
-          <img class="img-mobile un" src="/../assets/img/contacts-party-490.jpg" alt="Photos de groupe avec buffet de desserts">
-          <img class="img-desktop un" src="/../assets/img/contacts-party-1380.jpg" alt="Photos de groupe avec buffet de desserts">
+          <img class="img-mobile un" src="/lami-fritsch/assets/img/contacts-party-490.webp" alt="Photos de groupe avec buffet de desserts">
+          <img class="img-desktop un" src="/lami-fritsch/assets/img/contacts-party-1380.webp" alt="Photos de groupe avec buffet de desserts">
         </div>
         <div class="photo-container">
-          <img class="img-mobile deux" src="/../assets/img/contacts-dressage-groupe-490.jpg" alt="Photo d'assiettes en cours de dressage, pour un groupe">
-          <img class="img-desktop deux" src="/../assets/img/contacts-dressage-groupe-1380.jpg" alt="Photo d'assiettes en cours de dressage, pour un groupe">
+          <img class="img-mobile deux" src="/lami-fritsch/assets/img/contacts-dressage-groupe-490.webp" alt="Photo d'assiettes en cours de dressage, pour un groupe">
+          <img class="img-desktop deux" src="/lami-fritsch/assets/img/contacts-dressage-groupe-1380.webp" alt="Photo d'assiettes en cours de dressage, pour un groupe">
         </div>
         <div class="photo-container">
-          <img class="img-mobile trois" src="/../assets/img/contacts-sanglier-broche-490.jpg" alt="Photo de sangliers à la broche">
-          <img class="img-desktop trois" src="/../assets/img/contacts-sanglier-broche-1380.jpg" alt="Photo de sangliers à la broche">
+          <img class="img-mobile trois" src="/lami-fritsch/assets/img/contacts-sanglier-broche-490.webp" alt="Photo de sangliers à la broche">
+          <img class="img-desktop trois" src="/lami-fritsch/assets/img/contacts-sanglier-broche-1380.webp" alt="Photo de sangliers à la broche">
         </div>
         <div class="photo-container">
-          <img class="img-mobile quatre" src="/../assets/img/contacts-birthday-490.jpg" alt="Photo du coin stammtisch préparé pour un anniversaire">
-          <img class="img-desktop quatre" src="/../assets/img/contacts-birthday-1380.jpg" alt="Photo du coin stammtisch préparé pour un anniversaire">
+          <img class="img-mobile quatre" src="/lami-fritsch/assets/img/contacts-birthday-490.webp" alt="Photo du coin stammtisch préparé pour un anniversaire">
+          <img class="img-desktop quatre" src="/lami-fritsch/assets/img/contacts-birthday-1380.webp" alt="Photo du coin stammtisch préparé pour un anniversaire">
 
         </div>
       </section>
@@ -70,7 +70,7 @@
 
       <section class="formulaire">
         
-        <form action="/../assets/php/contact_save.php" method="post">
+        <form action="/lami-fritsch/ajax/contact_save.php" method="post">
           <h2>Réservations</h2>
           <p class="rgpd">Les champs marquées d’un astérisque sont obligatoires</p>
           <div class="nom-prenom">
@@ -128,23 +128,13 @@
             Pour plus de détails, consultez notre politique de protection des données.
           </p>
         </form>
-        <a href="/../affichage-contact.php" style="margin-top:32px" target="_blank" rel="noopener noreferrer">Page d'affichage du contenu pour présentation</a>
+        <a href="/lami-fritsch/affichage-contact.php" style="margin-top:32px" target="_blank" rel="noopener noreferrer">Page d'affichage du contenu pour présentation</a>
       </section>
 
       <!--------------------- API google maps ---------------------->
 
       <section class="map">
-        <!------------------------------------------- methode js ------------------------------------------->
-        
-          <!-- <script>
-            (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
-              key: "YOUR_API_KEY",
-              v: "weekly",
-              // Use the 'v' parameter to indicate the version to use (weekly, beta, alpha, etc.).
-              // Add other bootstrap parameters as needed, using camel case.
-            });
-          </script> -->
-          <!-- <div id="map"></div> -->
+
 
         <!------------------------------------------- methode gmp-map ------------------------------------------->
 
@@ -160,12 +150,11 @@
     </main>
 
     <!-- footer --> 
-    <?php require_once("./../includes/footer.php") ?>
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/footer.php"); ?>
 
 
-
-    <script src="/../assets/js/contact-php.js"></script>
-    <script src="/../assets/js/global.js"></script>
+    <script src="/lami-fritsch/assets/js/contact-php.js"></script>
+    <script src="/lami-fritsch/assets/js/global.js"></script>
   </body>
 </html>
   

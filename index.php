@@ -8,16 +8,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/x-icon" href="./assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="/../assets/css/styleguide.css">
-    <link rel="stylesheet" href="/../assets/css/globals.css">
-    <link rel="stylesheet" href="/../assets/css/index.css">
+    <link rel="stylesheet" href="./assets/css/styleguide.css">
+    <link rel="stylesheet" href="./assets/css/globals.css">
+    <link rel="stylesheet" href="./assets/css/index.css">
 </head>
 
 
   <body>
 
-    <?php require_once("./includes/header.php") ?>
-     
+  <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
+
 <main class="index">
    
       <!------------------------- hero --------------------->
@@ -125,10 +125,9 @@
     </main>
 
     <!--------------------- footer ------------------>
-  <?php require_once("./includes/footer.php") ?>
-
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/footer.php"); ?>
     <!-- JavaScript -->
-    <script src="/../assets/js/global.js"></script>
+    <script src="./assets/js/global.js"></script>
   </body>
 
   </html>

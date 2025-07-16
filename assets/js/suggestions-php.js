@@ -1,11 +1,12 @@
 document.addEventListener("DOMContentLoaded", function () {
-  fetch('/lami-fritsch-version-backend/assets/php/get_suggestions.php')
+  fetch('/lami-fritsch/ajax/get_suggestions.php')
     .then(response => response.json())
     .then(suggestions => {
       if (suggestions.error) {
         console.log(suggestions.error);
         return;
       }
+      
       // Sélectionne le bon conteneur pour les suggestions dynamiques
       const cardsContainer = document.querySelector('.suggestions .cards-plats-suggestions');
       if (!cardsContainer) return;

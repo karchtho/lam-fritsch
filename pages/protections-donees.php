@@ -7,16 +7,16 @@
     <meta name="description" content="Politique de protection des données personnelles du restaurant L'ami Fritsch : collecte, finalités, sécurité, droits RGPD et contacts.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/x-icon" href="/../assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="/../assets/css/styleguide.css">
-    <link rel="stylesheet" href="/../assets/css/globals.css">
-    <link rel="stylesheet" href="/../assets/css/legale.css">
+    <link rel="icon" type="image/x-icon" href="/lami-fritsch/assets/icons/Favicon.svg">
+    <link rel="stylesheet" href="/lami-fritsch/assets/css/styleguide.css">
+    <link rel="stylesheet" href="/lami-fritsch/assets/css/globals.css">
+    <link rel="stylesheet" href="/lami-fritsch/assets/css/legale.css">
 </head>
 
   <body>
-       <?php require_once("./../includes/header.php") ?>
 
-        <!----------------------- header -------------------------------------->
+    <!----------------------- header -------------------------------------->
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
 
 
     <main>
@@ -116,11 +116,11 @@
       </section>
     </main>
    
-      <!-- footer -->
-      <?php require_once("./../includes/footer.php") ?>
+    <!-- footer -->
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/footer.php"); ?>
 
-    <script src="/../assets/js/global.js"></script>    
-    <script src="/../assets/js/.js"></script>
+    <script src="/lami-fritsch/assets/js/global.js"></script>    
+    <script src="/lami-fritsch/assets/js/.js"></script>
   </body>
 </html>
   
