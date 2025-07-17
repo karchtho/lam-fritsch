@@ -70,7 +70,7 @@
 
       <section class="formulaire">
         
-        <form action="/lami-fritsch/ajax/contact_save.php" method="post">
+        <form action="" method="post">
           <h2>Réservations</h2>
           <p class="rgpd">Les champs marquées d’un astérisque sont obligatoires</p>
           <div class="nom-prenom">
@@ -115,7 +115,7 @@
               J’accepte de recevoir des offres et communication du restaurant par e-mail.
             </label>
           </div>
-          <input class="cta" type="submit">Envoyer</input>
+          <input class="cta" type="submit" value="Envoyer">
           <div class="validation-card">
             <p class="validation"></p>
             <button class="validation-confirm" type="button">Compris</button>
@@ -128,7 +128,6 @@
             Pour plus de détails, consultez notre politique de protection des données.
           </p>
         </form>
-        <a href="/lami-fritsch/affichage-contact.php" style="margin-top:32px" target="_blank" rel="noopener noreferrer">Page d'affichage du contenu pour présentation</a>
       </section>
 
       <!--------------------- API google maps ---------------------->

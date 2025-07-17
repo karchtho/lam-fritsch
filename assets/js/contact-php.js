@@ -80,10 +80,11 @@ form.addEventListener('submit', function(e){
     // si il n'y pas de message d'erreur, il n'y a pas d'erreur et on peut enregistrer le contenu du formulaire
 
     if (errorMessage === "") {
-        form.classList.add("active")
+        popUp.classList.add("active")
         validation.innerText = "Formulaire envoyé, merci !";
         popUp.classList.add("validation-succes");
         popUp.classList.remove("validation-error");
+        document.body.classList.add("no-scroll")
         // Ici, tu peux envoyer le formulaire via AJAX si besoin
 
           // On sanitize uniquement pour l'affichage ou l'envoi
@@ -109,11 +110,13 @@ form.addEventListener('submit', function(e){
           validation.innerText = "Formulaire envoyé, merci !";
           popUp.classList.add("validation-succes");
           popUp.classList.remove("validation-error");
+          document.body.classList.add("no-scroll")
           form.reset();
         } else {
           validation.innerText = "Erreur lors de l'envoi du message.";
           popUp.classList.add("validation-error");
           popUp.classList.remove("validation-succes");
+          document.body.classList.add("no-scroll")
         }
       })
       .catch(() => {
@@ -125,11 +128,11 @@ form.addEventListener('submit', function(e){
       form.reset();
     } 
     else {
-      form.classList.add("active");
+      document.querySelector(".validation-card").classList.add("active");
       validation.innerText = errorMessage;
       popUp.classList.add("validation-error");
       popUp.classList.remove("validation-succes");
-        
+      document.body.classList.add("no-scroll")
     }
 
   // reset de la valeur 
@@ -143,6 +146,7 @@ form.addEventListener('submit', function(e){
         popUp.classList.remove("validation-error");
         popUp.classList.remove("validation-succes");
         form.classList.remove("active");
+        document.body.classList.remove("no-scroll")
     }, 4000);
 });
 
@@ -154,7 +158,8 @@ btn.addEventListener("click", function(){
     validation.innerText = "";
     popUp.classList.remove("validation-error");
     popUp.classList.remove("validation-succes");
-    console.log(btn, validationTimeout)
+    document.body.classList.remove("no-scroll")
+
     if (validationTimeout) {
         clearTimeout(validationTimeout);
     }
