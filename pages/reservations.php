@@ -7,10 +7,8 @@
     <meta name="description" content="Réservez votre table jusqu’à 15 personnes à l’Ami Fritsch et profitez d’un moment convivial autour de plats typiques alsaciens.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/x-icon" href="/lami-fritsch/assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="/lami-fritsch/assets/css/styleguide.css">
-    <link rel="stylesheet" href="/lami-fritsch/assets/css/globals.css">
-    <link rel="stylesheet" href="/lami-fritsch/assets/css/reservations.css">
+    <link rel="icon" type="image/x-icon" href="/lami-fritsch/assets/icons/favicon.svg">
+    <link rel="stylesheet" href="/lami-fritsch/assets/css/style.css">
 </head>
 
   <body>
