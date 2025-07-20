@@ -4,10 +4,12 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 //session admin
-require_once("/../admin_session.php");
+require_once(__DIR__ . '/../functions/auth_functions.php');
+start_session();
+auth_checkSession();
 
 // Connexion à la bdd
-require_once("/../connexion_bdd.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php"); 
 
 
 
@@ -32,13 +34,12 @@ try {
 <head>
   <meta charset="UTF-8" />
   <title>Admin - Menu du jour</title>
-  <link rel="stylesheet" href="./../css/styleguide.css">
-  <link rel="stylesheet" href="./../css/globals.css">
-  <link rel="stylesheet" href="./../css/admin-php.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="shortcut icon" href="../assets/icons/favicon.svg" type="image/x-icon">
 </head>
 <body>
 
- <?php require_once("/../header.php"); ?>
+ <?php require_once("../includes/header.php"); ?>
 
   <div class="confirm-display">
     <p class="texte-confirm"></p>

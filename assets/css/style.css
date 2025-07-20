@@ -40,18 +40,18 @@
     --h3-font-weight: 600;
     --h3-font-size: 2.4rem;
     --paragraphes-font-size: 1.6rem;
-    --h1-tablet-font-size: 4.5em;
-    --h2-tablet-font-size: 4em;
-    --h3-tablet-font-size: 2.5em;
-    --h1-mobile-font-size: 3.2em;
-    --h2-mobile-font-size: 2.4em;
-    --h3-mobile-font-size: 2em;
-    --paragraphes-mobile-font-size: 0.95em;
-    --carte-jour-mobile-font-size: 1.5em;
+    --h1-tablet-font-size: 4.5rem;
+    --h2-tablet-font-size: 4rem;
+    --h3-tablet-font-size: 2.5rem;
+    --h1-mobile-font-size: 3.2rem;
+    --h2-mobile-font-size: 2.4rem;
+    --h3-mobile-font-size: 2rem;
+    --paragraphes-mobile-font-size: 1.5rem;
+    --carte-jour-mobile-font-size: 1.5rem;
     --elements-menu-mobile-font-size: 1rem;
     --description-menu-mobile-font-size: 0.75em;
-    --menu-nav-font-size: 1em;
-    --menu-nav-mobile-font-size: 1.5em;
+    --menu-nav-font-size: 1.6rem;
+    --menu-nav-mobile-font-size: 1.7rem;
     --box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.10);
     --cta-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.15);
     --deep-shadow: 1px 1px 2px 0px rgba(0, 0, 0, 0.3);
@@ -70,7 +70,7 @@
   border:0;
   font:inherit;
   vertical-align:baseline;
-  line-height: 2.4rem;
+  line-height: 1.2;
 }
 
 *::selection {
@@ -117,6 +117,7 @@ address {
   color: white;
   text-align: center;
   padding: 16px 32px;
+  margin: auto;
   background-color: var(--bleu-moyen);
   border-radius: 10px;
   box-shadow: var(--deep-shadow);
@@ -216,7 +217,7 @@ p {
   }
 
   p {
-    font-size: 1em;
+    font-size: var(--paragraphes-font-size);
   }
 }
 
@@ -280,7 +281,7 @@ p {
   display: block;
   color: #FFF;
   text-align: center;
-  font-size: 1em;
+  font-size: 1.6em;
   font-weight: 700;
   background-color: var(--cta);
   border-radius: 10px;
@@ -485,7 +486,7 @@ header .cta {
 .show-overlap #burger-overlap {
   opacity: 1;
   width: 100%;
-  min-width: 360px;
+  min-width: 315px;
   left: 0;
   z-index: 2;
 }
@@ -502,7 +503,15 @@ header .cta {
   transform: rotate(45deg);
 }
 
+/* menu burger tablet */
 
+@media (min-width: 768px) 
+{
+  #contact-container {
+    max-width: 40%;
+  }
+  
+}
 
 /***************************header desktop ****************************/
 
@@ -772,7 +781,7 @@ footer .socials {
 /* mobile */
   
 
-  main{
+  #index{
   padding-top: var(--header-height, 55px);
   }
 
@@ -788,7 +797,7 @@ footer .socials {
 
   #hero .texte {
     color: white;
-    margin-top: 16px;
+    margin-top: 32px;
     margin-bottom: 32px;
     width: 100%;
     height: 100%;
@@ -799,8 +808,8 @@ footer .socials {
   .call-to-action {
     display: flex;
     flex-direction: column;
-    gap: 5vh;
-    margin-top: 7vh;
+    gap: 32px;
+    margin-top: 50px;
   }
 
   #hero .texte .cta {
@@ -858,8 +867,6 @@ footer .socials {
   }
   
   /* main aprés hero */
-
- 
 
   .about,
   .reservations,
@@ -926,21 +933,20 @@ footer .socials {
 
   @media screen and (min-width: 1024px) {
 
-    main{
+    #index {
+      margin: 0;
       gap: 0;
       padding: 0;
     }
-
     /* hero */
    
     #hero {
       height: calc(100vh - var(--header-height));
       background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(../img/index-hero3.webp);
       background-size: cover, cover;         
-      background-position: center, 0 -100px;   /*pour centre le gradient qui sert de voile et décaler l'image de fond */
+      background-position: center, center;   /*pour centre le gradient qui sert de voile et décaler l'image de fond */
       background-repeat: no-repeat, no-repeat;
       max-height: 1590px;
-
     }
 
     #hero .texte {
@@ -1000,10 +1006,6 @@ footer .socials {
 
 @media screen and (min-width: 1400px) {
 
-  main{
-    padding-bottom: 0;
-  }
-
   .texte h2 {
     padding: 24px 112px;
   }
@@ -1037,7 +1039,6 @@ h1 {
   .card-jour.non-visible,
   .card-plats.non-visible {
     opacity: 0;
-    /* transform: translateY(0);  */
   }
   
 
@@ -1210,47 +1211,17 @@ p.sides {
 
 @media screen and (min-width: 1024px) {
 
-/* animation en css pour palier au manque de js (pas pertinent et génant, a cause des filtres) */
- 
-/* .plats-du-jour h2 {
-  opacity: 0;
-  animation: appear 2s ease-out 1s forwards;
-}
-
-.plats-du-jour span {
-  opacity: 0;
-  animation: appear 2s ease-out 1s forwards;
-}
-
-.plats-du-jour .jour-un {
-  opacity: 0;
-  animation: appear 2s ease-out 1.5s forwards;
-}
-
-.plats-du-jour .jour-deux {
-  opacity: 0;
-  animation: appear 2s ease-out 2s forwards;
-}
-
-.plats-du-jour .jour-trois {
-  opacity: 0;
-  animation: appear 2s ease-out 2.5s forwards;
-} */
 
  .mobile {
   display: none;   /*pour empécher l'affichage des titres de section de carte sans filtre*/
   }
 
   .filtre {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  align-self: stretch;
-}
-
-  /* .bord{
-    display: none;
-  } */
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    align-self: stretch;
+  }
 
   main {
     margin: auto 200px;
@@ -1326,14 +1297,6 @@ p.sides {
   align-items: center;
 } */
 
-h1 {
-  align-self: center;
-}
-
-h2 {
-  margin: 16px;
-}
-
 
 .intro {
   padding: 0 20px;
@@ -1372,11 +1335,6 @@ input {
   border-radius: 10px;
   padding: 5px 10px;
   box-shadow: var(--box-shadow)
-}
-
-h2 {
-  color:black;
-  text-align: center;
 }
 
 p.condition,
@@ -1507,14 +1465,7 @@ p.plugin-info {
   gap: 12px; 
 } 
 
-h1 {
-  align-self: center;
-  margin-bottom: 16px;
-}
 
-h2 {
-  align-self: flex-start;
-}
 
 img.img-desktop,
 img.img-mobile {
@@ -1889,30 +1840,10 @@ select {
 
 /* import depuis admin-php.css */
 
-*{
-    margin: 0;
-    text-align: center;
-    padding: 0;
-}
 
-main {
-    justify-content: center;
-}
-
-.cta:hover {
-  transform: scale(1);
-}
 .cta.send {
   width: auto;
   margin: 48px auto;
-}
-
-h1 {
-  font-family: "Lato";
-}
-
-h2 {
-  margin-bottom: 32px;
 }
 
 .utilities {
@@ -1925,8 +1856,6 @@ h2 {
     padding-top: 24px;
 
   }
-
-
 
 .cta.logout {
     display: block;

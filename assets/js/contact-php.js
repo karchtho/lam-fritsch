@@ -30,125 +30,137 @@ function isValidEmail (email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-form.addEventListener('submit', function(e){
-    e.preventDefault();
-  
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
 
-    // On récupère les valeurs brutes
-    const lastNameRaw = form.lastName.value.trim();
-    const firstNameRaw = form.firstName.value.trim();
-    const emailRaw = form.email.value.trim();
-    const phoneNumberRaw = form.phoneNumber.value.trim();
-    const dateTimeRaw = form.dateTime.value.trim();
-    const groupSizeRaw = form.groupSize.value.trim();
-    const eventTypeRaw = form.eventType.value.trim();
-    const messageRaw = form.message.value.trim();
-    const subscribeNews = form.subscribeNews.checked;
+  // On récupère les valeurs brutes
+  const lastNameRaw = form.lastName.value.trim();
+  const firstNameRaw = form.firstName.value.trim();
+  const emailRaw = form.email.value.trim();
+  const phoneNumberRaw = form.phoneNumber.value.trim();
+  const dateTimeRaw = form.dateTime.value.trim();
+  const groupSizeRaw = form.groupSize.value.trim();
+  const eventTypeRaw = form.eventType.value.trim();
+  const messageRaw = form.message.value.trim();
+  const subscribeNews = form.subscribeNews.checked;
 
-    const groupSize = parseInt(groupSizeRaw, 10);
+  const groupSize = parseInt(groupSizeRaw, 10);
 
-    // Réinitialisation des flags
-    // let inputLastNameIsValid = false;
-    // let inputFirstNameIsValid = false;
-    // let inputEmailIsValid = false;
-    // let inputGroupSizeIsValid = false;
+  let errorMessage = "";
 
-    let errorMessage = "";
+  // Validation des champs sur la donnée brute
+  if (lastNameRaw === "" || !isValidName(lastNameRaw) || lastNameRaw.length > 50) {
+    errorMessage = "Veuillez entrer un nom valide (lettres, espaces, tirets, apostrophes).";
+  }
+  else if (firstNameRaw === "" || !isValidName(firstNameRaw) || firstNameRaw.length > 50) {
+    errorMessage = "Veuillez entrer un prénom valide (lettres, espaces, tirets, apostrophes).";
+  }
+  else if (!isValidEmail(emailRaw) || emailRaw.length > 100) {
+    errorMessage = "Veuillez entrer une adresse e-mail valide.";
+  }
+  else if (phoneNumberRaw === "" || !isValidPhoneNumber(phoneNumberRaw)) {
+    errorMessage = "Veuillez entrer un numéro de téléphone valide.";
+  }
+  else if (isNaN(groupSize) || groupSize < 16 || groupSize > 100) {
+    errorMessage = "Le nombre de convives doit être compris entre 16 et 100.";
+  }
+  else if (messageRaw.length > 1000) {
+    errorMessage = "Votre message est trop long.";
+  }
 
-    // Validation des champs sur la donnée brute
-    if (lastNameRaw === "" || !isValidName(lastNameRaw) || lastNameRaw.length > 50) {
-        errorMessage = "Veuillez entrer un nom valide (lettres, espaces, tirets, apostrophes).";
-    } 
-    else if (firstNameRaw === "" || !isValidName(firstNameRaw) || firstNameRaw.length > 50) {
-        errorMessage = "Veuillez entrer un prénom valide (lettres, espaces, tirets, apostrophes).";
-    }
-    else if (!isValidEmail(emailRaw) ||emailRaw.length > 100) {
-        errorMessage = "Veuillez entrer une adresse e-mail valide.";
-    }
-    else if (phoneNumberRaw === "" || !isValidPhoneNumber(phoneNumberRaw)) {
-        errorMessage = "Veuillez entrer un numéro de téléphone valide."
-    }
-    else if (isNaN(groupSize) || groupSize < 16 || groupSize > 100) {
-        errorMessage = "Le nombre de convives doit être compris entre 16 et 100.";
-        // console.log(groupSize); 
-    }
-    else if (messageRaw.length > 1000) {
-      errorMessage = "Votre message est trop long."
-    }
-    
+  // Si pas d'erreur, on envoie
+  if (errorMessage === "") {
+    // popUp.classList.add("active");
+    // validation.innerText = "Formulaire envoyé, merci !";
+    // popUp.classList.add("validation-succes");
+    // popUp.classList.remove("validation-error");
+    // document.body.classList.add("no-scroll");
 
-    // si il n'y pas de message d'erreur, il n'y a pas d'erreur et on peut enregistrer le contenu du formulaire
+    grecaptcha.ready(function () {
+      grecaptcha.execute('6Lc7PIkrAAAAAKYvjeIdLRy4b-naNQm2JCXxNRAX', { action: 'contact' })
+        .then(function (token) {
+          const contact = {
+            recaptchaToken: token,
+            lastName: sanitizeInput(lastNameRaw),
+            firstName: sanitizeInput(firstNameRaw),
+            email: sanitizeInput(emailRaw),
+            phoneNumber: sanitizeInput(phoneNumberRaw),
+            dateTime: new Date(dateTimeRaw).toLocaleString(),
+            eventType: sanitizeInput(eventTypeRaw),
+            message: sanitizeInput(messageRaw),
+            check: subscribeNews
+          };
 
-    if (errorMessage === "") {
-        popUp.classList.add("active")
-        validation.innerText = "Formulaire envoyé, merci !";
-        popUp.classList.add("validation-succes");
-        popUp.classList.remove("validation-error");
-        document.body.classList.add("no-scroll")
-        // Ici, tu peux envoyer le formulaire via AJAX si besoin
+          fetch("../ajax/contact_save.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(contact)
+          })
+            .then(res =>{
+              if (!res.ok) {
+                throw new Error("Erreur serveur :" + res.statusText);
+                
+              }
+              return res.json()} )
+            .then(response => {
+              if (response.success) {
+                validation.innerText = "Formulaire envoyé, merci !";
+                popUp.classList.add("validation-succes");
+                popUp.classList.remove("validation-error");
+                document.body.classList.add("no-scroll");
+              } else {
+                validation.innerText = "Erreur lors de l'envoi du message.";
+                popUp.classList.add("validation-error");
+                popUp.classList.remove("validation-succes");
+                document.body.classList.add("no-scroll");
+              }
+            })
+            .catch((error) => {
+              validation.innerText = `Erreur technique, veuillez réessayer. ${error}`;
+              popUp.classList.add("validation-error");
+              popUp.classList.remove("validation-succes");
+              document.body.classList.add("no-scroll");
+              console.log(error);
+              
+            });
 
-          // On sanitize uniquement pour l'affichage ou l'envoi
-        const contact = {
-             lastName: sanitizeInput(lastNameRaw),
-             firstName: sanitizeInput(firstNameRaw),
-             email: sanitizeInput(emailRaw),
-             phoneNumber: sanitizeInput(phoneNumberRaw),
-             dateTime: new Date(dateTimeRaw).toLocaleString(),
-             eventType: sanitizeInput(eventTypeRaw),
-             message: sanitizeInput(messageRaw),
-             check: subscribeNews
-        };
-
-       fetch("/../assets/php/contact_save.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(contact)
-      })
-      .then(res => res.json())
-      .then(response => {
-        if (response.success) {
-          validation.innerText = "Formulaire envoyé, merci !";
-          popUp.classList.add("validation-succes");
-          popUp.classList.remove("validation-error");
-          document.body.classList.add("no-scroll")
           form.reset();
-        } else {
-          validation.innerText = "Erreur lors de l'envoi du message.";
-          popUp.classList.add("validation-error");
-          popUp.classList.remove("validation-succes");
-          document.body.classList.add("no-scroll")
-        }
-      })
-      .catch(() => {
-        validation.innerText = "Erreur technique, veuillez réessayer.";
-        popUp.classList.add("validation-error");
-        popUp.classList.remove("validation-succes");
-      });
 
-      form.reset();
-    } 
-    else {
-      document.querySelector(".validation-card").classList.add("active");
-      validation.innerText = errorMessage;
-      popUp.classList.add("validation-error");
-      popUp.classList.remove("validation-succes");
-      document.body.classList.add("no-scroll")
-    }
+          if (validationTimeout) {
+            clearTimeout(validationTimeout);
+          }
 
-  // reset de la valeur 
+          // validationTimeout = setTimeout(function () {
+          //   validation.innerText = "";
+          //   popUp.classList.remove("validation-error");
+          //   popUp.classList.remove("validation-succes");
+          //   form.classList.remove("active");
+          //   document.body.classList.remove("no-scroll");
+          // }, 4000);
+        });
+    });
+
+  } else {
+    document.querySelector(".validation-card").classList.add("active");
+    validation.innerText = errorMessage;
+    popUp.classList.add("validation-error");
+    popUp.classList.remove("validation-succes");
+    document.body.classList.add("no-scroll");
 
     if (validationTimeout) {
-        clearTimeout(validationTimeout);
+      clearTimeout(validationTimeout);
     }
 
     validationTimeout = setTimeout(function () {
-        validation.innerText = "";
-        popUp.classList.remove("validation-error");
-        popUp.classList.remove("validation-succes");
-        form.classList.remove("active");
-        document.body.classList.remove("no-scroll")
+      validation.innerText = "";
+      popUp.classList.remove("validation-error");
+      popUp.classList.remove("validation-succes");
+      form.classList.remove("active");
+      document.body.classList.remove("no-scroll");
     }, 4000);
+  }
 });
+
 
 
 // Bouton pour fermer la fenêtre de message d'information et réinitialiser le timeout
@@ -189,16 +201,3 @@ document.addEventListener("DOMContentLoaded", function() {
     dateTimeInput.value = formatted;
   }
 });
-
-// Affichage de la date d'aujourd'hui dans le formulaire vesrion compacte
-
-// document.addEventListener("DOMContentLoaded", function() {
-//   const dateTimeInput = form.querySelector('input[type="datetime-local"]');
-//   if (dateTimeInput) {
-//     const now = new Date();
-//     // Format : YYYY-MM-DDTHH:MM (sans les secondes)
-//     const pad = n => n.toString().padStart(2, '0');
-//     const formatted = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
-//     dateTimeInput.value = formatted;
-//   }
-// });

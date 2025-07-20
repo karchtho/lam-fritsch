@@ -14,9 +14,9 @@
 
   <body>
 
-  <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
 
-<main class="index">
+    <main id="index">
    
       <!------------------------- hero --------------------->
 

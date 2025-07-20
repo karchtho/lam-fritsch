@@ -3,7 +3,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/connexion/db.php"); 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php"); 
 
 // Fetch all plats
 $stmt = $pdo->query("SELECT * FROM carte WHERE visible = 1 ORDER BY categorie, ordre, nom");

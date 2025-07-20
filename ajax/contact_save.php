@@ -1,16 +1,27 @@
 <?php
-// filepath: c:\xampp\htdocs\lami-fritsch-version-backend\assets\php\contact_save.php
-//session admin
-require_once("/../admin_session.php");
-header('Content-Type: application/json');
 
-require_once("/../connexion_bdd.php");
+require_once("../includes/db.php");
+require_once("../config/config.php");
+header('Content-Type: application/json');
 
 try {
 // Vérifie que le formulaire a été soumis
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Récupère les données JSON envoyées par le JS
     $data = json_decode(file_get_contents('php://input'), true);
+
+    // --- RECAPTCHA v3 verification ---
+    $recaptchaToken = $data['recaptchaToken'] ?? '';
+    $recaptchaSecret = $captchaKeyServer;
+
+    $recaptchaUrl = 'https://www.google.com/recaptcha/api/siteverify';
+    $recaptchaResponse = file_get_contents($recaptchaUrl . '?secret=' . urlencode($recaptchaSecret) . '&response=' . urlencode($recaptchaToken));
+    $recaptchaResult = json_decode($recaptchaResponse, true);
+
+    if (!$recaptchaResult['success'] || $recaptchaResult['score'] < 0.5) {
+        echo json_encode(['success' => false, 'error' => 'reCAPTCHA verification failed']);
+        exit();
+    }
+    // --- END RECAPTCHA ---
 
     $lastName = trim($data['lastName'] ?? '');
     $firstName = trim($data['firstName'] ?? '');

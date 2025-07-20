@@ -2,7 +2,7 @@
 //session admin
 // require_once("/../admin_session.php");
 // Connexion à la bdd
-require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/connexion/db.php"); 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php"); 
 
 try {
 

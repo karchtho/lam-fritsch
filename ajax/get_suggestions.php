@@ -1,6 +1,6 @@
 <?php
 // Connexion à la bdd
-require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/connexion/db.php"); 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php"); 
 
 try{
 $suggestions = $pdo->query("SELECT id, nom, prix FROM suggestions WHERE visible = 1 ORDER BY nom")->fetchAll(PDO::FETCH_ASSOC);

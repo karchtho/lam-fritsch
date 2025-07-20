@@ -153,6 +153,7 @@
 
     <script src="/lami-fritsch/assets/js/contact-php.js"></script>
     <script src="/lami-fritsch/assets/js/global.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6Lc7PIkrAAAAAKYvjeIdLRy4b-naNQm2JCXxNRAX"></script>  
   </body>
 </html>
   
