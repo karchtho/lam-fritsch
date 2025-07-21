@@ -8,6 +8,11 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: "Dancing Script";
+  src: url(../fonts/DancingScript-Bold.ttf);
+  font-weight: bold;
+}
 
 @font-face {
   font-family: "Lato";
@@ -47,9 +52,10 @@
     --h2-mobile-font-size: 2.4rem;
     --h3-mobile-font-size: 2rem;
     --paragraphes-mobile-font-size: 1.5rem;
-    --carte-jour-mobile-font-size: 1.5rem;
-    --elements-menu-mobile-font-size: 1rem;
-    --description-menu-mobile-font-size: 0.75em;
+    --carte-jour-mobile-font-size: 2.4rem;
+    --jour-pdj: "Dancing Script";
+    --elements-menu-mobile-font-size: 1.5rem;
+    --description-menu-mobile-font-size: 1.2rem;
     --menu-nav-font-size: 1.6rem;
     --menu-nav-mobile-font-size: 1.7rem;
     --box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.10);
@@ -103,9 +109,33 @@ main {
   gap: 40px;
 }
 
+section {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
 ol,
 ul {
   list-style: none;
+}
+
+
+input,
+select,
+textarea {
+  width: 100%;
+  box-shadow: var(--box-shadow);
+  border: 0px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  font-size: 1.4em;
+  background: white;
+}
+
+label {
+  font-size: 1.4rem;
 }
 
 header, 
@@ -117,7 +147,7 @@ address {
   color: white;
   text-align: center;
   padding: 16px 32px;
-  margin: auto;
+  /* margin: auto; */
   background-color: var(--bleu-moyen);
   border-radius: 10px;
   box-shadow: var(--deep-shadow);
@@ -258,21 +288,24 @@ p {
     display: block;
   }
 
-.logo-mobile{
-  display: none;
-  border-radius: 0;
-  box-shadow: none;
-}
+  .logo-mobile{
+    display: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
 
-.logo-desktop {
-  display: block;
-  width: 200px;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 16px 0;
+  .logo-desktop {
+    display: block;
+    width: 200px;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 16px 0;
 
-}
+  }
 
+  section {
+    margin: 0 100px;
+  }
 }
 
 /*************************** cta ***************************/
@@ -1046,8 +1079,10 @@ h1 {
 /************ Plats du jour *************/
 
 
-.plats-du-jour h2 {
+.centre h2 {
   margin-bottom: 16px;
+  font-family: "Dancing Script";
+  font-size: 2.6rem;
 }
 
 .centre {
@@ -1065,7 +1100,6 @@ h1 {
 .plats-du-jour,
 .carte-suggestions {
   display: flex;
-  width: 100%;
   gap: 20px;
   border-radius: 10px;
   overflow: hidden;
@@ -1083,7 +1117,11 @@ h1 {
 
 .plats-du-jour span {
   display: block;
-  padding: 4px;
+  font-size: 1.3rem;
+}
+
+.menu-plat-seul {
+  margin-top: 16px;
 }
 
 .cards-pdj,
@@ -1099,7 +1137,7 @@ h1 {
 .card-jour {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   align-self: stretch;
 } 
 
@@ -1110,9 +1148,10 @@ h1 {
   width: 100%;
 }
 
-.jour {
-  font-size: var(--carte-jour-mobile-font-size);
-  font-weight: var(--h3-font-weight);
+.centre h3 {
+  font-family: var(--jour-pdj);
+  font-weight: bold;
+  font-size: 2.4rem;
 }
 
 .entree,
@@ -1120,6 +1159,7 @@ h1 {
   padding: 8px 0;
   font-family: var(--elements-menu-font-family);
   font-size: var(--elements-menu-mobile-font-size);
+  font-weight: 400;
   align-self: stretch;
 }
 
@@ -1223,10 +1263,6 @@ p.sides {
     align-self: stretch;
   }
 
-  main {
-    margin: auto 200px;
-  }
-
   .centre{
     width: 100%;
     padding: 32px 64px;
@@ -1285,23 +1321,11 @@ p.sides {
 
   .plats-du-jour,
   .carte-suggestions {
-
-    margin: auto 200px;
     width: 60%;
   }
 }
 
 /* import depuis reservation.css */
-
-/* main{
-  align-items: center;
-} */
-
-
-.intro {
-  padding: 0 20px;
-}
-
 
 .plugin-placeholder {
   box-sizing: border-box;
@@ -1310,17 +1334,7 @@ p.sides {
   gap: 32px;
   margin: 0 auto;
   margin-top: 48px;
-  padding: 0 20px;
-  /* max-width: 600px; */
   border-radius: 10px;
-}
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: center;
-  
 }
 
 .header {
@@ -1415,10 +1429,6 @@ p.plugin-info {
   100%  { transform: translateX(-300%); }  /* reste sur la copie, puis reset */
 }
 
-.map {
-    width: 100%;
-    padding: 20px;
-}
 
 @media screen and (min-width: 1024px) {
 
@@ -1457,16 +1467,6 @@ p.plugin-info {
 
 /* import depuis groupe.css */
 
-.intro{
-  display: flex;
-  padding: 0px 20px;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px; 
-} 
-
-
-
 img.img-desktop,
 img.img-mobile {
   box-shadow: var(--box-shadow);
@@ -1477,7 +1477,6 @@ img.img-mobile {
   grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
   gap: 16px; /* Espace entre les images */
   max-width: 100%;
-  padding: 0 20px;
 }
 
 .photo-container {
@@ -1492,51 +1491,6 @@ img.img-mobile {
   height: 100%;
   object-fit: cover;
 }
-
-.formulaire {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin: 0 20px;
-}
-
-input[type="text"],
-input[type="password"],
-input[type=number],
-input[type=email],
-input[type=tel],
-input[type=datetime-local],
-select,
-textarea {
-  width: 100%;
-  box-shadow: var(--box-shadow);
-  border: 0px;
-  padding: 8px 12px;
-  box-sizing: border-box;
-  border-radius: 10px;
-  font-size: 1em;
-  background: white;
-}
-
-/* pour la partie expérimental en php */
-/* 
-input[type="password"] {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  box-shadow: var(--box-shadow);
-  border: 0px;
-  padding: 8px 12px;
-  box-sizing: border-box;
-  border-radius: 10px;
-} */
 
 .nom-prenom {
   display: flex;
@@ -1686,11 +1640,6 @@ input[type="checkbox"]:checked::after {
 
 .validation {
   text-align: center;
-}
-
-.map {
-    width: 100%;
-    padding: 20px;
 }
 
 /*********************** animations  *********************/
@@ -1881,19 +1830,8 @@ legend {
     margin-bottom: 16px;
 }
 
-label {
-    margin-right: 8px;
-}
-
 .login-page form{
   margin: 0 auto;
-}
-
-input, select {
-    margin-right: 16px;
-    padding: 8px 16px;
-    border-radius: 10px;
-    box-shadow: var(--box-shadow);
 }
 
 .carte-list {

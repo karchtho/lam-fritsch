@@ -1,8 +1,5 @@
 <?php
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
 //session admin
 require_once(__DIR__ . '/../functions/auth_functions.php');
 start_session();
@@ -39,7 +36,9 @@ try {
 </head>
 <body>
 
- <?php require_once("../includes/header.php"); ?>
+ <?php require_once("../includes/header.php");
+      echo $_SESSION["admin"];
+ ?>
 
   <div class="confirm-display">
     <p class="texte-confirm"></p>
