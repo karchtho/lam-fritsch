@@ -50,8 +50,8 @@
               il n'a pas vocation à être fonctionnel -->
 
             <form action="" class="formulaire">
-              <label class="sr-only" for=""></label>
-              <input type="text" placeholder="Nombre de couverts">
+              <label for="paxNumber">Nombre de couverts</label>
+              <input type="number" name="pax_number" id="paxNumber" placeholder="">
               <label  class="sr-only" for=""></label>
               <input type="date" value="2025-07-08">
               <label  class="sr-only" for=""></label>

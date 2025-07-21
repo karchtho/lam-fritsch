@@ -219,7 +219,9 @@ foreach ($descs as $desc) {
                 <?php endforeach; ?>
               </div>
             </div>
-
+          </div>  
+        <div class="bord"></div>
+      </section>                      
       <a class="cta" href="/lami-fritsch/pages/reservations.php">Réservations</a>
       
     </main>
