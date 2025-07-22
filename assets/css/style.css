@@ -105,6 +105,7 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   padding-bottom: 40px;
   padding-top: calc(var(--header-height) + 24px);
   gap: 40px;
@@ -930,7 +931,6 @@ footer .socials {
     align-items: center;
     gap: 32px;
     align-self: stretch;
-    padding: 0 20px;
   }
 
 
@@ -1022,6 +1022,7 @@ footer .socials {
       gap: 0;
       flex-direction: row;
       padding: 0;
+      margin: 0;
     }
 
     .texte {
@@ -1121,6 +1122,7 @@ h1 {
 .carte-suggestions {
   display: flex;
   gap: 20px;
+  width: 100%;
   border-radius: 10px;
   margin: 0;
   overflow: hidden;
@@ -1258,6 +1260,11 @@ p.sides {
 
 @media screen and (min-width:768px) {
 
+  #carte-et-menus {
+    margin: 100px;
+  }
+
+
   .description {
     padding-top: 4px;
   }
@@ -1270,6 +1277,11 @@ p.sides {
 
  #carte-et-menus {
   align-items: center;
+ }
+
+ #plats-du-jour,
+ .carte-suggestions {
+  width: auto;
  }
 
  .mobile {
@@ -1286,7 +1298,6 @@ p.sides {
   .centre{
     width: 100%;
     padding: 32px 64px;
-    
   }
 
   .centre h2 {
@@ -1738,6 +1749,7 @@ select {
 #admin-gestion-page {
   margin: 20px;
   gap: 0;
+  align-items: baseline;
 }
 
 #legale h1,

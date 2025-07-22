@@ -85,7 +85,7 @@ foreach ($descs as $desc) {
       </section> 
 
       <!------------------- suggestions ----------------------->
-      <section class="carte-suggestions suggestions">
+      <section class="carte-suggestions">
         <div class="bord"></div>
           <div class="centre">
             <h2 >Les suggestions</h2>
@@ -121,7 +121,7 @@ foreach ($descs as $desc) {
       </section>
 
       <!-- carte -->
-      <section class="carte-suggestions carte">
+      <section class="carte-suggestions">
         <div class="bord"></div>
           <div class="centre">
             <h2 >La carte</h2>
