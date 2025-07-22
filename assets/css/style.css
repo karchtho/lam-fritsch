@@ -1744,13 +1744,12 @@ select {
 /* import depuis legal.css  */
 
 #legale,
-#login-page,
 #admin-gestion-page {
   margin: 20px;
   gap: 0;
   align-items: baseline;
 }
-
+#login-page,
 #admin-page {
   margin: 20px;
   gap: 0;
@@ -1824,7 +1823,16 @@ select {
 
 #admin-page,
 #admin-gestion-page{
-  gap: 40px;
+  gap: 60px;
+}
+
+#plats-du-jour-admin,
+#suggestions-admin,
+#carte-admin {
+  border: 1px solid var(--bleu-fritsch);
+  padding: 18px;
+  border-radius: 10px;
+  background-color: var(--bleu-moyen);
 }
 
 #utilities {
@@ -1839,6 +1847,10 @@ select {
   padding: 8px 16px;
   z-index: 1;
   /* display: none; */
+}
+
+#login-page form {
+  margin: 0 auto;
 }
 
 #utilities img { 
@@ -1876,10 +1888,12 @@ select {
 
 fieldset {
     margin-bottom: 20px;
+    width: 100%;
     padding: 16px;
     border: 1px solid var(--bleu-fritsch);
     border-radius: 10px;
     box-shadow: var(--deep-shadow);
+    background-color: var(--bleu-pale);
 }
 
 legend {
@@ -1888,8 +1902,18 @@ legend {
     font-weight: 600;
 }
 
-#login-page form {
-  margin: 0 auto;
+#suggestions-form fieldset {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+#suggestion-input {
+  width: 70%;
+}
+
+#suggestion-price {
+  width: 30%;
 }
 
 .carte-list {

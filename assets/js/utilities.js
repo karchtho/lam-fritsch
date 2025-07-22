@@ -8,7 +8,7 @@ function sanitizeInput(input) {
 
 // Autorise uniquement lettres, espaces, tirets et apostrophes
 function isValidName(name) {
-  return /^[a-zA-ZÀ-ÿ '-]+$/.test(name);
+  return /^[a-zA-ZÀ-ÿ '-,]+$/.test(name);
 }
 
 function isValidPhoneNumber(phone) {
@@ -52,19 +52,35 @@ function fillDate(inputObject) {
 //  Reset de la modal de vérification formulaire
 
 function resetValidationUi() {
-      validation.innerText = "";
-      popUp.classList.remove("validation-error","validation-succes");
-      form.classList.remove("active");
-      document.body.classList.remove("no-scroll");
-
+  const validation = document.querySelector(".validation");
+  const popUp = document.querySelector(".validation-card");
+  validation.innerText = "";
+  popUp.classList.remove("validation-error","validation-succes");
+  document.body.classList.remove("no-scroll");
 }
 
 // Fonction de popUp de validation
 
 function validationPopUp(message, state) {
-    validation.innerText = message;
-    popUp.classList.remove("validation-success", "validation-error");
-    popUp.classList.add(`validation-${state}`);
-    document.body.classList.add("no-scroll");
+  const validation = document.querySelector(".validation");
+  const popUp = document.querySelector(".validation-card");
+
+  validation.innerText = message;
+  popUp.classList.remove("validation-success", "validation-error");
+  popUp.classList.add(`validation-${state}`);
+  document.body.classList.add("no-scroll");
 }
   
+function closeValidationPopUp() {
+    const btn = document.querySelector(".validation-confirm");
+    let validationTimeout = null;
+
+    validationTimeout = setTimeout(resetValidationUi, 4000);
+
+    btn.addEventListener("click", function () {
+      if (validationTimeout) {
+        clearTimeout(validationTimeout);
+      }
+      resetValidationUi();
+    })
+}

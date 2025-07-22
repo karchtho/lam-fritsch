@@ -1,10 +1,10 @@
 <?php
-//session admin
-require_once("/../admin_session.php");
- // Connexion à la bdd
-require_once("/../connexion_bdd.php");
+require_once("../includes/db.php");
+require_once("../config/config.php");
+header('Content-Type: application/json');
 
 try {
+
     $jours = ['Mercredi','Jeudi','Vendredi'];
 
     foreach ($jours as $jour) {
@@ -58,15 +58,13 @@ try {
     }
 
     $pdo = null;
-    // Redirection après succès
-    header("Location: admin.php?success=1");
+    echo json_encode(["success" => true, "message" => "Menus enregistrés"]);
     exit();
 
 } catch (PDOException $e) {
     // Log interne + message utilisateur neutre
     error_log("Erreur admin_save.php : " . $e->getMessage());
-    http_response_code(500);
-    echo "Une erreur est survenue lors de l'enregistrement.";
+    echo json_encode(["success" => false, "messages" => "Une erreur est survenue lors de l'enregistrement."]) ;
     exit();
 }
 

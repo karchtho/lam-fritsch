@@ -30,7 +30,7 @@ try {
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>Admin - Menu du jour</title>
+  <title>Admin</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="shortcut icon" href="../assets/icons/favicon.svg" type="image/x-icon">
 </head>
@@ -54,21 +54,15 @@ try {
   <main id="admin-page">
     <h1>Admin</h1>
 
-      <section class="plats-du-jour">
+      <section id="plats-du-jour-admin">
         <h2>Plats du jour</h2>
-        <?php if (isset($_GET['success'])): ?>
-          <p class="message-success" style="align-self: center;
-                    text-align: center;
-                    border: 4px solid green;
-                    margin-bottom: 24px;
-                    padding: 8px 16px;
-                    border-radius: 10px;
-                    background: rgba(0, 161, 27, 0.2);">✅ Menu enregistré avec succès !</p>
-        <?php endif; ?> 
 
-        <p class="message"></p>
+        <div class="validation-card">
+          <p class="validation"></p>
+          <button class="validation-confirm cta" type="button">Compris</button>
+        </div>
 
-        <form id="pdj-form" method="POST" action="admin_save.php">
+        <form id="pdj-form" method="POST" action="">
           <?php foreach (['Mercredi','Jeudi','Vendredi'] as $jour): ?>
             <fieldset>
               <legend><?= $jour ?></legend>
@@ -95,27 +89,29 @@ try {
       </section>
 
       <!-- Formulaire Suggestions -->
-      <section class="suggestions-admin">
+      <section id="suggestions-admin">
         <h2>Suggestions</h2>
-        <p class="message-suggestions"></p>
-        <form method="POST" action="admin_save_suggestions.php" id="suggestions-form">
-          <div id="suggestions-list">
-
-           <label for="suggestion">Plat :</label>
-           <input type="text" name="suggestion" id="suggestion" list="suggestions-list-datalist">
-           <datalist id="suggestions-list-datalist"></datalist>
-
-           <label for="prix">Prix :</label>
-           <input type="text" name="prix" id="prix">
-           <div  id="suggestion-btn-container"></div>
         
-          </div>
+        <form method="POST" action="" id="suggestions-form">
+
+          <fieldset>
+            <div id="suggestion-input">
+              <label for="suggestion">Plat :</label>
+              <input type="text" name="suggestion" id="suggestion" list="suggestions-list-datalist">
+              <datalist id="suggestions-list-datalist"></datalist>
+            </div>
+            <div id="suggestion-price">
+              <label for="suggestionPrice">Prix :</label>
+              <input type="text" name="suggestion_price" id="suggestionPrice">
+              <div  id="suggestion-btn-container"></div>
+            </div>  
+          </fieldset>
           
           <button type="submit" class="cta send">Enregistrer la suggestion</button>
         </form>
       </section>
 
-      <section class="carte">
+      <section id="carte-admin">
         <h2>Carte</h2>
         <p class="message-carte"></p>
 
@@ -176,7 +172,9 @@ try {
   
 
     <!-- <script src="../assets/js/cats.js"></script> -->
+     <script src="../assets/js/utilities.js"></script>
     <script src="../assets/js/global.js"></script>
+    <script src="../assets/js/admin.js"></script>
     <!-- <script src="../assets/js/admin-pdj.js"></script>
     <script src="../assets/js/admin-suggestions.js"></script>
     <script src="../assets/js/admin-carte.js"></script> -->

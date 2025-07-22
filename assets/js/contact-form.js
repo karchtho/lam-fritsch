@@ -1,6 +1,4 @@
 const form = document.querySelector("form");
-const validation = document.querySelector(".validation");
-const popUp = document.querySelector(".validation-card");
 const btn = document.querySelector(".validation-confirm");
 const inputDateTime = form.querySelector('input[type="datetime-local"]')
 
@@ -46,8 +44,7 @@ form.addEventListener('submit', function (e) {
 
   // Si pas d'erreur, on envoie
   if (errorMessage === "") {
-    console.log(dateTimeRaw);
-    
+
     grecaptcha.ready(function () {
       grecaptcha.execute('6Lc7PIkrAAAAAKYvjeIdLRy4b-naNQm2JCXxNRAX', { action: 'contact' })
         .then(function (token) {
@@ -76,25 +73,22 @@ form.addEventListener('submit', function (e) {
             .then(response => {
               if (response.success) {
                 validationPopUp("Formulaire envoyé, merci !", "succes")
+                closeValidationPopUp();
               } else {
                 validationPopUp("Erreur lors de l'envoi du message.", "error")
+                closeValidationPopUp();
               }
             })
             .catch((error) => {
               validationPopUp('Erreur technique, veuillez réessayer.', "error")
+              closeValidationPopUp();
               console.warn(error.message);
             });
              console.log(contact.dateTime);
-              
             form.reset();
             setTimeout(() => fillDate(inputDateTime), 10);
 
-            // Reset timout si présent
-            if (validationTimeout) {
-              clearTimeout(validationTimeout);
-            }
-            // Initialisation du timeout
-            validationTimeout = setTimeout(resetValidationUi, 4000);
+            closeValidationPopUp();
         });
     });
   } 
@@ -102,29 +96,9 @@ form.addEventListener('submit', function (e) {
   // Sinon, on envoie pas
   else {
     validationPopUp(errorMessage, "error")
-    // Reset timout si présent
-    if (validationTimeout) {
-      clearTimeout(validationTimeout);
-    }
-    // Initialisation du timeout
-    validationTimeout = setTimeout(resetValidationUi, 4000);
+    closeValidationPopUp();
   }
 });
-
-
-
-// Bouton pour fermer la fenêtre de message d'information et réinitialiser le timeout
-
-btn.addEventListener("click", function(){
-  resetValidationUi()
-  if (validationTimeout) {
-      clearTimeout(validationTimeout);
-  }
-});
-
-
-// Affichage de la date d'aujourd'hui dans le formulaire
-// Quand la page est chargée...
 
 document.addEventListener("DOMContentLoaded", fillDate(inputDateTime));
 
