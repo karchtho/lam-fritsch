@@ -54,7 +54,7 @@ $pdo = null;
   <div class="utilities">         
       <a class="cta" href="/../admin.php">Retour</a>
   </div>
-  <main>
+  <main id="admin-gestion-page">
     
     <h1>Gestion de la bibliothèque</h1>
     <section class="gestion-table">

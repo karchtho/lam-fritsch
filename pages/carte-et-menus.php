@@ -44,7 +44,7 @@ foreach ($descs as $desc) {
       <h1>Carte et menus</h1>
 
       <!------------------------ plats du jour --------------------------->
-      <section class="plats-du-jour">
+      <section id="plats-du-jour">
         <div class="bord"></div>
         <div class="centre">
           <div class="head">
