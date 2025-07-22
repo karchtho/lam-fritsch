@@ -20,13 +20,7 @@
       <h1>Réservations</h1>
 
       <section class="intro">
-          <p>
-            Pour votre réservation, merci d’utiliser le formulaire ci-dessous.
-          </p>
-          <p>
-            Pour vos événements, ou groupe de plus de 15 personnes, 
-            merci de vous diriger vers la page “groupe”.
-          </p>
+
       </section>
       
       <section class="bas">
@@ -39,23 +33,30 @@
           </div>
         </div>
 
-        <div class="plugin-placeholder">
-            <div class="header">
-              <h2>L'ami Fritsch</h2>
-              <p class="condition">Afin de pouvoir satisfaire tout le monde, nous nous permettons, sans nouvelles de votre part, de redonner la table après 15 mn de retard. Merci de votre compréhension</p>
-            </div>
-
-            <!-- ce formulaire sert uniquement à montrer ce à quoi pourrait 
-            ressembler le site avec un plug-in externe de réservation,
-              il n'a pas vocation à être fonctionnel -->
+        <div id="plugin-placeholder">
+          <div class="form-container">  
+            <h2>L'ami Fritsch</h2>
+            <p>
+              Pour votre réservation, merci d’utiliser le formulaire ci-dessous.
+            </p>
+            <p>
+              Pour vos événements, ou groupe de plus de 15 personnes, 
+              merci de vous diriger vers la page “groupe”.
+            </p>            
 
             <form action="" class="formulaire">
-              <label for="paxNumber">Nombre de couverts</label>
-              <input type="number" name="pax_number" id="paxNumber" placeholder="">
-              <label  class="sr-only" for=""></label>
-              <input type="date" value="2025-07-08">
-              <label  class="sr-only" for=""></label>
-              <input type="time" value="18:45">
+              <label for="paxNumber">Nombre de couverts :</label>
+              <input type="number" name="pax_number" id="paxNumber" placeholder="Choisir un chiffre un 1 et 15">
+              <label for="date">Date et heure :</label>
+              <input type="date" name="date" id="date">
+              <label for="time">Heure :</label>
+              <input type="time" id="time" value="18:45">
+                          <p class="condition">Afin de pouvoir satisfaire tout le monde, 
+              nous nous permettons, 
+              sans nouvelles de votre part, 
+              de redonner la table après 15 mn 
+              de retard. Merci de votre compréhension
+            </p>
               <input class="plugin-cta cta" type="submit" value="Réserver">
               <div class="info-plugin">
                 <div class="dash"></div>
@@ -63,6 +64,7 @@
               </div>  
             </form>
           </div>
+        </div>
       </section>
 
       <section class="map">

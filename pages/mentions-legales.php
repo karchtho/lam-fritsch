@@ -85,7 +85,7 @@
     <!-- footer --> 
     <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/footer.php"); ?>
 
-    <script src="/lami-fritsch/assets/js/global.js"></script>    
+    <script src="../assets/js/global.js"></script>    
   </body>
 </html>
   

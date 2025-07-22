@@ -1,7 +1,8 @@
 <?php
+start_session();
+
 require_once('../includes/db.php');
 require_once('../functions/auth_functions.php');
-start_session();
 
 if (!empty($_SESSION['admin'])) {
     header('Location: admin.php');
