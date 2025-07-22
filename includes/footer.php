@@ -12,9 +12,10 @@
       <nav class="contact-container">
         
         <address>
-          <p>L'ami Fritsch</p>
-          <p>9, rue principale, 67350</p>
-          <p>Ettendorf</p>
+          <p>
+            L'ami Fritsch <br>
+            9, rue principale, 67350 <br>
+            Ettendorf <br>
           <p>Tél : <a href="tel:0368038167">03.68.03.81.67</a></p>
           <p>Mail : <a href="mailto:lamifritsch@orange.fr">lamifritsch@orange.fr</a></p> 
         </address>

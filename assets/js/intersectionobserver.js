@@ -84,7 +84,7 @@
 
 
 // déclarer une variable pour sélectionner les bonnes classes css
-const plats = document.querySelectorAll('.card-plats, .card-jour, .plats-du-jour h2, .plats-du-jour span');
+const plats = document.querySelectorAll('.card-plats, .card-jour, #plats-du-jour h2, #plats-du-jour span');
 
 // //Création de la fonction Intersction Observer
 function initializeObserver() {
