@@ -27,10 +27,9 @@ function isValidEmail (email) {
 // Remplissage de date ou autre 
 
   // On cherche le champ de type "datetime-local" dans le formulaire
-function fillDate(inputDate) {
+function fillDate(inputObject) {
 
-    const dateTimeInput = inputDate;
-    if (dateTimeInput) {
+    if (inputObject) {
         // On crée un objet Date pour avoir la date et l'heure actuelles
         const now = new Date();
 
@@ -45,7 +44,7 @@ function fillDate(inputDate) {
         const formatted = `${year}-${month}-${day}T${hours}:${minutes}`;
 
         // On met cette valeur dans le champ du formulaire
-        dateTimeInput.value = formatted;
+        inputObject.value = formatted;
     } 
  }
 
@@ -57,6 +56,7 @@ function resetValidationUi() {
       popUp.classList.remove("validation-error","validation-succes");
       form.classList.remove("active");
       document.body.classList.remove("no-scroll");
+
 }
 
 // Fonction de popUp de validation

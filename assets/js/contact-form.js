@@ -2,7 +2,7 @@ const form = document.querySelector("form");
 const validation = document.querySelector(".validation");
 const popUp = document.querySelector(".validation-card");
 const btn = document.querySelector(".validation-confirm");
-const inputDate = form.querySelector('input[type="datetime-local"]')
+const inputDateTime = form.querySelector('input[type="datetime-local"]')
 
 let validationTimeout = null
 
@@ -68,26 +68,26 @@ form.addEventListener('submit', function (e) {
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(contact)
             })
-              .then(res =>{
-                if (!res.ok) {
-                  throw new Error("Erreur serveur :" + res.statusText);
-                }
-                return res.json()} )
-              .then(response => {
-                if (response.success) {
-                  validationPopUp("Formulaire envoyé, merci !", "succes")
-                } else {
-                  validationPopUp("Erreur lors de l'envoi du message.", "error")
-                }
-              })
-              .catch((error) => {
-                validationPopUp(`Erreur technique, veuillez réessayer. ${error}`, "error")
-                console.warn(error);
-              });
+            .then(res =>{
+              if (!res.ok) {
+                throw new Error("Erreur serveur :" + res.statusText);
+              }
+              return res.json()} )
+            .then(response => {
+              if (response.success) {
+                validationPopUp("Formulaire envoyé, merci !", "succes")
+              } else {
+                validationPopUp("Erreur lors de l'envoi du message.", "error")
+              }
+            })
+            .catch((error) => {
+              validationPopUp(`Erreur technique, veuillez réessayer. ${error.message}`, "error")
+              console.warn(error);
+            });
              console.log(contact.dateTime);
               
             form.reset();
-            setTimeout(() => fillDate(inputDate), 10);
+            setTimeout(() => fillDate(inputDateTime), 10);
 
             // Reset timout si présent
             if (validationTimeout) {
@@ -116,21 +116,17 @@ form.addEventListener('submit', function (e) {
 // Bouton pour fermer la fenêtre de message d'information et réinitialiser le timeout
 
 btn.addEventListener("click", function(){
-    validation.innerText = "";
-    popUp.classList.remove("validation-error");
-    popUp.classList.remove("validation-succes");
-    document.body.classList.remove("no-scroll")
-
-    if (validationTimeout) {
-        clearTimeout(validationTimeout);
-    }
+  resetValidationUi()
+  if (validationTimeout) {
+      clearTimeout(validationTimeout);
+  }
 });
 
 
 // Affichage de la date d'aujourd'hui dans le formulaire
 // Quand la page est chargée...
 
-document.addEventListener("DOMContentLoaded", fillDate(inputDate));
+document.addEventListener("DOMContentLoaded", fillDate(inputDateTime));
 
 
 
