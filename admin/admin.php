@@ -1,13 +1,12 @@
 <?php
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
 //session admin
-require_once("/../admin_session.php");
+require_once(__DIR__ . '/../functions/auth_functions.php');
+start_session();
+auth_checkSession();
 
 // Connexion à la bdd
-require_once("/../connexion_bdd.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php"); 
 
 
 
@@ -32,13 +31,13 @@ try {
 <head>
   <meta charset="UTF-8" />
   <title>Admin - Menu du jour</title>
-  <link rel="stylesheet" href="./../css/styleguide.css">
-  <link rel="stylesheet" href="./../css/globals.css">
-  <link rel="stylesheet" href="./../css/admin-php.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="shortcut icon" href="../assets/icons/favicon.svg" type="image/x-icon">
 </head>
 <body>
 
- <?php require_once("/../header.php"); ?>
+ <?php require_once("../includes/header.php");
+ ?>
 
   <div class="confirm-display">
     <p class="texte-confirm"></p>
@@ -48,11 +47,11 @@ try {
     </div>
   </div>
 
-  <div class="utilities">
-    <a class="cta gestion" href="admin_gestion.php">Gestion</a>
-    <a class="cta logout" href="logout.php">Déconnexion</a>
+  <div id="utilities">
+    <a class="cta gestion" href="admin_gestion.php"><img src="../assets/icons/gestion.svg" alt=""></a>
+    <a class="cta logout" href="logout.php"><img src="../assets/icons/logout.svg" alt=""></a>
   </div> 
-  <main>
+  <main id="admin-page">
     <h1>Admin</h1>
 
       <section class="plats-du-jour">
@@ -69,14 +68,14 @@ try {
 
         <p class="message"></p>
 
-        <form method="POST" action="admin_save.php">
+        <form id="pdj-form" method="POST" action="admin_save.php">
           <?php foreach (['Mercredi','Jeudi','Vendredi'] as $jour): ?>
             <fieldset>
               <legend><?= $jour ?></legend>
-              <label>Entrée :</label>
-              <input type="text" name="entree_nouvelle[<?= $jour ?>]" list="entrees-list">
-              <label>Plat :</label>
-              <input type="text" name="plat_nouveau[<?= $jour ?>]" list="plats-list">
+              <label for="newStarter<?= htmlspecialchars($jour) ?>">Entrée :</label>
+              <input type="text" id="newStarter<?= htmlspecialchars($jour) ?>" name="entree_nouvelle[<?= $jour ?>]" list="entrees-list">
+              <label for="newDish<?= htmlspecialchars($jour) ?>">Plat :</label>
+              <input type="text" id="newDish<?= htmlspecialchars($jour) ?>" name="plat_nouveau[<?= $jour ?>]" list="plats-list">
             </fieldset>
           <?php endforeach; ?>
 
@@ -91,7 +90,7 @@ try {
             <?php endforeach; ?>
           </datalist>
 
-          <button class="cta send" type="submit" value="Enregistrer">Enregistrer les pats du jour</button>
+          <button class="cta" type="submit">Enregistrer les pats du jour</button>
         </form>
       </section>
 
@@ -172,14 +171,14 @@ try {
 
   </main>
   
-<?php require_once("/../footer.php"); ?>
+<?php require_once("../includes/footer.php"); ?>
 
   
 
-    <script src="./../js/cats.js"></script>
-    <script src="./../js/global.js"></script>
-    <script src="./../js/admin-pdj.js"></script>
-    <script src="./../js/admin-suggestions.js"></script>
-    <script src="./../js/admin-carte.js"></script>
+    <!-- <script src="../assets/js/cats.js"></script> -->
+    <script src="../assets/js/global.js"></script>
+    <!-- <script src="../assets/js/admin-pdj.js"></script>
+    <script src="../assets/js/admin-suggestions.js"></script>
+    <script src="../assets/js/admin-carte.js"></script> -->
 </body>
 </html>

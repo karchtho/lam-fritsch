@@ -3,7 +3,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/connexion/db.php"); 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php"); 
 
 // Fetch all plats
 $stmt = $pdo->query("SELECT * FROM carte WHERE visible = 1 ORDER BY categorie, ordre, nom");
@@ -31,9 +31,7 @@ foreach ($descs as $desc) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/x-icon" href="/lami-fritsch/assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="/lami-fritsch/assets/css/styleguide.css">
-    <link rel="stylesheet" href="/lami-fritsch/assets/css/globals.css">
-    <link rel="stylesheet" href="/lami-fritsch/assets/css/carte-et-menus.css">
+    <link rel="stylesheet" href="/lami-fritsch/assets/css/style.css">
   </head>
 
   <body>
@@ -41,12 +39,12 @@ foreach ($descs as $desc) {
     <!-------------------- header ------------------------------>
     <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
 
-    <main>
+    <main id="carte-et-menus">
       
       <h1>Carte et menus</h1>
 
       <!------------------------ plats du jour --------------------------->
-      <section class="plats-du-jour">
+      <section id="plats-du-jour">
         <div class="bord"></div>
         <div class="centre">
           <div class="head">
@@ -221,7 +219,9 @@ foreach ($descs as $desc) {
                 <?php endforeach; ?>
               </div>
             </div>
-
+          </div>  
+        <div class="bord"></div>
+      </section>                      
       <a class="cta" href="/lami-fritsch/pages/reservations.php">Réservations</a>
       
     </main>
