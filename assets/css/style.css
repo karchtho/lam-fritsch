@@ -1745,11 +1745,16 @@ select {
 
 #legale,
 #login-page,
-#admin-page,
 #admin-gestion-page {
   margin: 20px;
   gap: 0;
   align-items: baseline;
+}
+
+#admin-page {
+  margin: 20px;
+  gap: 0;
+  align-items: center;
 }
 
 #legale h1,
