@@ -45,8 +45,8 @@
     --h3-font-weight: 600;
     --h3-font-size: 2.4rem;
     --paragraphes-font-size: 1.6rem;
-    --h1-tablet-font-size: 4.5rem;
-    --h2-tablet-font-size: 4rem;
+    --h1-tablet-font-size: 4rem;
+    --h2-tablet-font-size: 3rem;
     --h3-tablet-font-size: 2.5rem;
     --h1-mobile-font-size: 3.2rem;
     --h2-mobile-font-size: 2.4rem;
@@ -104,9 +104,11 @@ body {
 main {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   padding-bottom: 40px;
   padding-top: calc(var(--header-height) + 24px);
   gap: 40px;
+  min-height: 80vh;
 }
 
 section {
@@ -272,7 +274,7 @@ p {
 @media screen and (min-width: 1024px) {
 
   main {
-    align-items: center;
+    /* align-items: center; */
     padding-top: 32px;
     margin-left: 100px;
     margin-right: 100px;
@@ -1266,6 +1268,9 @@ p.sides {
 
 @media screen and (min-width: 1024px) {
 
+ #carte-et-menus {
+  align-items: center;
+ }
 
  .mobile {
   display: none;   /*pour empécher l'affichage des titres de section de carte sans filtre*/
@@ -1727,55 +1732,58 @@ select {
 
 /* import depuis legal.css  */
 
-.legale {
-    display: flex;
-    flex-direction: column;
-    margin: 20px
+#legale,
+#login-page {
+  margin: 20px;
+  gap: 0;
 }
 
-.legale h1 {
+#legale h1,
+#login-page h1 {
   font-family: var(--main-font-family);
-  margin-bottom: 40px;
+  margin-bottom: 28px;
   animation: none;
 }
 
-.legale h2 {
+#legale h2 {
   margin-top: 20px;
   margin-bottom: 10px;
 }
 
-.legale p {
+#legale p {
   margin: 10px 0px;
 }
 
-.legale li {
+#legale li {
   padding: 2px;
 }
 
-.legale span {
+#legale span {
   font-weight: bold;
 }
 
 
-.legale ul {
+#legale ul {
   font-size: var(--paragraphes-mobile-font-size);
   list-style-type: disc;
   margin-left: 40px;
 }
 
 @media screen and (min-width: 768px) {
-  .legale{
-    margin: 60px;
+  #legale,
+  #login-page {
+    margin: 0 60px;
   }
 }
     /* desktop */
 
 @media screen and (min-width: 1024px) {
-  .legale {
+  #legale,
+  #login-page {
     margin: 0 100px;
   }
 
-  .legale ul{
+  #legale ul{
     font-size: var(--paragraphes-font-size);
     list-style-type: disc;
     margin-left: 60px;
@@ -1828,7 +1836,7 @@ legend {
     margin-bottom: 16px;
 }
 
-.login-page form {
+#login-page form {
   margin: 0 auto;
 }
 

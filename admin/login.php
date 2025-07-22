@@ -1,8 +1,7 @@
 <?php
-start_session();
-
-require_once('../includes/db.php');
 require_once('../functions/auth_functions.php');
+start_session();
+require_once('../includes/db.php');
 
 if (!empty($_SESSION['admin'])) {
     header('Location: admin.php');
@@ -24,7 +23,7 @@ $error = isset($_GET['error']) ? "Identifiants incorrects." : "";
   
  <?php  require_once("../includes/header.php"); ?>
 
-  <main class="login-page">
+  <main id="login-page">
   <h1>Connexion admin</h1>
   <?php if ($error): ?><p class="login-error"><?= htmlspecialchars($error) ?></p><?php endif; ?>
   <form action="./process_login.php" method="post">

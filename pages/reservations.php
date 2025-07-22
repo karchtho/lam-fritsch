@@ -18,10 +18,6 @@
     <main>
 
       <h1>Réservations</h1>
-
-      <section class="intro">
-
-      </section>
       
       <section class="bas">
         <div class="carousel">

@@ -81,8 +81,8 @@ form.addEventListener('submit', function (e) {
               }
             })
             .catch((error) => {
-              validationPopUp(`Erreur technique, veuillez réessayer. ${error.message}`, "error")
-              console.warn(error);
+              validationPopUp('Erreur technique, veuillez réessayer.', "error")
+              console.warn(error.message);
             });
              console.log(contact.dateTime);
               

@@ -39,7 +39,7 @@ foreach ($descs as $desc) {
     <!-------------------- header ------------------------------>
     <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
 
-    <main>
+    <main id="carte-et-menus">
       
       <h1>Carte et menus</h1>
 
