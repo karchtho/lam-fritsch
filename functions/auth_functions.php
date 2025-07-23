@@ -1,13 +1,10 @@
 <?php 
 // Démarre une session
-function start_session() {
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-}
 
 function auth_checkSession() {   
-    session_start();
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }    
     if (empty($_SESSION['admin'])) {
         header('Location: login.php');
         exit();
@@ -39,9 +36,9 @@ function auth_login($user, $pass, $pdo) {
 
 
 function auth_logout() {
-    start_session();
+    session_unset();
     session_destroy();
-    header('Location: login.php');
+    header('Location: ./login.php');
     exit();
 }
 ?>

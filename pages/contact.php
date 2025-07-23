@@ -148,7 +148,7 @@
                 J’accepte de recevoir des offres et communication du restaurant par e-mail.
               </label>
             </div>
-            <input class="cta" type="submit" value="Envoyer">
+            <button class="cta" type="submit" value="">Envoyer</button>
             <div class="validation-card">
               <p class="validation"></p>
               <button class="validation-confirm cta" type="button">Compris</button>

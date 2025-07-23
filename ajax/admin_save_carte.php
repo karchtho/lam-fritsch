@@ -1,10 +1,12 @@
 <?php
-session_start();
+require_once(__DIR__ . '/../functions/auth_functions.php');
+auth_checkSession();
+require_once("../includes/db.php");
+require_once("../config/config.php");
+
 header('Content-Type: application/json');
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+
 
 // Sécurité : Vérification de session admin
 if (empty($_SESSION["admin"])) {

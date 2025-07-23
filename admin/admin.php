@@ -1,12 +1,9 @@
 <?php
-
-//session admin
 require_once(__DIR__ . '/../functions/auth_functions.php');
-start_session();
 auth_checkSession();
-
-// Connexion à la bdd
-require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php"); 
+;
+require_once("../includes/db.php");
+require_once("../config/config.php");
 
 
 
@@ -14,8 +11,8 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php");
 try {
   $entrees = $pdo->query("SELECT id, nom FROM entrees ORDER BY nom")->fetchAll();
   $plats = $pdo->query("SELECT id, nom FROM plats ORDER BY nom")->fetchAll();
-  $suggestions = $pdo->query("SELECT id, nom, prix, visible FROM suggestions ORDER BY nom")->fetchAll(PDO::FETCH_ASSOC);
-  $platsCarte = $pdo->query("SELECT id, nom, prix, visible FROM carte ORDER BY nom")->fetchAll(PDO::FETCH_ASSOC);
+  // $suggestions = $pdo->query("SELECT id, nom, prix, visible FROM suggestions ORDER BY nom")->fetchAll(PDO::FETCH_ASSOC);
+  // $platsCarte = $pdo->query("SELECT id, nom, prix, visible FROM carte ORDER BY nom")->fetchAll(PDO::FETCH_ASSOC);
 
   $pdo = null;
 
@@ -48,8 +45,8 @@ try {
   </div>
 
   <div id="utilities">
-    <a class="cta gestion" href="admin_gestion.php"><img src="../assets/icons/gestion.svg" alt=""></a>
-    <a class="cta logout" href="logout.php"><img src="../assets/icons/logout.svg" alt=""></a>
+    <a class="cta gestion" href="./admin_gestion.php"><img src="../assets/icons/gestion.svg" alt=""></a>
+    <a class="cta logout" href="./logout.php"><img src="../assets/icons/logout.svg" alt=""></a>
   </div> 
   <main id="admin-page">
     <h1>Admin</h1>
@@ -94,7 +91,7 @@ try {
         
         <form method="POST" action="" id="suggestions-form">
 
-          <fieldset>
+          <fieldset id="suggestion-fields">
             <div id="suggestion-input">
               <label for="suggestion">Plat :</label>
               <input type="text" name="suggestion" id="suggestion" list="suggestions-list-datalist">
@@ -103,8 +100,8 @@ try {
             <div id="suggestion-price">
               <label for="suggestionPrice">Prix :</label>
               <input type="text" name="suggestion_price" id="suggestionPrice">
-              <div  id="suggestion-btn-container"></div>
             </div>  
+            <div class="mini-btn-container" id="suggestion-btn-container"></div>
           </fieldset>
           
           <button type="submit" class="cta send">Enregistrer la suggestion</button>
@@ -128,9 +125,9 @@ try {
                 <!-- <label for="carte-description">Description :</label>
                 <input type="text" name="carteDescription" id="carte-description">
                 <datalist id=description-list-datalist></datalist> -->
-                <label>Descriptions :</label>
+                <label for="carte-descrition">Descriptions :</label>
                 <div id="carte-descriptions-container">
-                  <input type="text" name="carteDescriptions[]" class="carte-description-input">
+                <input type="text" name="carteDescriptions[]" class="carte-description-input" id="carte-description">
                 </div>
                 <button type="button" id="add-description-btn" class="cta">+ Ajouter une description</button>
 
@@ -145,8 +142,8 @@ try {
                 </select>
 
 
-                <label for="carte-prix">Prix :</label>
-                <input type="text" name="cartePrix" id="carte-prix">
+                <label for="cartePrice">Prix :</label>
+                <input type="text" name="cartePrix" id="cartePrice">
                 
 
               </div>

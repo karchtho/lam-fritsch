@@ -1,14 +1,32 @@
-// je récupére les formulaires et les boutons
+// Récupération des formulaires et boutons
 const formPdj = document.querySelector("#pdj-form");
-const formSuggestions = document.querySelector("#suggestions-form")
+const formSuggestions = document.querySelector("#suggestions-form");
+// const suggestionsFields = document.getElementById("suggestion-fields");
+const suggestionInput = document.getElementById("suggestion");
+const cartePlatInput = document.getElementById("carte-plat");
+const suggestionMiniBtnContainer = document.getElementById("suggestion-btn-container") ; 
+
+// Initialisation des tableaux nécessaires
+let allSuggestions = [];
+let allCarte = [];
 let validationTimeout = null;
+
+// Variables pour updateDataLits
+
+const suggestionEndpoint = "../ajax/admin_get_suggestions.php";
+const suggestionData = data => {allSuggestions = data;};
+const suggestionDataListId = "suggestions-list-datalist";
+const carteEndpoint = "../ajax/admin_get_carte.php";
+const carteData = data => {allCarte = data};
+const carteDataListId = "carte-list-datalist";
+
 
 function handlePdjForm(e) {
     e.preventDefault();
 
     const jours = ["Mercredi", "Jeudi", "Vendredi"];
-    const menusRemplis = [];
-    const errors = [];
+    let menusRemplis = [];
+    let errors = [];
 
     for (const jour of jours) {
         const entreeRaw = document.getElementById(`newStarter${jour}`)?.value.trim() || "";
@@ -50,9 +68,7 @@ function handlePdjForm(e) {
             menusRemplis.forEach(menu => {
                 formData.append(`entree_nouvelle[${menu.jour}]`, menu.entree);
                 formData.append(`plat_nouveau[${menu.jour}]`, menu.plat);
-            });
-            console.log(formData);
-            
+            });            
 
             const joursValidés = menusRemplis.map(m => m.jour).join(", ");
 
@@ -77,11 +93,7 @@ function handlePdjForm(e) {
             })
             formPdj.reset();
         }}
-    
 
-
-
-    // Envoi des menus valides avec fetch ici (si tu veux)
     console.log("Menus valides :", menusRemplis);
 }
 
@@ -95,12 +107,21 @@ function handleSuggestionsForm(e) {
     console.log(suggestionRaw);
     console.log(suggestionPriceRaw);
 
-    if ((!isValidName(suggestionRaw) || suggestionRaw === "")) {
+    if (suggestionRaw === "") {
         validationPopUp("Merci de remplir le champs 'plat'", "error");
         closeValidationPopUp();
         return
-    } else if (suggestionPriceRaw == "") {
+    } else if (!isValidInput(suggestionRaw)){
+        validationPopUp("Merci de remplir le champs 'plat' correctement", "error");
+        closeValidationPopUp();
+        return
+    }
+     else if (suggestionPriceRaw == "") {
         validationPopUp("Merci d'ajouter un plat avec un prix", "error");
+        closeValidationPopUp()
+        return
+    } else if (!isValidPrice(suggestionPriceRaw)) {
+        validationPopUp("Format de prix invalide", "error");
         closeValidationPopUp()
         return
     }
@@ -110,5 +131,33 @@ function handleSuggestionsForm(e) {
 }
 
 
+// const updateMiniBtn = document.createElement("button");
+// updateMiniBtn.type = "button";
+// updateMiniBtn.className = "mini-btn";
+// updateMiniBtn.value = "modifier";
+// updateMiniBtn.textContent = "✎";
+// suggestionMiniBtnContainer.appendChild(updateMiniBtn);
+
+// Event listener pour formulaires
+
 formPdj.addEventListener("submit", handlePdjForm);
 formSuggestions.addEventListener("submit", handleSuggestionsForm)
+
+// Event listener pour inputs
+
+suggestionInput.addEventListener("input", () => {
+    fillPrixIfKnown("suggestion", "suggestionPrice", allSuggestions);
+    updateStateMiniBtn(suggestionInput, suggestionMiniBtnContainer, allSuggestions);
+})
+cartePlatInput.addEventListener("input", () => {
+    fillPrixIfKnown("carte-plat", "cartePrice", allCarte );
+    updateMiniBtn("");
+})
+
+// Chargement des fonctions globales au chargemetn du dom
+
+window.addEventListener("DOMContentLoaded", () => {
+    updateDataList(suggestionEndpoint, suggestionData, suggestionDataListId);
+    updateDataList(carteEndpoint, carteData, carteDataListId);
+})
+

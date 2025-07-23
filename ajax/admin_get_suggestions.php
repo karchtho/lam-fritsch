@@ -1,22 +1,33 @@
 <?php
-//session admin
-require_once("/../admin_session.php");
-// Connexion à la bdd
-require_once("/../connexion_bdd.php");
-
-try{
-
-// Pour l'admin : on récupère TOUTES les suggestions
-$suggestions = $pdo->query("SELECT id, nom, prix, visible FROM suggestions ORDER BY nom")->fetchAll(PDO::FETCH_ASSOC);
-
-$pdo = null;
-
-} catch (PDOException $e) {
-    error_log($e->getMessage());
-    echo "<script>console.error(" . json_encode($e->getMessage()) . ");</script>";
-    echo "<div style='color:red;'>Erreur : " . htmlspecialchars($e->getMessage()) . "</div>";
-}
+require_once(__DIR__ . '/../functions/auth_functions.php');
+auth_checkSession();
+require_once("../includes/db.php");
+require_once("../config/config.php");
 
 header('Content-Type: application/json');
-echo json_encode($suggestions);
+
+try{
+    // Pour l'admin : on récupère TOUTES les suggestions
+    $stmnt = $pdo->query("SELECT id, nom, prix, visible FROM suggestions ORDER BY nom");
+    $suggestions = $stmnt->fetchAll(PDO::FETCH_ASSOC);
+                       
+
+    echo json_encode([
+        "success" => true,
+        "data" => $suggestions
+    ]);
+
+
+    } catch (PDOException $e) {
+        error_log("Erreur dans suggestions_fetch.php : " . $e->getMessage());
+
+        // http_response_code(500);
+        echo json_encode([
+            "success" => false,
+            "message" => "Erreur lors de la récupération des suggestions.",
+            "debug" => $e->getMessage() // facultatif, à retirer en prod
+        ]);
+    } finally {
+            $pdo = null;
+    }
 ?>

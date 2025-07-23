@@ -1,12 +1,9 @@
 <?php
-//session admin
 require_once(__DIR__ . '/../functions/auth_functions.php');
-start_session();
 auth_checkSession();
-
-
-// Connexion à la bdd
+;
 require_once("../includes/db.php");
+require_once("../config/config.php");
 
 try{
 

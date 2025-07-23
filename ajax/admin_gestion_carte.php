@@ -1,11 +1,8 @@
 <?php
-//session admin
-require_once("/../admin_session.php");
-
-// Connexion à la bdd
-require_once("/../connexion_bdd.php");
-
-file_put_contents('debug.txt', print_r($_POST, true));
+require_once(__DIR__ . '/../functions/auth_functions.php');
+auth_checkSession();
+require_once("../includes/db.php");
+require_once("../config/config.php");
 
 try {
     $id = $_POST['id'] ?? null;

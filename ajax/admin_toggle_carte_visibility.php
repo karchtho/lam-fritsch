@@ -1,11 +1,11 @@
 <?php
-session_start();
+require_once(__DIR__ . '/../functions/auth_functions.php');
+auth_checkSession();
+require_once("../includes/db.php");
+require_once("../config/config.php");
+
 header('Content-Type: application/json');
 
-if (empty($_SESSION['admin'])) {
-    echo json_encode(['success' => false, 'message' => 'Non autorisé']);
-    exit();
-}
 
 require_once("/../connexion_bdd.php");
 

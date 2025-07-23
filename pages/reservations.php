@@ -53,7 +53,7 @@
               de redonner la table après 15 mn 
               de retard. Merci de votre compréhension
             </p>
-              <input class="plugin-cta cta" type="submit" value="Réserver">
+              <button class="plugin-cta cta" type="submit" value="Réserver">Réserver</button>
               <div class="info-plugin">
                 <div class="dash"></div>
                 <p class="plugin-info">Généré par “...”</p>

@@ -1,25 +1,10 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
-require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php"); 
-
-// Fetch all plats
-$stmt = $pdo->query("SELECT * FROM carte WHERE visible = 1 ORDER BY categorie, ordre, nom");
-$carte = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-// Fetch all descriptions
-$stmt = $pdo->query("SELECT carte_id, description FROM carte_descriptions ORDER BY id");
-$descs = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-// Group descriptions by carte_id
-$descriptions_by_carte = [];
-foreach ($descs as $desc) {
-    $descriptions_by_carte[$desc['carte_id']][] = $desc['description'];
-}
+require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/get_menus_du_jour.php"); 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/get_suggestions.php"); 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/get_carte.php"); 
+$pdo = null;
 ?>
-
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -44,6 +29,8 @@ foreach ($descs as $desc) {
       <h1>Carte et menus</h1>
 
       <!------------------------ plats du jour --------------------------->
+
+
       <section id="plats-du-jour">
         <div class="bord"></div>
         <div class="centre">
@@ -55,34 +42,36 @@ foreach ($descs as $desc) {
             </div>
           </div>
           <div class="cards-pdj">
-            <div class="card-jour jour-un">
-              <h3 class="jour">Mercredi</h3>
-              <div class="frame">
-                <div class="entree">Salade nordique</div>
-                <div class="trait"></div>
-                <p class="plat">Fleischnaka maison, sauce madère, salade verte</p>
-              </div>
+
+          <?php if ($erreurPdj): ?>
+            <div class="card-jour">
+              <h3>Erreur</h3>
+              <p><?= htmlspecialchars($erreurPdj) ?></p>
             </div>
-            <div class="card-jour jour-deux">
-              <h3 class="jour">Jeudi</h3>
-              <div class="frame">
-                <p class="entree">Salade de tomates au thon<br />et vinaigre balsamique</p>
-                <div class="trait"></div>
-                <p class="plat">Assiette mix grill lard, merguez, échine de porc<br />Sauce barbecue, maïs et potato</p>
+
+          <?php elseif (!empty($menus)): ?>
+            <?php foreach ($menus as $menu): ?>
+              <div class="card-jour">
+                <h3 class="jour"><?= htmlspecialchars($menu['jour']) ?></h3>
+                <div class="frame">
+                  <p class="entree"><?= nl2br(htmlspecialchars($menu['entree'])) ?></p>
+                  <div class="trait"></div>
+                  <p class="plat"><?= nl2br(htmlspecialchars($menu['plat'])) ?></p>
+                </div>
               </div>
+            <?php endforeach; ?>
+
+          <?php else: ?>
+            <div class="card-jour">
+              <h3>Information</h3>
+              <p>Aucun menu du jour n’est disponible pour le moment.</p>
             </div>
-            <div class="card-jour jour-trois">
-              <h3 class="jour">Vendredi</h3>
-              <div class="frame">
-                <div class="entree">Quiche lorraine</div>
-                <div class="trait"></div>
-                <p class="plat">Filet de julienne panné<br />Pomme de terre vapeur, sauce holandaise</p>
-              </div>
-            </div>
-          </div>
+          <?php endif; ?>
+
         </div>
-        <div class="bord"></div>
-      </section> 
+      </div>
+      <div class="bord"></div>
+    </section>
 
       <!------------------- suggestions ----------------------->
       <section class="carte-suggestions">
@@ -91,137 +80,133 @@ foreach ($descs as $desc) {
             <h2 >Les suggestions</h2>
             <div class="cards-plats-suggestions">
 
+            <?php if ($erreurSuggestions): ?>
               <div class="card-plats">
-                <p class="plat">Véritable rosbeef à <strong class="plat">l'alsacienne</strong></p>
-                <div class="trait-prix">
-                  <div class="trait-plats"></div>
-                  <p>18,50 €</p>
-                </div>
+                <p class="plat"><?= htmlspecialchars($erreurSuggestions) ?></p>
               </div>
-
+            <?php elseif (empty($suggestions)): ?>  
               <div class="card-plats">
-                <p class="plat">Camembert frit, pommes de terre sautées, salade</p>
-                <div class="trait-prix">
-                  <div class="trait-plats"></div>
-                  <p>16,50 €</p>
-                </div>
+                <p class="plat">Aucune suggestion disponible actuellement.</p>
               </div>
-
-              <div class="card-plats">
-                <p class="plat">Hampe de bœuf à l'échalotte, frites <strong class="plat">"fait-maison"</strong></p>
-                <div class="trait-prix">
-                  <div class="trait-plats"></div>
-                  <p class="prix">18,50 €</p>
-                </div> 
-              </div>
-
-            </div>
-          </div>
+              <?php else:  ?>
+                <?php foreach ($suggestions as $sugg): ?>
+                  <div class="card-plats">
+                    <p class="plat"><?= htmlspecialchars($sugg['nom']) ?></p>
+                    <div class="trait-prix">
+                      <div class="trait-plats"></div>
+                      <p class="prix"><?= htmlspecialchars(number_format($sugg['prix'], 2, ',', ' ')) ?> €</p>
+                    </div>
+                  </div>
+                <?php endforeach; ?>
+                <?php endif; ?>
         <div class="bord"></div>
       </section>
 
       <!-- carte -->
-      <section class="carte-suggestions">
-        <div class="bord"></div>
-          <div class="centre">
-            <h2 >La carte</h2>
-            
-            <!-- titres pour filtres desktop -->
-            <div class="filtre">
-              <h3>
-                <button class="filtre-plats">Plats</button>
-              </h3>
-              <h3>
-                <button class="filtre-tartes-flambees">Tartes flambées</button>
-              </h3>
-              <h3>
-                <button class="filtre-desserts">Desserts  
-              </h3>
-            </div>
+<section class="carte-suggestions">
+  <div class="bord"></div>
+  <div class="centre">
+    <h2>La carte</h2>
 
-            <!------------ Plats ---------->
-            <h3 class="mobile" >Plats</h3>
+  
+      <!-- titres pour filtres desktop -->
+      <div class="filtre">
+        <h3><button class="filtre-plats">Plats</button></h3>
+        <h3><button class="filtre-tartes-flambees">Tartes flambées</button></h3>
+        <h3><button class="filtre-desserts">Desserts</button></h3>
+      </div>
 
-            <div class="plats-filtre">
-              <div class="cards-plats-suggestions">
-                <?php foreach ($carte as $plat): ?>
-                  <?php if ($plat['categorie'] === 'plats'): ?>
-                    <div class="card-plats">
-                      <p class="plat"><?= htmlspecialchars($plat['nom']) ?></p>
-                      <?php if (!empty($descriptions_by_carte[$plat['id']])): ?>
-                        <ul class="description">
-                          <?php foreach ($descriptions_by_carte[$plat['id']] as $desc): ?>
-                            <li><?= htmlspecialchars($desc) ?></li>
-                          <?php endforeach; ?>
-                        </ul>
-                      <?php endif; ?>
-                      <div class="trait-prix">
-                        <div class="trait-plats"></div>
-                        <p><?= number_format($plat['prix'], 2, ',', ' ') ?> €</p>
-                      </div>
-                    </div>
-                  <?php endif; ?>
-                <?php endforeach; ?>
+      <?php if (!empty($erreurCarte)): ?>
+        <div class="card-plats-suggestions">
+          <h3>Erreur</h3>
+          <p><?= htmlspecialchars($erreurCarte) ?></p>
+        </div>
+      <?php elseif (empty($carte)): ?>
+        <div class="card-plats-suggestions">
+          <h3>Information</h3>
+          <p>Aucun plat disponible pour le moment.</p>
+        </div>
+      <?php else: ?>
+
+      <!------------ Plats ---------->
+      <h3 class="mobile">Plats</h3>
+      <div class="plats-filtre">
+        <div class="cards-plats-suggestions">
+          <?php foreach ($carte as $plat): ?>
+            <?php if ($plat['categorie'] === 'plats'): ?>
+              <div class="card-plats">
+                <p class="plat"><?= htmlspecialchars($plat['nom']) ?></p>
+                <?php if (!empty($descriptions_by_carte[$plat['id']])): ?>
+                  <ul class="description">
+                    <?php foreach ($descriptions_by_carte[$plat['id']] as $desc): ?>
+                      <li><?= htmlspecialchars($desc) ?></li>
+                    <?php endforeach; ?>
+                  </ul>
+                <?php endif; ?>
+                <div class="trait-prix">
+                  <div class="trait-plats"></div>
+                  <p><?= number_format($plat['prix'], 2, ',', ' ') ?> €</p>
+                </div>
               </div>
-            </div>
+            <?php endif; ?>
+          <?php endforeach; ?>
+        </div>
+      </div>
 
-            <!-------------- tartes-flambees ------------>
-
-            <h3 class="mobile">Tartes flambées</h3>
-
-            <div class="tartes-flambees">
-              <div class="cards-plats-suggestions">
-                <?php foreach ($carte as $plat): ?>
-                  <?php if ($plat['categorie'] === 'tartes_flambees'): ?>
-                    <div class="card-plats">
-                      <p class="plat"><?= htmlspecialchars($plat['nom']) ?></p>
-                      <?php if (!empty($descriptions_by_carte[$plat['id']])): ?>
-                        <ul class="description">
-                          <?php foreach ($descriptions_by_carte[$plat['id']] as $desc): ?>
-                            <li><?= htmlspecialchars($desc) ?></li>
-                          <?php endforeach; ?>
-                        </ul>
-                      <?php endif; ?>
-                      <div class="trait-prix">
-                        <div class="trait-plats"></div>
-                        <p><?= number_format($plat['prix'], 2, ',', ' ') ?> €</p>
-                      </div>
-                    </div>
-                  <?php endif; ?>
-                <?php endforeach; ?>
+      <!-------------- Tartes flambées ------------>
+      <h3 class="mobile">Tartes flambées</h3>
+      <div class="tartes-flambees">
+        <div class="cards-plats-suggestions">
+          <?php foreach ($carte as $plat): ?>
+            <?php if ($plat['categorie'] === 'tartes_flambees'): ?>
+              <div class="card-plats">
+                <p class="plat"><?= htmlspecialchars($plat['nom']) ?></p>
+                <?php if (!empty($descriptions_by_carte[$plat['id']])): ?>
+                  <ul class="description">
+                    <?php foreach ($descriptions_by_carte[$plat['id']] as $desc): ?>
+                      <li><?= htmlspecialchars($desc) ?></li>
+                    <?php endforeach; ?>
+                  </ul>
+                <?php endif; ?>
+                <div class="trait-prix">
+                  <div class="trait-plats"></div>
+                  <p><?= number_format($plat['prix'], 2, ',', ' ') ?> €</p>
+                </div>
               </div>
-            </div>
+            <?php endif; ?>
+          <?php endforeach; ?>
+        </div>
+      </div>
 
-            
-            
-            <!----------------- Desserts ----------------->
-            <h3 class="mobile">Desserts</h3>
-
-                        <div class="desserts">
-              <div class="cards-plats-suggestions">
-                <?php foreach ($carte as $plat): ?>
-                  <?php if ($plat['categorie'] === 'desserts'): ?>
-                    <div class="card-plats">
-                      <p class="plat"><?= htmlspecialchars($plat['nom']) ?></p>
-                      <?php if (!empty($descriptions_by_carte[$plat['id']])): ?>
-                        <ul class="description">
-                          <?php foreach ($descriptions_by_carte[$plat['id']] as $desc): ?>
-                            <li><?= htmlspecialchars($desc) ?></li>
-                          <?php endforeach; ?>
-                        </ul>
-                      <?php endif; ?>
-                      <div class="trait-prix">
-                        <div class="trait-plats"></div>
-                        <p><?= number_format($plat['prix'], 2, ',', ' ') ?> €</p>
-                      </div>
-                    </div>
-                  <?php endif; ?>
-                <?php endforeach; ?>
+      <!----------------- Desserts ----------------->
+      <h3 class="mobile">Desserts</h3>
+      <div class="desserts">
+        <div class="cards-plats-suggestions">
+          <?php foreach ($carte as $plat): ?>
+            <?php if ($plat['categorie'] === 'desserts'): ?>
+              <div class="card-plats">
+                <p class="plat"><?= htmlspecialchars($plat['nom']) ?></p>
+                <?php if (!empty($descriptions_by_carte[$plat['id']])): ?>
+                  <ul class="description">
+                    <?php foreach ($descriptions_by_carte[$plat['id']] as $desc): ?>
+                      <li><?= htmlspecialchars($desc) ?></li>
+                    <?php endforeach; ?>
+                  </ul>
+                <?php endif; ?>
+                <div class="trait-prix">
+                  <div class="trait-plats"></div>
+                  <p><?= number_format($plat['prix'], 2, ',', ' ') ?> €</p>
+                </div>
               </div>
-            </div>
-          </div>  
-        <div class="bord"></div>
-      </section>                      
+            <?php endif; ?>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
+    <?php endif; ?>
+  </div>
+  <div class="bord"></div>
+</section>
       <a class="cta" href="/lami-fritsch/pages/reservations.php">Réservations</a>
       
     </main>
@@ -230,9 +215,6 @@ foreach ($descs as $desc) {
     <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/footer.php"); ?> 
 
     <script src="/lami-fritsch/assets/js/global.js"></script>
-    <script src="/lami-fritsch/assets/js/pdj-php.js"></script>
-    <script src="/lami-fritsch/assets/js/suggestions-php.js"></script>
-    <!-- <script src="/lami-fritsch/assets/js/carte-php.js"></script> -->
     <script src="/lami-fritsch/assets/js/intersectionobserver.js"></script>
     <script src="/lami-fritsch/assets/js/filtres.js"></script>
   </body>

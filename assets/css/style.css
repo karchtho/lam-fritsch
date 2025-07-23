@@ -141,6 +141,10 @@ textarea {
   resize: none;
 }
 
+input {
+  height: 36px;
+}
+
 input:focus,
 textarea:focus {
   outline: none;
@@ -341,6 +345,7 @@ p {
   padding: 16px 32px;
   width: 90%;
   cursor: pointer;
+  margin: 0 auto;
 }
 
 
@@ -1160,7 +1165,7 @@ h1 {
 .card-jour {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
   align-self: stretch;
 } 
 
@@ -1261,7 +1266,7 @@ p.sides {
 @media screen and (min-width:768px) {
 
   #carte-et-menus {
-    margin: 100px;
+    margin: 0 100px;
   }
 
 
@@ -1833,6 +1838,7 @@ select {
   padding: 18px;
   border-radius: 10px;
   background-color: var(--bleu-moyen);
+  width: 100%;
 }
 
 #utilities {
@@ -1893,7 +1899,7 @@ fieldset {
     border: 1px solid var(--bleu-fritsch);
     border-radius: 10px;
     box-shadow: var(--deep-shadow);
-    background-color: var(--bleu-pale);
+    background-color: var(--bleu-moyen);
 }
 
 legend {
@@ -1904,17 +1910,52 @@ legend {
 
 #suggestions-form fieldset {
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: flex-end;
   gap: 24px;
 }
 
 #suggestion-input {
-  width: 70%;
+  width: 100%;
 }
 
 #suggestion-price {
-  width: 30%;
+  width: 100%;
 }
+
+.mini-btn-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.mini-btn {
+  display: block;
+  background: white;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  box-shadow: var(--box-shadow);
+  font-size: 2rem;
+  color: var(--bleu-fritsch);
+  padding: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.mini-btn:hover {
+  background: #be7216;
+  transform: scale(1.1);
+}
+.mini-btn.delete {
+  background: #ff3b3b;
+}
+.mini-btn.delete:hover {
+  background: #b71c1c;
+}
+
 
 .carte-list {
   display: flex;
@@ -1936,16 +1977,13 @@ legend {
 }
 
 #suggestions-list{
-  
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
 }
 
-#carte-btn-container{
-  display: inline;
-}
+
 
 /* Tableau gestion */
 .gestion-table {
@@ -2021,30 +2059,6 @@ legend {
   outline: none;
 }
 
-.mini-btn {
-  background: var(--bleu-fritsch, #334264);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 8px;
-  font-size: 1em;
-  cursor: pointer;
-  margin-left: 2px;
-  transition: background 0.2s, transform 0.2s;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.mini-btn:hover {
-  background: #be7216;
-  transform: scale(1.1);
-}
-.mini-btn.delete {
-  background: #ff3b3b;
-}
-.mini-btn.delete:hover {
-  background: #b71c1c;
-}
 
 .login-error {
   align-self: center;
