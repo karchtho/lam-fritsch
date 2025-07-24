@@ -95,7 +95,6 @@ html {
 body {
   height: 100%;
   font-family: var(--main-font-family);
-  min-height: 100vh;
   background: linear-gradient(180deg, white -20%, var(--bleu-pale), white 120%);
   background-repeat: no-repeat;
   background-attachment: fixed;
@@ -183,14 +182,17 @@ a {
 }
 
   a:focus-visible {
-    outline: 2px solid white;
-    border: 2px solid var(--cta);
-    offset: 2px;
+    outline: 1px solid white;
+    border: 1px solid var(--cta);
+    /* offset: 0px; */
+    padding: 2px;
   }
    
   a:focus {
-    outline: 2px solid white;
-    border: 3px solid var(--cta);
+    outline: 1px solid white;
+    border: 1px solid var(--cta);
+    padding: 2px;
+    /* offset: 1px; */
   }
 
 img {
@@ -351,15 +353,20 @@ p {
 
 
 .cta:focus-visible {
-  outline: 2px solid black;
-  border: 2px solid white;
+  outline: 1px solid black;
+  border: 1px solid white;
   border-radius: 10px;
 }
   
 .cta:focus {
-  outline: 2px solid black;
-  border: 3px solid white;
+  outline: 1px solid black;
+  border: 1px solid white;
   border-radius: 10px;
+}
+
+.validation-confirm.cta {
+  padding: 8px 16px;
+  width: auto;
 }
 
 /******************************* cta desktop ******************************/
@@ -368,13 +375,14 @@ p {
   .cta {
     width: auto;
     align-self: center;
-    transition: all 0.3s ease-out;
+    transition: all 0.2s linear;
   }
 
   .cta:hover {
-    opacity: 80%;
-    transform: scale(1.1);
-    transition: all 0.3s ease-out;
+    /* opacity: 80%; */
+   background-color: #e78105;
+    transform: scale(1.02);
+    transition: all 0.2s linear;
   }
 }
 
@@ -1287,6 +1295,7 @@ p.sides {
  #plats-du-jour,
  .carte-suggestions {
   width: auto;
+  min-width: 530px;
  }
 
  .mobile {
@@ -1649,17 +1658,13 @@ input[type="checkbox"]:checked::after {
   100% { box-shadow: 0 0 24px 8px #00c853, 0 0 0 8px #fff0; }
 }
 
-/* .validation-card button {
-  padding: 12px;
-  border-radius: 10px;
-  color: white;
-  background-color: var(--cta);
-  font-style: bold;
-} */
-
-
 .validation {
   text-align: center;
+}
+
+.validation-button-container {
+  display: flex;
+  gap: 16px;
 }
 
 /*********************** animations  *********************/

@@ -11,6 +11,16 @@ function auth_checkSession() {
     }
 } 
 
+function auth_checkSessionJson() {   
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if (empty($_SESSION['admin'])) {
+        echo json_encode(['success' => false, 'message' => 'Non autorisé']);
+        exit();
+    } 
+}
+
 function auth_login($user, $pass, $pdo) {
     // Démarrer la session si elle n'existe pas déjà
     if (session_status() === PHP_SESSION_NONE) {

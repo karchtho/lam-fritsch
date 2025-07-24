@@ -80,25 +80,29 @@ $pdo = null;
             <h2 >Les suggestions</h2>
             <div class="cards-plats-suggestions">
 
-            <?php if ($erreurSuggestions): ?>
-              <div class="card-plats">
-                <p class="plat"><?= htmlspecialchars($erreurSuggestions) ?></p>
-              </div>
-            <?php elseif (empty($suggestions)): ?>  
-              <div class="card-plats">
-                <p class="plat">Aucune suggestion disponible actuellement.</p>
-              </div>
-              <?php else:  ?>
-                <?php foreach ($suggestions as $sugg): ?>
-                  <div class="card-plats">
-                    <p class="plat"><?= htmlspecialchars($sugg['nom']) ?></p>
-                    <div class="trait-prix">
-                      <div class="trait-plats"></div>
-                      <p class="prix"><?= htmlspecialchars(number_format($sugg['prix'], 2, ',', ' ')) ?> €</p>
+              <?php if ($erreurSuggestions): ?>
+                <div class="card-plats">
+                  <p class="plat"><?= htmlspecialchars($erreurSuggestions) ?></p>
+                </div>
+
+              <?php elseif (empty($suggestions)): ?>  
+                <div class="card-plats">
+                  <p class="plat">Aucune suggestion disponible actuellement.</p>
+                </div>
+
+                <?php else:  ?>
+                  <?php foreach ($suggestions as $sugg): ?>
+                    <div class="card-plats">
+                      <p class="plat"><?= htmlspecialchars($sugg['nom']) ?></p>
+                      <div class="trait-prix">
+                        <div class="trait-plats"></div>
+                        <p class="prix"><?= htmlspecialchars(number_format($sugg['prix'], 2, ',', ' ')) ?> €</p>
+                      </div> 
                     </div>
-                  </div>
-                <?php endforeach; ?>
-                <?php endif; ?>
+                  <?php endforeach; ?>
+                  <?php endif; ?>
+            </div>      
+          </div>      
         <div class="bord"></div>
       </section>
 

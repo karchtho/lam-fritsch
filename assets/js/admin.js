@@ -1,10 +1,12 @@
-// Récupération des formulaires et boutons
+// Récupération des formulaires, boutons et inputs
 const formPdj = document.querySelector("#pdj-form");
 const formSuggestions = document.querySelector("#suggestions-form");
 // const suggestionsFields = document.getElementById("suggestion-fields");
 const suggestionInput = document.getElementById("suggestion");
+const suggestionPriceInput = document.getElementById("suggestionPrice")
 const cartePlatInput = document.getElementById("carte-plat");
-const suggestionMiniBtnContainer = document.getElementById("suggestion-btn-container") ; 
+const suggestionMiniBtnContainer = document.getElementById("suggestion-btn-container") ;
+
 
 // Initialisation des tableaux nécessaires
 let allSuggestions = [];
@@ -19,6 +21,14 @@ const suggestionDataListId = "suggestions-list-datalist";
 const carteEndpoint = "../ajax/admin_get_carte.php";
 const carteData = data => {allCarte = data};
 const carteDataListId = "carte-list-datalist";
+
+// Variables pour les mini boutons
+const suggToggleVisibilityEndpoint = "../ajax/admin_toggle_suggestion_visibility.php";
+const carteToggleVisibilityEndpoint = "../ajax/admin_toggle_carte_visibility.php";
+
+// Variables upadte endpoint 
+const suggestionSaveEndpoint = "../ajax/admin_save_suggestions.php";
+
 
 
 function handlePdjForm(e) {
@@ -56,11 +66,11 @@ function handlePdjForm(e) {
 
     if (errors.length > 0) {
         validationPopUp(errors.join("\n"), "error");
-        closeValidationPopUp();
+        // closeValidationPopUp();
     } else {    
         if (menusRemplis.length === 0) {
             validationPopUp("Veuillez remplir au moins un menu complet (entrée + plat).", "error");
-            closeValidationPopUp();
+            // closeValidationPopUp();
         } else {
 
             const formData = new FormData();
@@ -80,74 +90,83 @@ function handlePdjForm(e) {
             .then(data => {
                 if (data.success) {
                     validationPopUp(`Menu du jour enregistré pour : ${joursValidés}`, "succes");
-                    closeValidationPopUp()
+                    // closeValidationPopUp()
                 } else {
                     validationPopUp("Erreur lors de l'enregegistrement des menus :" + data.message, "error")
-                    closeValidationPopUp()
+                    // closeValidationPopUp()
                 }
             })
             .catch(error => {
                 console.error("Erreur fetch :", error);
                 validationPopUp("Erreur réseau ou serveur lors de l’envoi", "error");
-                closeValidationPopUp()
+                // closeValidationPopUp()
             })
             formPdj.reset();
         }}
-
-    console.log("Menus valides :", menusRemplis);
 }
 
-function handleSuggestionsForm(e) {
+function handleForm(e, endpointSave, platInputId, priceInputId) {
     e.preventDefault();
 
-    const suggestionRaw = document.getElementById("suggestion").value.trim();
-    const suggestionPriceRaw = document.getElementById("suggestionPrice").value.trim();
-    // let errormessage = ""
+    const platInput = platInputId.value.trim();
+    const priceInput = priceInputId.value.trim();
 
-    console.log(suggestionRaw);
-    console.log(suggestionPriceRaw);
-
-    if (suggestionRaw === "") {
+    console.log(platInput);
+    
+    if (platInput === "") {
         validationPopUp("Merci de remplir le champs 'plat'", "error");
-        closeValidationPopUp();
         return
-    } else if (!isValidInput(suggestionRaw)){
+    } else if (!isValidInput(platInput)){
         validationPopUp("Merci de remplir le champs 'plat' correctement", "error");
-        closeValidationPopUp();
         return
     }
-     else if (suggestionPriceRaw == "") {
+     else if (priceInput == "") {
         validationPopUp("Merci d'ajouter un plat avec un prix", "error");
-        closeValidationPopUp()
         return
-    } else if (!isValidPrice(suggestionPriceRaw)) {
+    } else if (!isValidPrice(priceInput)) {
         validationPopUp("Format de prix invalide", "error");
-        closeValidationPopUp()
         return
+    } 
+
+    else { 
+        fetch(endpointSave, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body : JSON.stringify({
+                suggestion: sanitizeInput(platInput),
+                prix: sanitizeInput(priceInput)
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                validationPopUp(data.message, "succes");
+            } else {
+                validationPopUp(data.message, "error");
+            }
+        })
+        .catch(error => {
+            validationPopUp("Erreur réseau : " + error.message, "error");
+        });
+        // closeValidationPopUp();
+    
     }
     
-    validationPopUp("Rien à dire", "succes");
-    closeValidationPopUp()
+
 }
-
-
-// const updateMiniBtn = document.createElement("button");
-// updateMiniBtn.type = "button";
-// updateMiniBtn.className = "mini-btn";
-// updateMiniBtn.value = "modifier";
-// updateMiniBtn.textContent = "✎";
-// suggestionMiniBtnContainer.appendChild(updateMiniBtn);
 
 // Event listener pour formulaires
 
 formPdj.addEventListener("submit", handlePdjForm);
-formSuggestions.addEventListener("submit", handleSuggestionsForm)
+formSuggestions.addEventListener("submit", (e) => {
+    handleForm(e, suggestionSaveEndpoint, suggestionInput, suggestionPriceInput)
+})
 
 // Event listener pour inputs
 
 suggestionInput.addEventListener("input", () => {
     fillPrixIfKnown("suggestion", "suggestionPrice", allSuggestions);
-    updateStateMiniBtn(suggestionInput, suggestionMiniBtnContainer, allSuggestions);
+    updateStateMiniBtn(suggestionInput, suggestionMiniBtnContainer, allSuggestions, suggToggleVisibilityEndpoint, formSuggestions);
 })
 cartePlatInput.addEventListener("input", () => {
     fillPrixIfKnown("carte-plat", "cartePrice", allCarte );

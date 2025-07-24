@@ -28,6 +28,7 @@ try {
 <head>
   <meta charset="UTF-8" />
   <title>Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="shortcut icon" href="../assets/icons/favicon.svg" type="image/x-icon">
 </head>
@@ -44,6 +45,11 @@ try {
     </div>
   </div>
 
+  <div class="validation-card">
+    <p class="validation"></p>
+    <div class="validation-button-container"></div>
+  </div>
+
   <div id="utilities">
     <a class="cta gestion" href="./admin_gestion.php"><img src="../assets/icons/gestion.svg" alt=""></a>
     <a class="cta logout" href="./logout.php"><img src="../assets/icons/logout.svg" alt=""></a>
@@ -54,19 +60,14 @@ try {
       <section id="plats-du-jour-admin">
         <h2>Plats du jour</h2>
 
-        <div class="validation-card">
-          <p class="validation"></p>
-          <button class="validation-confirm cta" type="button">Compris</button>
-        </div>
-
         <form id="pdj-form" method="POST" action="">
           <?php foreach (['Mercredi','Jeudi','Vendredi'] as $jour): ?>
             <fieldset>
               <legend><?= $jour ?></legend>
               <label for="newStarter<?= htmlspecialchars($jour) ?>">Entrée :</label>
-              <input type="text" id="newStarter<?= htmlspecialchars($jour) ?>" name="entree_nouvelle[<?= $jour ?>]" list="entrees-list">
+              <input type="text" autocomplete="off" id="newStarter<?= htmlspecialchars($jour) ?>" name="entree_nouvelle[<?= $jour ?>]" list="entrees-list">
               <label for="newDish<?= htmlspecialchars($jour) ?>">Plat :</label>
-              <input type="text" id="newDish<?= htmlspecialchars($jour) ?>" name="plat_nouveau[<?= $jour ?>]" list="plats-list">
+              <input type="text" autocomplete="off" id="newDish<?= htmlspecialchars($jour) ?>" name="plat_nouveau[<?= $jour ?>]" list="plats-list">
             </fieldset>
           <?php endforeach; ?>
 
@@ -94,7 +95,7 @@ try {
           <fieldset id="suggestion-fields">
             <div id="suggestion-input">
               <label for="suggestion">Plat :</label>
-              <input type="text" name="suggestion" id="suggestion" list="suggestions-list-datalist">
+              <input autocomplete="off" type="text" name="suggestion" id="suggestion" list="suggestions-list-datalist">
               <datalist id="suggestions-list-datalist"></datalist>
             </div>
             <div id="suggestion-price">

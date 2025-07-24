@@ -61,35 +61,96 @@ function fillDate(inputObject) {
 function resetValidationUi() {
   const validation = document.querySelector(".validation");
   const popUp = document.querySelector(".validation-card");
+  const buttons = document.querySelectorAll(".validation-confirm")
   validation.innerText = "";
   popUp.classList.remove("validation-error","validation-succes");
   document.body.classList.remove("no-scroll");
+  buttons.forEach(btn => {
+    btn.remove();
+  });
+
 };
 
 // Fonction de popUp de validation
 
-function validationPopUp(message, state) {
+function validationPopUp(message, state, options = {}) {
   const validation = document.querySelector(".validation");
   const popUp = document.querySelector(".validation-card");
+  const container = document.querySelector(".validation-button-container")
+
+  let btn = document.querySelector("#confirm");
+  let btnYes = document.querySelector("#yes");
+  let btnNo = document.querySelector("#no");
+
+  // if (!btn) {
+  //   btn = document.createElement("button");
+  //   btn.className = "validation-confirm cta";
+  //   btn.type = "button";
+  //   btn.textContent = "Compris";
+  //   validation.after(btn);
+  // }
 
   validation.innerText = message;
   popUp.classList.remove("validation-success", "validation-error");
   popUp.classList.add(`validation-${state}`);
   document.body.classList.add("no-scroll");
+
+  if (options.confirm) {
+    if (!btnYes) {
+      btnYes = document.createElement("button");
+      btnYes.className = "validation-confirm cta";
+      btnYes.id = "yes";
+      btnYes.type = "button";
+      btnYes.textContent = "Oui";
+      btnYes.style = "background: green;"
+      btnYes.addEventListener("click", () => {
+        if (typeof options.onYes === "function") options.onYes();
+      });
+    }
+    if (!btnNo) {
+      btnNo = document.createElement("button");
+      btnNo.className = "validation-confirm cta";
+      btnNo.id = "no";
+      btnNo.type = "button";
+      btnNo.textContent = "Non";
+      btnNo.style = "background: red;"
+      validation.after(btnNo);
+      btnNo.addEventListener("click", () => {
+        if (typeof options.onNo === "function") options.onNo();
+      });
+    }  
+
+    container.appendChild(btnYes);
+    container.appendChild(btnNo);
+
+  } else {
+    if (!btn) {
+    btn = document.createElement("button");
+    btn.className = "validation-confirm cta";
+    btn.id = "confirm";
+    btn.type = "button";
+    btn.textContent = "Compris";
+    container.appendChild(btn);
+  }
+  }
+
+  closeValidationPopUp(options);
 };
   
-function closeValidationPopUp() {
-    const btn = document.querySelector(".validation-confirm");
+function closeValidationPopUp(options) {
+    const buttons = document.querySelectorAll(".validation-confirm");
     let validationTimeout = null;
+    const timoutDuration = options.timeout || 4000;
+    validationTimeout = setTimeout(resetValidationUi, timoutDuration);
 
-    validationTimeout = setTimeout(resetValidationUi, 4000);
-
-    btn.addEventListener("click", function () {
-      if (validationTimeout) {
-        clearTimeout(validationTimeout);
-      }
+    buttons.forEach(btn => {
+        btn.addEventListener("click", function () {
+        if (validationTimeout) {
+          clearTimeout(validationTimeout);
+        }
       resetValidationUi();
     });
+  });
 };
 
 // Fonction pour remplir les data list admin 
@@ -133,10 +194,10 @@ function getData(endpoint, onDataReady) {
       console.error("Erreur réseau ou JSON :", err);
     });
 };
+
 // Rempli la liste avec les infos récupérées pas populate datalist.
 // Utilisable uniquement ici dans la fonction précédente ou avec les tableau
 // allCarte ou suggestions.
-
 function renderDataList(data, datalistId) {
   const datalist = document.getElementById(datalistId);
   if(!datalist) {
@@ -154,7 +215,6 @@ function renderDataList(data, datalistId) {
 };
 
 // Mise à jour des datalist avec les deux fonctions précédentes
-
 function updateDataList(endpoint, onDataReady, datalistId) {
   getData(endpoint, (data) =>{
     if (typeof onDataReady === "function") onDataReady(data);
@@ -165,7 +225,6 @@ function updateDataList(endpoint, onDataReady, datalistId) {
 // Affiche les prix associé à l'input, si il existe. 
 // items corresponds aux tableau allCarte et suggestion 
 // accessibles dans le champs global 
-
 function fillPrixIfKnown(inputId, inputPriceId, data) {  
   const itemInput = document.getElementById(inputId);
   const itemPriceInput = document.getElementById(inputPriceId);
@@ -178,7 +237,9 @@ function fillPrixIfKnown(inputId, inputPriceId, data) {
   }
 };
 
-function updateStateMiniBtn(input, container, data) {
+// Affichage/mise à jour du mini-bouton de modification en fonction de l'input
+
+function updateStateMiniBtn(input, container, data, endpoint, form) {
   container.innerHTML = "";
 
   const found = data.find(s => s.nom === input.value);
@@ -193,9 +254,64 @@ function updateStateMiniBtn(input, container, data) {
   if (found.visible) {
     stateMiniBtn.value = "masquer";
     stateMiniBtn.textContent = "🚫"
+    stateMiniBtn.addEventListener("click", () => {
+      validationPopUp("Masquer le plat ?", "error", {
+        confirm: true,
+        onYes: () => {
+          toggleVisibility(endpoint, found, form, input, container, data, stateMiniBtn)
+        },
+        onNo: () => {
+          return
+        }
+      })
+    })
   } else {
     stateMiniBtn.value = "afficher";
     stateMiniBtn.textContent= "👁";
+    stateMiniBtn.addEventListener("click", () => {
+      validationPopUp("Afficher le plat ?", "error", {
+        confirm: true,
+        onYes: () => {
+          toggleVisibility(endpoint, found, form, input, container, data, stateMiniBtn)
+        },
+        onNo: () => {
+          return
+        }
+      })
+    })
   }
-  suggestionMiniBtnContainer.appendChild(stateMiniBtn);
+  container.appendChild(stateMiniBtn);
+  // stateMiniBtn.addEventListener("click", () => {
+  //   toggleVisibility(endpoint, found, form, input, container, data, stateMiniBtn)
+  // });
+  }
+
+
+function toggleVisibility(endpoint, found, form, input, container, data, stateMiniBtn) {
+  let newVisibility;
+  if(found.visible) {
+    newVisibility = 0;
+  } else {
+    newVisibility = 1;
+  }
+
+  fetch(endpoint, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      id: found.id,
+      visible: newVisibility
+    })
+  })
+  .then(res => res.json())
+  .then(datas => {
+    if (!datas.success) {
+      console.warn(datas.message);
+      return
+    }
+  found.visible = newVisibility;
+  container.removeChild(stateMiniBtn);
+  // updateStateMiniBtn(input, container, data);
+  form.reset();
+  })
 }

@@ -6,18 +6,17 @@ require_once("../config/config.php");
 
 header('Content-Type: application/json');
 
-// Sécurité : Vérification de session admin
-if (empty($_SESSION["admin"])) {
-    http_response_code(403);
-    echo json_encode(["success" => false, "message" => "Non autorisé"]);
-    exit();
-}
-// Connexion à la BDD
-    require_once("/../connexion_bdd.php");
-    
-try {
-    
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
+// Si les données viennent d'un fetch JSON, les charger dans $_POST
+if ($_SERVER['CONTENT_TYPE'] === 'application/json') {
+    $input = json_decode(file_get_contents('php://input'), true);
+    $_POST = $input ?? [];
+}
+
+try {
     // Validation des champs
     if (
         !isset($_POST["suggestion"], $_POST["prix"]) ||
@@ -31,11 +30,10 @@ try {
 
     // Nettoyage
     $nom = trim($_POST["suggestion"]);
-    $description = trim($_POST["description"]);
     $prix = str_replace(",", ".", trim($_POST["prix"]));
 
     // Vérification du nom (sécurité & longueur)
-    if (mb_strlen($nom) > 255 || mb_strlen($description) > 255) {
+    if (mb_strlen($nom) > 255) {
         http_response_code(400);
         echo json_encode(["success" => false, "message" => "Nom trop long (255 caractères max)"]);
         exit();
@@ -64,7 +62,6 @@ try {
         // Doublon
         echo json_encode(["success" => false, "message" => "Cette suggestion existe déjà. Vous pouvez l'afficher ou la masquer en cliquant sur le petit bouton"]);
     } else {
-        // Log interne seulement, message neutre
         error_log("Erreur admin_save_suggestions.php : " . $e->getMessage());
         echo json_encode(["success" => false, "message" => "Erreur interne. Veuillez réessayer."]);
     }
