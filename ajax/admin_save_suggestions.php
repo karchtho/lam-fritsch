@@ -1,6 +1,6 @@
 <?php
 require_once(__DIR__ . '/../functions/auth_functions.php');
-auth_checkSession();
+auth_checkSessionJson();
 require_once("../includes/db.php");
 require_once("../config/config.php");
 
@@ -19,8 +19,8 @@ if ($_SERVER['CONTENT_TYPE'] === 'application/json') {
 try {
     // Validation des champs
     if (
-        !isset($_POST["suggestion"], $_POST["prix"]) ||
-        trim($_POST["suggestion"]) === "" ||
+        !isset($_POST["plat"], $_POST["prix"]) ||
+        trim($_POST["plat"]) === "" ||
         trim($_POST["prix"]) === ""
     ) {
         http_response_code(400);
@@ -29,7 +29,7 @@ try {
     }
 
     // Nettoyage
-    $nom = trim($_POST["suggestion"]);
+    $nom = trim($_POST["plat"]);
     $prix = str_replace(",", ".", trim($_POST["prix"]));
 
     // Vérification du nom (sécurité & longueur)
@@ -57,11 +57,12 @@ try {
     $pdo = null;
 
 } catch (PDOException $e) {
-    http_response_code(500);
+    
     if ($e->getCode() === '23000') {
         // Doublon
         echo json_encode(["success" => false, "message" => "Cette suggestion existe déjà. Vous pouvez l'afficher ou la masquer en cliquant sur le petit bouton"]);
     } else {
+        http_response_code(500);
         error_log("Erreur admin_save_suggestions.php : " . $e->getMessage());
         echo json_encode(["success" => false, "message" => "Erreur interne. Veuillez réessayer."]);
     }

@@ -2095,7 +2095,7 @@ legend {
 }
 
 input.input-error {
-  border: 2px solid red;
+  border: 4px solid red;
 }
 
 input.input-success {

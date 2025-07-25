@@ -244,6 +244,7 @@ function updateStateMiniBtn(input, container, data, endpoint, form) {
 
   const found = data.find(s => s.nom === input.value);
   if (!found) {
+    input.classList.remove("input-error")
     console.warn("Erreur lors de la récupération de la visibilité"); //à enlever en prod
     return
   }
@@ -315,3 +316,80 @@ function toggleVisibility(endpoint, found, form, input, container, data, stateMi
   form.reset();
   })
 }
+
+// Gestion formulaire sugg et carte
+function handleForm(e, endpointSave, platInputId, priceInputId, descriptionInputId = null, categorieInputId = null) {
+    e.preventDefault();
+
+    const platInput = platInputId.value.trim();
+    const priceInput = priceInputId.value.trim();
+    const descriptionInput = descriptionInputId?.value.trim() || null;
+    const categorieInput = categorieInputId?.value.trim() || null;
+
+
+    console.log(platInput);
+    
+    if (platInput === "") {
+        validationPopUp("Merci de remplir le champs 'plat'", "error");
+        platInputId.classList.add("input-error");
+        return
+    } else if (!isValidInput(platInput)){
+        validationPopUp("Merci de remplir le champs 'plat' correctement", "error");
+        platInputId.classList.add("input-error");
+        return
+    }
+    if (priceInput == "") {
+        validationPopUp("Merci d'ajouter un plat avec un prix", "error");
+        priceInputId.classList.add("input-error");
+        return
+    } else if (!isValidPrice(priceInput)) {
+        validationPopUp("Format de prix invalide", "error");
+        priceInputId.classList.add("input-error");
+        return
+    } 
+
+        // Optionnels : valider si fournis
+    if (descriptionInputId && descriptionInput === "") {
+        validationPopUp("Merci d'ajouter une description", "error");
+        descriptionInputId.classList.add("input-error");
+        return;
+    }
+
+    if (categorieInputId && categorieInput === "") {
+        validationPopUp("Merci de sélectionner une catégorie", "error");
+        categorieInputId.classList.add("input-error");
+        return;
+    }
+
+        const payload = {
+            plat: sanitizeInput(platInput),
+            prix: sanitizeInput(priceInput)
+        }
+
+        if (descriptionInput !== null) {
+            payload.description = sanitizeInput(descriptionInput);
+        }
+
+        if (categorieInput !== null) {
+            payload.categorie = sanitizeInput(categorieInput);
+        }
+
+        fetch(endpointSave, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body : JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                validationPopUp(data.message, "succes");
+            } else {
+                validationPopUp(data.message, "error");
+            }
+        })
+        .catch(error => {
+            validationPopUp("Erreur réseau : " + error.message, "error");
+        });
+    
+    }
+    

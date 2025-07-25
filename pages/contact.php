@@ -151,7 +151,7 @@
             <button class="cta" type="submit" value="">Envoyer</button>
             <div class="validation-card">
               <p class="validation"></p>
-              <button class="validation-confirm cta" type="button">Compris</button>
+              <div class="validation-button-container"></div>
             </div>
             <p class="rgpd">
               Les informations recueillies via ce formulaire sont destinées

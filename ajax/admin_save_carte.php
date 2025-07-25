@@ -1,27 +1,21 @@
 <?php
 require_once(__DIR__ . '/../functions/auth_functions.php');
-auth_checkSession();
+auth_checkSessionJson();
 require_once("../includes/db.php");
 require_once("../config/config.php");
 
 header('Content-Type: application/json');
 
-
-
-// Sécurité : Vérification de session admin
-if (empty($_SESSION["admin"])) {
-    http_response_code(403);
-    echo json_encode(["success" => false, "message" => "Non autorisé"]);
-    exit();
+if ($_SERVER['CONTENT_TYPE'] === 'application/json') {
+    $input = json_decode(file_get_contents('php://input'), true);
+    $_POST = $input ?? [];
 }
-// Connexion à la BDD
-    require_once("/../connexion_bdd.php");
 
 try {
     if (
-        !isset($_POST["cartePlat"], $_POST["cartePrix"]) ||
-        trim($_POST["cartePlat"]) === "" ||
-        trim($_POST["cartePrix"]) === ""
+        !isset($_POST["plat"], $_POST["prix"]) ||
+        trim($_POST["plat"]) === "" ||
+        trim($_POST["prix"]) === ""
     ) {
         http_response_code(400);
         echo json_encode(["success" => false, "message" => "Champs manquants"]);
@@ -29,8 +23,8 @@ try {
     }
 
     // Nettoyage
-    $nom = trim($_POST["cartePlat"]);
-    $prix = str_replace(",", ".", trim($_POST["cartePrix"]));
+    $nom = trim($_POST["plat"]);
+    $prix = str_replace(",", ".", trim($_POST["prix"]));
     $categorie = $_POST["categorie"];
 
     // Vérification du nom (sécurité & longueur)
@@ -57,9 +51,9 @@ try {
     // ...after inserting into carte...
     $carte_id = $pdo->lastInsertId();
 
-    if (!empty($_POST['carteDescriptions']) && is_array($_POST['carteDescriptions'])) {
+    if (!empty($_POST['description']) && is_array($_POST['description'])) {
         $stmtDesc = $pdo->prepare("INSERT INTO carte_descriptions (carte_id, description) VALUES (:carte_id, :description)");
-        foreach ($_POST['carteDescriptions'] as $desc) {
+        foreach ($_POST['description'] as $desc) {
             $desc = trim($desc);
             if ($desc !== '') {
                 $stmtDesc->execute([
@@ -72,9 +66,9 @@ try {
 
     $carte_id = $pdo->lastInsertId();
 
-    if (!empty($_POST['carteDescriptions']) && is_array($_POST['carteDescriptions'])) {
+    if (!empty($_POST['description']) && is_array($_POST['description'])) {
         $stmtDesc = $pdo->prepare("INSERT INTO carte_descriptions (carte_id, description) VALUES (:carte_id, :description)");
-        foreach ($_POST['carteDescriptions'] as $desc) {
+        foreach ($_POST['description'] as $desc) {
             $desc = trim($desc);
             if ($desc !== '') {
                 $stmtDesc->execute([
@@ -89,11 +83,11 @@ try {
 
     $pdo = null;
 } catch (PDOException $e) {
-    http_response_code(500);
     if ($e->getCode() === '23000') {
         // Doublon
         echo json_encode(["success" => false, "message" => "Ce plat existe déjà. Vous pouvez l'afficher ou le masquer en cliquant sur le petit bouton"]);
     } else {
+         http_response_code(500);
         // Log interne seulement, message neutre
         error_log("Erreur admin_save_suggestions.php : " . $e->getMessage());
         echo json_encode(["success" => false, "message" => "Erreur interne. Veuillez réessayer."]);

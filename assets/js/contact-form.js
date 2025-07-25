@@ -73,22 +73,18 @@ form.addEventListener('submit', function (e) {
             .then(response => {
               if (response.success) {
                 validationPopUp("Formulaire envoyé, merci !", "succes")
-                closeValidationPopUp();
               } else {
                 validationPopUp("Erreur lors de l'envoi du message.", "error")
-                closeValidationPopUp();
               }
             })
             .catch((error) => {
               validationPopUp('Erreur technique, veuillez réessayer.', "error")
-              closeValidationPopUp();
               console.warn(error.message);
             });
              console.log(contact.dateTime);
             form.reset();
             setTimeout(() => fillDate(inputDateTime), 10);
 
-            closeValidationPopUp();
         });
     });
   } 
@@ -96,7 +92,6 @@ form.addEventListener('submit', function (e) {
   // Sinon, on envoie pas
   else {
     validationPopUp(errorMessage, "error")
-    closeValidationPopUp();
   }
 });
 

@@ -65,9 +65,9 @@ try {
             <fieldset>
               <legend><?= $jour ?></legend>
               <label for="newStarter<?= htmlspecialchars($jour) ?>">Entrée :</label>
-              <input type="text" autocomplete="off" id="newStarter<?= htmlspecialchars($jour) ?>" name="entree_nouvelle[<?= $jour ?>]" list="entrees-list">
+              <input class="check-error" type="text" autocomplete="off" id="newStarter<?= htmlspecialchars($jour) ?>" name="entree_nouvelle[<?= $jour ?>]" list="entrees-list">
               <label for="newDish<?= htmlspecialchars($jour) ?>">Plat :</label>
-              <input type="text" autocomplete="off" id="newDish<?= htmlspecialchars($jour) ?>" name="plat_nouveau[<?= $jour ?>]" list="plats-list">
+              <input class="check-error" type="text" autocomplete="off" id="newDish<?= htmlspecialchars($jour) ?>" name="plat_nouveau[<?= $jour ?>]" list="plats-list">
             </fieldset>
           <?php endforeach; ?>
 
@@ -95,12 +95,12 @@ try {
           <fieldset id="suggestion-fields">
             <div id="suggestion-input">
               <label for="suggestion">Plat :</label>
-              <input autocomplete="off" type="text" name="suggestion" id="suggestion" list="suggestions-list-datalist">
+              <input class="check-error" autocomplete="off" type="text" name="suggestion" id="suggestion" list="suggestions-list-datalist">
               <datalist id="suggestions-list-datalist"></datalist>
             </div>
             <div id="suggestion-price">
               <label for="suggestionPrice">Prix :</label>
-              <input type="text" name="suggestion_price" id="suggestionPrice">
+              <input class="check-error" type="text" name="suggestion_price" id="suggestionPrice">
             </div>  
             <div class="mini-btn-container" id="suggestion-btn-container"></div>
           </fieldset>
@@ -113,43 +113,35 @@ try {
         <h2>Carte</h2>
         <p class="message-carte"></p>
 
-          <form action="admin_save_carte.php" method="post" id="carte-form">
-            <div class="carte-list">
-
+          <form action="" method="post" id="carte-form">
+            <fieldset id="carte-fields" class="carte-list">
               <div class="carte-list-un">
-
                 <label for="carte-plat">Plat :</label>
-                <input type="text" name="cartePlat" id="carte-plat" list="carte-list-datalist">
+                <input class="check-error" type="text" name="cartePlat" id="carte-plat" list="carte-list-datalist">
                 <datalist id=carte-list-datalist></datalist>
-
-
-                <!-- <label for="carte-description">Description :</label>
-                <input type="text" name="carteDescription" id="carte-description">
-                <datalist id=description-list-datalist></datalist> -->
-                <label for="carte-descrition">Descriptions :</label>
+                  <label for="carte-descrition">Descriptions :</label>
                 <div id="carte-descriptions-container">
-                <input type="text" name="carteDescriptions[]" class="carte-description-input" id="carte-description">
+                  <input class="check-error" type="text" name="carteDescriptions[]" class="carte-description-input" id="carteDescription">
                 </div>
                 <button type="button" id="add-description-btn" class="cta">+ Ajouter une description</button>
-
               </div>
+
               <div class="carte-list-deux">
 
                 <label for="carte-categorie">Catégorie :</label>
-                <select id="carte-categorie" name="categorie">
+                <select id="carteCategory" name="categorie">
                   <option value="plats">Plats</option>
                   <option value="tartes_flambees">Tarte flambées</option>
                   <option value="desserts">Desserts</option>
                 </select>
-
+    
 
                 <label for="cartePrice">Prix :</label>
-                <input type="text" name="cartePrix" id="cartePrice">
+                <input class="check-error" type="text" name="cartePrix" id="cartePrice">
                 
-
               </div>
-              <div id="carte-btn-container"></div>
-            </div>
+              <div class="mini-btn-container" id="carte-btn-container"></div>
+            </fieldset>
 
             <button type="submit" class="cta send">Enregistrer le plat</button>
 
