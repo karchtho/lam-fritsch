@@ -7,7 +7,6 @@ require_once("../config/config.php");
 header('Content-Type: application/json');
 
 
-require_once("/../connexion_bdd.php");
 
 try {
     $data = json_decode(file_get_contents('php://input'), true);
@@ -24,5 +23,8 @@ try {
     error_log($e->getMessage());
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Erreur serveur : ' . $e->getMessage()]);
+} finally {
+    $pdo = null;
+    exit();
 }
 ?>

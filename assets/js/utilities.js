@@ -225,18 +225,86 @@ function updateDataList(endpoint, onDataReady, datalistId) {
 // Affiche les prix associé à l'input, si il existe. 
 // items corresponds aux tableau allCarte et suggestion 
 // accessibles dans le champs global 
-function fillPrixIfKnown(inputId, inputPriceId, data) {  
-  const itemInput = document.getElementById(inputId);
-  const itemPriceInput = document.getElementById(inputPriceId);
+function fillInfoIfKnown(data, itemInput, itemPriceInput, itemDescriptionInput = null, itemCategoryInput = null ) {  
+  // const itemInput = document.getElementById(inputId);
+  // const itemPriceInput = document.getElementById(inputPriceId);
   const found = data.find(s => s.nom === itemInput.value);
+  const extraDescriptionInput = document.querySelectorAll("input[name='carteDescriptions[]']")
   if (found) {
+    console.log(found.descriptions);
+    console.log(found.categorie);
+    
+  
     itemPriceInput.value = parseFloat(found.prix).toFixed(2);
+
+    if (itemDescriptionInput && found.descriptions.length > 0) {
+      itemDescriptionInput.value = found.descriptions[0].description || "";
+    
+      extraDescriptionInput.forEach(input => {
+        if (input !== itemDescriptionInput) {
+          input.remove();
+        }
+      });
+      for (let i = 1; i < found.descriptions.length; i++) {
+
+        const desc = found.descriptions[i];
+        
+        const input = document.createElement("input");
+        input.classList.add("check-error");
+        input.type = "text";
+        input.name = "carteDescriptions[]";
+        input.value = desc.description || "";
+        input.placeholder = `Description ${i+1}`;
+
+        itemDescriptionInput.after(input)
+      }
+    }
+  
+    if (itemCategoryInput) {
+      const foundOption = itemCategoryInput.querySelector(`option[value="${found.categorie}"]`);
+      
+      if (foundOption) {
+        itemCategoryInput.value = found.categorie;
+      }
+    }
   }
-  if (itemInput.value === "") {
-    itemPriceInput.value = ""
+
+  if (itemInput.value === "" || !found) {
+
+    itemPriceInput.value = "";
+
+    if (itemDescriptionInput)
+      itemDescriptionInput.value = ""
+      extraDescriptionInput.forEach(input => {
+        if (input !== itemDescriptionInput) {
+          input.remove();
+        }
+      });
+
+    if(itemCategoryInput){
+      itemCategoryInput.selectedIndex = 0;
+    };
   }
 };
 
+function addDescriptionInput(itemDescriptionInput) {
+
+  const input = document.createElement("input");
+  input.classList.add("check-error");
+  input.classList.add("carte-description-input"); 
+  input.type = "text";
+  input.name = "carteDescriptions[]";
+
+  itemDescriptionInput.after(input)
+}
+function removeDescriptionInput(itemDescriptionInput) {
+  const extraDescriptionInput = document.querySelectorAll("input[name='carteDescriptions[]']")
+  extraDescriptionInput.forEach(input => {
+    if (input !== itemDescriptionInput) {
+      input.remove();
+    }
+  });
+}
 // Affichage/mise à jour du mini-bouton de modification en fonction de l'input
 
 function updateStateMiniBtn(input, container, data, endpoint, form) {
@@ -264,6 +332,7 @@ function updateStateMiniBtn(input, container, data, endpoint, form) {
         onNo: () => {
           return
         }
+        
       })
     })
   } else {
@@ -282,9 +351,7 @@ function updateStateMiniBtn(input, container, data, endpoint, form) {
     })
   }
   container.appendChild(stateMiniBtn);
-  // stateMiniBtn.addEventListener("click", () => {
-  //   toggleVisibility(endpoint, found, form, input, container, data, stateMiniBtn)
-  // });
+
   }
 
 
@@ -318,16 +385,13 @@ function toggleVisibility(endpoint, found, form, input, container, data, stateMi
 }
 
 // Gestion formulaire sugg et carte
-function handleForm(e, endpointSave, platInputId, priceInputId, descriptionInputId = null, categorieInputId = null) {
+function handleForm(e, endpointSave, platInputId, priceInputId, descriptionsInputName = null, categorieInputId = null) {
     e.preventDefault();
 
     const platInput = platInputId.value.trim();
     const priceInput = priceInputId.value.trim();
-    const descriptionInput = descriptionInputId?.value.trim() || null;
+    const descriptionsInput = document.querySelectorAll(descriptionsInputName);;
     const categorieInput = categorieInputId?.value.trim() || null;
-
-
-    console.log(platInput);
     
     if (platInput === "") {
         validationPopUp("Merci de remplir le champs 'plat'", "error");
@@ -349,11 +413,20 @@ function handleForm(e, endpointSave, platInputId, priceInputId, descriptionInput
     } 
 
         // Optionnels : valider si fournis
-    if (descriptionInputId && descriptionInput === "") {
-        validationPopUp("Merci d'ajouter une description", "error");
-        descriptionInputId.classList.add("input-error");
-        return;
-    }
+      if (descriptionsInput.length > 0) {
+          let allEmpty = true;
+          descriptionsInput.forEach(input => {
+              if (input.value.trim() !== "") {
+                  allEmpty = false;
+              }
+          });
+
+          if (allEmpty) {
+              validationPopUp("Merci d'ajouter au moins une description", "error");
+              descriptionsInput.forEach(input => input.classList.add("input-error"));
+              return;
+          }
+      }
 
     if (categorieInputId && categorieInput === "") {
         validationPopUp("Merci de sélectionner une catégorie", "error");
@@ -366,8 +439,18 @@ function handleForm(e, endpointSave, platInputId, priceInputId, descriptionInput
             prix: sanitizeInput(priceInput)
         }
 
-        if (descriptionInput !== null) {
-            payload.description = sanitizeInput(descriptionInput);
+        if (descriptionsInput.length > 0) {
+          const descriptions =[]
+          descriptionsInput.forEach(input => {
+            const val = sanitizeInput(input.value.trim());
+            if (val !== "") {
+              descriptions.push(val)
+            }
+          })
+
+          if(descriptions.length > 0 ) {
+            payload.description = descriptions;
+          }
         }
 
         if (categorieInput !== null) {
@@ -384,7 +467,9 @@ function handleForm(e, endpointSave, platInputId, priceInputId, descriptionInput
             if (data.success) {
                 validationPopUp(data.message, "succes");
             } else {
-                validationPopUp(data.message, "error");
+                validationPopUp(data.message, "error", {
+                  timeout: 10000
+                });
             }
         })
         .catch(error => {

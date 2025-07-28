@@ -114,33 +114,37 @@ try {
         <p class="message-carte"></p>
 
           <form action="" method="post" id="carte-form">
+
             <fieldset id="carte-fields" class="carte-list">
               <div class="carte-list-un">
+
                 <label for="carte-plat">Plat :</label>
-                <input class="check-error" type="text" name="cartePlat" id="carte-plat" list="carte-list-datalist">
+                <input class="check-error" type="text" autocomplete="off" name="cartePlat" id="carte-plat" list="carte-list-datalist">
                 <datalist id=carte-list-datalist></datalist>
-                  <label for="carte-descrition">Descriptions :</label>
-                <div id="carte-descriptions-container">
+                  <label for="carteDescription">Descriptions :</label>
                   <input class="check-error" type="text" name="carteDescriptions[]" class="carte-description-input" id="carteDescription">
+                <div id="carte-desc-btn-container">
+                  <button type="button" id="add-description-btn" class="cta">+ Ajouter un champ</button>
+                  <button type="button" id="remove-description-btn" class="cta">- Retirer les champs</button>
                 </div>
-                <button type="button" id="add-description-btn" class="cta">+ Ajouter une description</button>
               </div>
 
               <div class="carte-list-deux">
 
-                <label for="carte-categorie">Catégorie :</label>
+                <label for="carteCategory">Catégorie :</label>
                 <select id="carteCategory" name="categorie">
                   <option value="plats">Plats</option>
                   <option value="tartes_flambees">Tarte flambées</option>
                   <option value="desserts">Desserts</option>
+                  <option id="spare" value="spare"></option>
                 </select>
     
-
                 <label for="cartePrice">Prix :</label>
                 <input class="check-error" type="text" name="cartePrix" id="cartePrice">
-                
+                <div class="mini-btn-container" id="carte-btn-container"></div>
+
               </div>
-              <div class="mini-btn-container" id="carte-btn-container"></div>
+
             </fieldset>
 
             <button type="submit" class="cta send">Enregistrer le plat</button>

@@ -66,22 +66,21 @@ try {
 
     $carte_id = $pdo->lastInsertId();
 
-    if (!empty($_POST['description']) && is_array($_POST['description'])) {
-        $stmtDesc = $pdo->prepare("INSERT INTO carte_descriptions (carte_id, description) VALUES (:carte_id, :description)");
-        foreach ($_POST['description'] as $desc) {
-            $desc = trim($desc);
-            if ($desc !== '') {
-                $stmtDesc->execute([
-                    ':carte_id' => $carte_id,
-                    ':description' => $desc
-                ]);
-            }
-        }
-    }
+    // if (!empty($_POST['description']) && is_array($_POST['description'])) {
+    //     $stmtDesc = $pdo->prepare("INSERT INTO carte_descriptions (carte_id, description) VALUES (:carte_id, :description)");
+    //     foreach ($_POST['description'] as $desc) {
+    //         $desc = trim($desc);
+    //         if ($desc !== '') {
+    //             $stmtDesc->execute([
+    //                 ':carte_id' => $carte_id,
+    //                 ':description' => $desc
+    //             ]);
+    //         }
+    //     }
+    // }
 
     echo json_encode(["success" => true, "message" => "Plat enregistrée avec succès !"]);
 
-    $pdo = null;
 } catch (PDOException $e) {
     if ($e->getCode() === '23000') {
         // Doublon
@@ -92,5 +91,7 @@ try {
         error_log("Erreur admin_save_suggestions.php : " . $e->getMessage());
         echo json_encode(["success" => false, "message" => "Erreur interne. Veuillez réessayer."]);
     }  
+} finally {
+    $pdo = null;
     exit();
 }

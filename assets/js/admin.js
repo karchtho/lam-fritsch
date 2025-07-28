@@ -7,10 +7,13 @@ const suggestionInput = document.getElementById("suggestion");
 const suggestionPriceInput = document.getElementById("suggestionPrice");
 const cartePlatInput = document.getElementById("carte-plat");
 const cartePriceInput = document.getElementById("cartePrice");
-const carteDescriptionId = document.getElementById("carteDescrption");
-const carteCategoryId = document.getElementById("carteCategory");
+const carteDescriptionInput = document.getElementById("carteDescription");
+// const carteDescriptionsName = document.querySelectorAll("input[name='carteDescriptions[]']")
+const carteCategoryInput = document.getElementById("carteCategory");
 const suggestionMiniBtnContainer = document.getElementById("suggestion-btn-container");
 const carteMiniBtnContainer = document.getElementById("carte-btn-container")
+const carteAddDescription = document.getElementById("add-description-btn");
+const carteRemoveDescription = document.getElementById("remove-description-btn");
 
 // Initialisation des tableaux nécessaires
 let allSuggestions = [];
@@ -116,35 +119,25 @@ function handlePdjForm(e) {
 }
 
 
-
-
 // Event listener pour formulaires
-
 formPdj.addEventListener("submit", handlePdjForm);
 formSuggestions.addEventListener("submit", (e) => {
     handleForm(e, suggestionSaveEndpoint, suggestionInput, suggestionPriceInput)
 });
 formCarte.addEventListener("submit", (e) => {
-    handleForm(e, carteSaveEndpoint, cartePlatInput, cartePriceInput, carteDescriptionId, carteCategoryId)
-    console.log(cartePlatInput.value);
-    console.log(cartePriceInput.value);
-    console.log();
-    console.log();
-    console.log();
-    console.log();
-    
+    handleForm(e, carteSaveEndpoint, cartePlatInput, cartePriceInput, "input[name='carteDescriptions[]']", carteCategoryInput)
 })
-
 
 // Event listener pour inputs
-
 suggestionInput.addEventListener("input", () => {
-    fillPrixIfKnown("suggestion", "suggestionPrice", allSuggestions);
+    fillInfoIfKnown(allSuggestions, suggestionInput, suggestionPriceInput);
     updateStateMiniBtn(suggestionInput, suggestionMiniBtnContainer, allSuggestions, suggToggleVisibilityEndpoint, formSuggestions);
 })
+
 cartePlatInput.addEventListener("input", () => {
-    fillPrixIfKnown("carte-plat", "cartePrice", allCarte );
+    fillInfoIfKnown(allCarte,cartePlatInput, cartePriceInput, carteDescriptionInput, carteCategoryInput );
     updateStateMiniBtn(cartePlatInput, carteMiniBtnContainer, allCarte, carteToggleVisibilityEndpoint, formCarte);
+    console.log(allCarte);
 })
 
 inputsToCheck.forEach(input => {
@@ -155,8 +148,15 @@ inputsToCheck.forEach(input => {
     });
 });
 
-// Chargement des fonctions globales au chargemetn du dom
+// Ajout de champs pour les descriptions
+carteAddDescription.addEventListener("click", () => {
+    addDescriptionInput(carteDescriptionInput);
+});
+carteRemoveDescription.addEventListener("click", () => {
+    removeDescriptionInput(carteDescriptionInput);
+});
 
+// Chargement des fonctions globales au chargemetn du dom
 window.addEventListener("DOMContentLoaded", () => {
     updateDataList(suggestionEndpoint, suggestionData, suggestionDataListId);
     updateDataList(carteEndpoint, carteData, carteDataListId);

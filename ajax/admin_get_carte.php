@@ -9,7 +9,7 @@ header('Content-Type: application/json');
 
 try {
     // Récupère tous les plats pour l'admin
-    $carte = $pdo->query("SELECT id, nom, prix, ordre, visible FROM carte ORDER BY nom")->fetchAll(PDO::FETCH_ASSOC);
+    $carte = $pdo->query("SELECT id, nom, prix, ordre, visible, categorie FROM carte ORDER BY nom")->fetchAll(PDO::FETCH_ASSOC);
 
     // Pour chaque plat, récupère ses descriptions
     foreach ($carte as &$plat) {
