@@ -1,5 +1,5 @@
 -- Création de la base de données (optionnel)
-drop database restaurant;
+-- drop database if exists restaurant;
 
 CREATE DATABASE IF NOT EXISTS restaurant CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE restaurant;
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS admins (
 );
 
 -- Ajout d'un admin par défaut (remplace le hash par le tien)
-INSERT INTO admins (username, password) VALUES ('admin', '1234');
+INSERT INTO admins (username, password) VALUES ('admin', '$2y$12$RxeiJwSZjAHLFoY43beqgOI995U0x7rPG/qpvuulZiyElIOWCkD/G');
 
 -- Table des entrées
 CREATE TABLE IF NOT EXISTS entrees (

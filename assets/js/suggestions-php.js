@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-  fetch('/lami-fritsch/ajax/get_suggestions.php')
+  fetch('/ajax/get_suggestions.php')
     .then(response => response.json())
     .then(suggestions => {
       if (suggestions.error) {

@@ -7,14 +7,14 @@
     <meta name="description" content="Contactez L'ami Fritsch pour organiser vos événements, réserver pour votre groupe.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/x-icon" href="/lami-fritsch/assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="/lami-fritsch/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/icons/Favicon.svg">
+    <link rel="stylesheet" href="/assets/css/style.css">
 
 </head>
   <body>
 
     <!----------------------- header -------------------------------------->
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/header.php"); ?>
 
 
 
@@ -186,11 +186,11 @@
     </main>
 
     <!-- footer --> 
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/footer.php"); ?>
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/footer.php"); ?>
 
-    <script src="/lami-fritsch/assets/js/utilities.js"></script>
-    <script src="/lami-fritsch/assets/js/contact-form.js"></script>
-    <script src="/lami-fritsch/assets/js/global.js"></script>
+    <script src="/assets/js/utilities.js"></script>
+    <script src="/assets/js/contact-form.js"></script>
+    <script src="/assets/js/global.js"></script>
     <script src="https://www.google.com/recaptcha/api.js?render=6Lc7PIkrAAAAAKYvjeIdLRy4b-naNQm2JCXxNRAX"></script>  
   </body>
 </html>

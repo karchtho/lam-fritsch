@@ -7,13 +7,13 @@
     <meta name="description" content="Réservez votre table jusqu’à 15 personnes à l’Ami Fritsch et profitez d’un moment convivial autour de plats typiques alsaciens.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/x-icon" href="/lami-fritsch/assets/icons/favicon.svg">
-    <link rel="stylesheet" href="/lami-fritsch/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.svg">
+    <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
   <body>
     
-<?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
+<?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/header.php"); ?>
 
     <main>
 
@@ -22,10 +22,10 @@
       <section class="bas">
         <div class="carousel">
           <div class="carousel-track">
-            <img src="/lami-fritsch/assets/img/tarte-abricots-800.webp" alt="Photo de tarte aux abricots">
-            <img src="/lami-fritsch/assets/img/salade-pissenlit-800.webp" alt="Photo d'une salade de pissenlit">
-            <img src="/lami-fritsch/assets/img/taglietelles-saumon-800.webp" alt="Photo de taglietelles aux saumon">
-            <img src="/lami-fritsch/assets/img/tarte-abricots-800.webp" alt="Photo de tarte aux abricots" aria-hidden="true">
+            <img src="/assets/img/tarte-abricots-800.webp" alt="Photo de tarte aux abricots">
+            <img src="/assets/img/salade-pissenlit-800.webp" alt="Photo d'une salade de pissenlit">
+            <img src="/assets/img/taglietelles-saumon-800.webp" alt="Photo de taglietelles aux saumon">
+            <img src="/assets/img/tarte-abricots-800.webp" alt="Photo de tarte aux abricots" aria-hidden="true">
           </div>
         </div>
 
@@ -91,9 +91,9 @@
 
 
     <!----------------- footer -------------------->  
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/footer.php"); ?> 
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/footer.php"); ?> 
 
-    <script src="/lami-fritsch/assets/js/global.js" defer></script>   
+    <script src="/assets/js/global.js" defer></script>   
   </body>
 </html>
   

@@ -1,7 +1,7 @@
 <footer role="contentinfo">
     <a class="logo-desktop-bottom-wrapper" href="index.php">
       <span class="sr-only">Retour à l'accueil</span>
-      <img class="logo-desktop" src="/lami-fritsch/assets/img/svg/logo-vertical.svg" alt="Logo vertical du restaurant L'ami Fritsch">
+      <img class="logo-desktop" src="/assets/img/svg/logo-vertical.svg" alt="Logo vertical du restaurant L'ami Fritsch">
     </a>
     <div class="horaires-cards">
 
@@ -24,26 +24,26 @@
          <li>
             <ul class="gauche">
               <li>
-                <a href="/lami-fritsch/pages/index.php">Accueil</a>
+                <a href="/pages/index.php">Accueil</a>
               </li>
               <li>
-                <a href="/lami-fritsch/pages/carte-et-menus.php">Carte et menus</a>
+                <a href="/pages/carte-et-menus.php">Carte et menus</a>
               </li>
               <li>
-                <a href="/lami-fritsch/pages/reservations.php">Réservations</a>
+                <a href="/pages/reservations.php">Réservations</a>
               </li>
             </ul>
           </li> 
           <li>
             <ul class="droite">
               <li>
-                <a href="/lami-fritsch/pages/contact.php">Groupe</a>
+                <a href="/pages/contact.php">Groupe</a>
               </li>
               <li>
-                <a href="/lami-fritsch/pages/mentions-legales.php" rel="nofollow">Mentions légales</a>
+                <a href="/pages/mentions-legales.php" rel="nofollow">Mentions légales</a>
               </li>
               <li>
-                <a href="/lami-fritsch/pages/protections-donees.php" rel="nofollow">Protections des données</a>
+                <a href="/pages/protections-donees.php" rel="nofollow">Protections des données</a>
               </li>
             </ul>
           </li>
@@ -57,13 +57,13 @@
       <li>
         <a target="_blank" href="https://www.instagram.com/lamifritsch/">
           <span class="sr-only">Suivez-nous sur Instagram</span>
-          <img src="/lami-fritsch/assets/icons/instagram-brands.svg" alt="Logo Instagram">
+          <img src="/assets/icons/instagram-brands.svg" alt="Logo Instagram">
         </a>
       </li>
       <li>
         <a target="_blank" href="https://www.facebook.com/Lamifritsch/">
           <span class="sr-only">Suivez-nous sur Facebook</span>
-          <img src="/lami-fritsch/assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
+          <img src="/assets/icons/facebook-f-brands-solid.svg" alt="Logo Facebook">
         </a>
       </li>
     </ul>

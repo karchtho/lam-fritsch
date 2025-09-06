@@ -49,14 +49,26 @@ try {
 
                 // Insertion ou mise à jour du menu du jour
         if ($entree_id && $plat_id) {
+
             $sql = "INSERT INTO menus_du_jour (jour, entree_id, plat_id)
+                    VALUES (:jour, :entree_id, :plat_id)
+                    ON DUPLICATE KEY UPDATE entree_id = VALUES(entree_id), plat_id = VALUES(plat_id)";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':jour', $jour, PDO::PARAM_STR);
+            $stmt->bindValue(':entree_id', $entree_id, PDO::PARAM_INT);
+            $stmt->bindValue(':plat_id', $plat_id, PDO::PARAM_INT);
+            $stmt->execute();
+
+
+           /* $sql = "INSERT INTO menus_du_jour (jour, entree_id, plat_id)
                     VALUES (:jour, :entree_id, :plat_id)
                     ON DUPLICATE KEY UPDATE entree_id = :entree_id, plat_id = :plat_id";
             $stmt = $pdo->prepare($sql);
             $stmt->bindValue(':jour', $jour, PDO::PARAM_STR);
             $stmt->bindValue(':entree_id', $entree_id, PDO::PARAM_INT);
             $stmt->bindValue(':plat_id', $plat_id, PDO::PARAM_INT);
-            $stmt->execute();
+            $stmt->execute(); */
         } 
     }
 
@@ -66,7 +78,7 @@ try {
 
 } catch (PDOException $e) {
     // Log interne + message utilisateur neutre
-    error_log("Erreur admin_save.php : " . $e->getMessage());
+    error_log("Erreur admin_save_pdj.php : " . $e->getMessage());
     echo json_encode(["success" => false, "messages" => "Une erreur est survenue lors de l'enregistrement."]) ;
     exit();
 }

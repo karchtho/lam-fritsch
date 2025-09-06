@@ -1,8 +1,8 @@
 <?php
-require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/db.php");
-require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/get_menus_du_jour.php"); 
-require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/get_suggestions.php"); 
-require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/get_carte.php"); 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/db.php");
+require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/get_menus_du_jour.php"); 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/get_suggestions.php"); 
+require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/get_carte.php"); 
 $pdo = null;
 ?>
 
@@ -15,14 +15,14 @@ $pdo = null;
     <meta name="description" content="Découvrez la carte, les plats du jour et les suggestions du restaurant L'ami Fritsch à Ettendorf. Spécialités alsaciennes, tartes flambées, fait maison">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/x-icon" href="/lami-fritsch/assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="/lami-fritsch/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/icons/Favicon.svg">
+    <link rel="stylesheet" href="/assets/css/style.css">
   </head>
 
   <body>
 
     <!-------------------- header ------------------------------>
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/header.php"); ?>
 
     <main id="carte-et-menus">
       
@@ -211,16 +211,16 @@ $pdo = null;
   </div>
   <div class="bord"></div>
 </section>
-      <a class="cta" href="/lami-fritsch/pages/reservations.php">Réservations</a>
+      <a class="cta" href="/pages/reservations.php">Réservations</a>
       
     </main>
 
     <!-- footer -->
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/footer.php"); ?> 
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/footer.php"); ?> 
 
-    <script src="/lami-fritsch/assets/js/global.js"></script>
-    <script src="/lami-fritsch/assets/js/intersectionobserver.js"></script>
-    <script src="/lami-fritsch/assets/js/filtres.js"></script>
+    <script src="/assets/js/global.js"></script>
+    <script src="/assets/js/intersectionobserver.js"></script>
+    <script src="/assets/js/filtres.js"></script>
   </body>
 </html>
 

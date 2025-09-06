@@ -1,4 +1,4 @@
-fetch('/lami-fritsch/ajax/get_menus_du_jour.php')
+fetch('/ajax/get_menus_du_jour.php')
   .then(res => res.json())
   .then(menus => {
     document.querySelectorAll('.card-jour').forEach(card => {

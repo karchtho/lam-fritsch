@@ -1,7 +1,7 @@
 <?php
 require_once(__DIR__ . '/../functions/auth_functions.php');
 auth_checkSession();
-;
+
 require_once("../includes/db.php");
 require_once("../config/config.php");
 

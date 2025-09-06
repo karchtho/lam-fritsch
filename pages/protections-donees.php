@@ -7,15 +7,15 @@
     <meta name="description" content="Politique de protection des données personnelles du restaurant L'ami Fritsch : collecte, finalités, sécurité, droits RGPD et contacts.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/x-icon" href="/lami-fritsch/assets/icons/Favicon.svg">
-    <link rel="stylesheet" href="/lami-fritsch/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/icons/Favicon.svg">
+    <link rel="stylesheet" href="/assets/css/style.css">
 
 </head>
 
   <body>
 
     <!----------------------- header -------------------------------------->
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/header.php"); ?>
 
 
     <main id="legale">
@@ -109,7 +109,7 @@
     </main>
    
     <!-- footer -->
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/footer.php"); ?>
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/footer.php"); ?>
 
     <script src="../assets/js/global.js"></script>    
   </body>

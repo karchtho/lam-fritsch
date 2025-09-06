@@ -6,7 +6,7 @@ function auth_checkSession() {
         session_start();
     }    
     if (empty($_SESSION['admin'])) {
-        header('Location: /lami-fritsch/admin/login.php');
+        header('Location: /admin/login.php');
         exit();
     }
 } 

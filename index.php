@@ -14,7 +14,7 @@
 
   <body>
 
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/header.php"); ?>
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/header.php"); ?>
 
     <main id="index">
    
@@ -123,7 +123,7 @@
     </main>
 
     <!--------------------- footer ------------------>
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/lami-fritsch/includes/footer.php"); ?>
+    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/footer.php"); ?>
     <!-- JavaScript -->
     <script src="./assets/js/global.js"></script>
   </body>
