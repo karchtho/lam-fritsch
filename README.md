@@ -1,7 +1,33 @@
-# lami-fritsch
+# L'Ami Fritsch
 
-http://dmpn.servd16161.odns.fr/thomas-karcher/
+Ceci est la version quasi-complète avec backend du projet de DPMN 2025. Il fonctionne actuellement
+webvm1, sous OS linux, avec multipass. 
+Le fichier de config et le suivant : 
 
-lien vers la photo de maison placeholder
+```bash
+# Nom de la VM
+VM_NAME="webvm1"
 
-https://unsplash.com/fr/photos/maison-en-beton-blanc-et-vert-pres-darbres-verts-pendant-la-journee-JLOmcIShVZU
+# Projet
+PROJECT_NAME="lami-fritsch"
+
+#Virtual host
+VHOST_DOMAIN="lami-fritsch.local"
+
+# Git
+GIT_USER_NAME="à remplir"
+GIT_USER_EMAIL="à remplir@gmail.com"
+GITLAB_REPO="git@gitlab.com:kitadeve/lami-fritsch.git"
+GITHUB_REPO=""
+
+# Ressources VM
+CPUS=2
+MEM="4G"
+DISK="15G"
+
+# MySQL/phpMyAdmin
+DB_USER="à remplir"
+DB_PASS="à remplir"
+DB_NAME="restaurant"
+PHPMYADMIN_PASS="phpmyadmin"
+```
