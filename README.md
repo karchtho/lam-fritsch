@@ -2,6 +2,8 @@
 
 Ceci est la version quasi-complète avec backend du projet de DPMN 2025. Il fonctionne actuellement
 webvm1, sous OS linux, avec multipass. 
+
+**Ne pas oublier d'ajouter les fichier config/config.php et include/db.php. Le premier donne des clefs api, le deuxième donne les infos de connections à la bdd.**
 Le fichier de config et le suivant : 
 
 ```bash
