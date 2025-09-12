@@ -2,9 +2,28 @@
 config/config.php
 includes/db.php
 admin/hash.php
+.env
+*.env
+*.env.*
+
+# Setup et outils de développement (à supprimer en production)
+setup/
+*.sql
 
 # Node modules (si tu utilises Node.js)
 node_modules/
 
+# Logs et fichiers temporaires
+*.log
+*.tmp
+*.temp
+
 # Autres fichiers à ignorer
 .DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Backups
+*.bak
+*.backup

@@ -1,9 +1,9 @@
 <?php
 require_once(__DIR__ . '/../functions/auth_functions.php');
-;
 require_once("../includes/db.php");
 require_once("../config/config.php");
 
+session_start();
 if (!empty($_SESSION['admin'])) {
     header('Location: admin.php');
     exit();

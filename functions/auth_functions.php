@@ -1,9 +1,11 @@
 <?php 
+require_once(__DIR__ . '/session_config.php');
 // Démarre une session
 
 function auth_checkSession() {   
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+    if (!secureSessionStart()) {
+        header('Location: /admin/login.php');
+        exit();
     }    
     if (empty($_SESSION['admin'])) {
         header('Location: /admin/login.php');
@@ -12,8 +14,9 @@ function auth_checkSession() {
 } 
 
 function auth_checkSessionJson() {   
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+    if (!secureSessionStart()) {
+        echo json_encode(['success' => false, 'message' => 'Session expirée']);
+        exit();
     }
     if (empty($_SESSION['admin'])) {
         echo json_encode(['success' => false, 'message' => 'Non autorisé']);
@@ -22,10 +25,8 @@ function auth_checkSessionJson() {
 }
 
 function auth_login($user, $pass, $pdo) {
-    // Démarrer la session si elle n'existe pas déjà
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+    // Démarrer la session sécurisée
+    secureSessionStart();
 
     // Préparer la requête
     $stmt = $pdo->prepare("SELECT * FROM admins WHERE username = ?");
@@ -34,10 +35,14 @@ function auth_login($user, $pass, $pdo) {
 
     // Vérification du mot de passe
     if ($admin && password_verify($pass, $admin['password'])) {
+        // Régénérer l'ID de session pour sécurité
+        regenerateSession();
+        
         $_SESSION['admin'] = [
             'id' => $admin['id'],
             'username' => $admin['username']
         ];
+        $_SESSION['last_activity'] = time();
         return true;
     }
     
