@@ -152,7 +152,19 @@ try {
           </form>
       </section>
 
-
+    <!-- Section Recettes -->
+    <section id="recipes-admin">
+      <h2>Inspiration Recettes Aléatoires</h2>
+      <p>Découvrez des recettes françaises et européennes pour inspirer votre menu</p>
+      
+      <div class="recipe-controls">
+        <button class="cta" id="refresh-recipes">🎲 Nouvelles recettes</button>
+      </div>
+      
+      <div class="recipes-container">
+        <div class="recipe-cards"></div>
+      </div>
+    </section>
 
     <div class="cats">
       <div class="chats"></div>
@@ -165,12 +177,11 @@ try {
 
   
 
-    <!-- <script src="../assets/js/cats.js"></script> -->
-     <script src="../assets/js/utilities.js"></script>
+    <script src="../assets/js/cats.js"></script>
+    <script src="../assets/js/recipes.js"></script>
+    <script src="../assets/js/utilities.js"></script>
     <script src="../assets/js/global.js"></script>
     <script src="../assets/js/admin.js"></script>
-    <!-- <script src="../assets/js/admin-pdj.js"></script>
-    <script src="../assets/js/admin-suggestions.js"></script>
-    <script src="../assets/js/admin-carte.js"></script> -->
+
 </body>
 </html>

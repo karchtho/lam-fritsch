@@ -3,7 +3,7 @@ const reload = document.querySelector("#reload");
 function getCat() {
   const chats = document.querySelector(".chats");
 
-  fetch("./../php/cat-proxy.php")
+  fetch("../functions/cat-proxy.php")
     .then(response => response.json())
     .then(result => {
       chats.innerHTML = "";
