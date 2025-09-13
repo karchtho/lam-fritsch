@@ -45,47 +45,50 @@ form.addEventListener('submit', function (e) {
   // Si pas d'erreur, on envoie
   if (errorMessage === "") {
 
-    grecaptcha.ready(function () {
-      grecaptcha.execute('6Lc7PIkrAAAAAKYvjeIdLRy4b-naNQm2JCXxNRAX', { action: 'contact' })
-        .then(function (token) {
-          const contact = {
-            recaptchaToken: token,
-            lastName: sanitizeInput(lastNameRaw),
-            firstName: sanitizeInput(firstNameRaw),
-            email: sanitizeInput(emailRaw),
-            phoneNumber: sanitizeInput(phoneNumberRaw),
-            dateTime: dateTimeRaw,
-            eventType: sanitizeInput(eventTypeRaw),
-            message: sanitizeInput(messageRaw),
-            check: subscribeNews
-          };
+    grecaptcha.enterprise.ready(async () => {
+      try {
+        const token = await grecaptcha.enterprise.execute(window.CAPTCHA_SITE_KEY, { action: 'contact' });
 
-            fetch("../ajax/contact_save.php", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(contact)
-            })
-            .then(res =>{
-              if (!res.ok) {
-                throw new Error("Erreur serveur :" + res.statusText);
-              }
-              return res.json()} )
-            .then(response => {
-              if (response.success) {
-                validationPopUp("Formulaire envoyé, merci !", "succes")
-              } else {
-                validationPopUp("Erreur lors de l'envoi du message.", "error")
-              }
-            })
-            .catch((error) => {
-              validationPopUp('Erreur technique, veuillez réessayer.', "error")
-              console.warn(error.message);
-            });
-             console.log(contact.dateTime);
-            form.reset();
-            setTimeout(() => fillDate(inputDateTime), 10);
+        const contact = {
+          recaptchaToken: token,
+          lastName: sanitizeInput(lastNameRaw),
+          firstName: sanitizeInput(firstNameRaw),
+          email: sanitizeInput(emailRaw),
+          phoneNumber: sanitizeInput(phoneNumberRaw),
+          dateTime: dateTimeRaw,
+          eventType: sanitizeInput(eventTypeRaw),
+          message: sanitizeInput(messageRaw),
+          check: subscribeNews
+        };
 
+        const response = await fetch("../ajax/contact_save.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(contact)
         });
+
+        if (!response.ok) {
+          throw new Error("Erreur serveur :" + response.statusText);
+        }
+
+        const result = await response.json();
+
+        if (result.success) {
+          validationPopUp("Formulaire envoyé, merci !", "succes");
+        } else {
+          // Show specific error message if available
+          const errorMsg = result.error || "Erreur lors de l'envoi du message.";
+          validationPopUp(errorMsg, "error");
+        }
+
+        console.log(contact.dateTime);
+        form.reset();
+        setTimeout(() => fillDate(inputDateTime), 10);
+
+      } catch (error) {
+        validationPopUp('Erreur technique, veuillez réessayer.', "error");
+        console.warn(error.message);
+      }
     });
   } 
 

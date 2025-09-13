@@ -4,6 +4,13 @@
 CREATE DATABASE IF NOT EXISTS restaurant CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE restaurant;
 
+-- Création de l'utilisateur pour l'application
+CREATE USER IF NOT EXISTS 'restaurant_app'@'%' IDENTIFIED BY 'RestaurantDB2024Secure';
+CREATE USER IF NOT EXISTS 'restaurant_app'@'localhost' IDENTIFIED BY 'RestaurantDB2024Secure';
+GRANT ALL PRIVILEGES ON restaurant.* TO 'restaurant_app'@'%';
+GRANT ALL PRIVILEGES ON restaurant.* TO 'restaurant_app'@'localhost';
+FLUSH PRIVILEGES;
+
 drop table if exists entrees;
 
 drop table if exists plats;
@@ -26,7 +33,7 @@ CREATE TABLE IF NOT EXISTS admins (
 );
 
 -- Ajout d'un admin par défaut (remplace le hash par le tien)
-INSERT INTO admins (username, password) VALUES ('admin', '$2y$12$RxeiJwSZjAHLFoY43beqgOI995U0x7rPG/qpvuulZiyElIOWCkD/G');
+INSERT INTO admins (username, password) VALUES ('admin', '$2y$10$80LxMExRkeqBhG.T9klX3uQYacBrVakR4F5CbDAAGXJrXomQzlXUO');
 
 -- Table des entrées
 CREATE TABLE IF NOT EXISTS entrees (

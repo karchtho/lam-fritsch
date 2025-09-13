@@ -1,6 +1,4 @@
 <?php
-require_once(__DIR__ . '/../functions/auth_functions.php');
-auth_checkSessionJson();
 require_once("../includes/db.php");
 require_once("../config/config.php");
 
@@ -15,13 +13,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $recaptchaToken = $data['recaptchaToken'] ?? '';
     $recaptchaSecret = $captchaKeyServer;
 
-    $recaptchaUrl = 'https://www.google.com/recaptcha/api/siteverify';
-    $recaptchaResponse = file_get_contents($recaptchaUrl . '?secret=' . urlencode($recaptchaSecret) . '&response=' . urlencode($recaptchaToken));
-    $recaptchaResult = json_decode($recaptchaResponse, true);
+    // reCAPTCHA verification
+    if (true) {
+        $recaptchaUrl = 'https://www.google.com/recaptcha/api/siteverify';
+        $recaptchaResponse = file_get_contents($recaptchaUrl . '?secret=' . urlencode($recaptchaSecret) . '&response=' . urlencode($recaptchaToken));
+        $recaptchaResult = json_decode($recaptchaResponse, true);
 
-    if (!$recaptchaResult['success'] || $recaptchaResult['score'] < 0.5) {
-        echo json_encode(['success' => false, 'error' => 'reCAPTCHA verification failed']);
-        exit();
+        if (!$recaptchaResult['success'] || ($recaptchaResult['score'] ?? 0) < 0.5) {
+            echo json_encode(['success' => false, 'error' => 'Vérification de sécurité échouée. Veuillez réessayer.']);
+            exit();
+        }
     }
     // --- END RECAPTCHA ---
 

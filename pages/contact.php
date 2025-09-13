@@ -1,3 +1,4 @@
+<?php require_once(__DIR__ . "/../config/config.php"); ?>
 <!DOCTYPE html>
 <html>
   <head>
@@ -14,7 +15,7 @@
   <body>
 
     <!----------------------- header -------------------------------------->
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/header.php"); ?>
+    <?php require_once(__DIR__ . "/../includes/header.php"); ?>
 
 
 
@@ -186,12 +187,17 @@
     </main>
 
     <!-- footer --> 
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/footer.php"); ?>
+    <?php require_once(__DIR__ . "/../includes/footer.php"); ?>
 
     <script src="/assets/js/utilities.js"></script>
+    <script>
+      // Pass PHP config to JavaScript
+      window.CAPTCHA_SITE_KEY = '<?php echo $captchaKeyClient; ?>';
+    </script>
     <script src="/assets/js/contact-form.js"></script>
     <script src="/assets/js/global.js"></script>
-    <script src="https://www.google.com/recaptcha/api.js?render=6Lc7PIkrAAAAAKYvjeIdLRy4b-naNQm2JCXxNRAX"></script>  
+    <!-- <script src="https://www.google.com/recaptcha/api.js?render=<?php echo $captchaKeyClient; ?>"></script>   -->
+    <script src="https://www.google.com/recaptcha/enterprise.js?render=<?php echo $captchaKeyClient; ?>"></script>
   </body>
 </html>
   
