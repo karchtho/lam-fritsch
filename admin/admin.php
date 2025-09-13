@@ -154,16 +154,19 @@ try {
 
     <!-- Section Recettes -->
     <section id="recipes-admin">
-      <h2>Inspiration Recettes Aléatoires</h2>
-      <p>Découvrez des recettes françaises et européennes pour inspirer votre menu</p>
-      
-      <div class="recipe-controls">
-        <button class="cta" id="refresh-recipes">🎲 Nouvelles recettes</button>
+      <div class="recipe-header">
+        <h2>Inspiration Recettes Aléatoires</h2>
+        <p>Découvrez des recettes françaises et européennes pour inspirer votre menu</p>
       </div>
-      
-      <div class="recipes-container">
-        <div class="recipe-cards"></div>
-      </div>
+        <fieldset>
+          <div class="recipe-controls">
+            <button class="cta" id="refresh-recipes">🎲 Nouvelles recettes</button>
+          </div>
+          
+          <div class="recipes-container">
+            <div class="recipe-cards"></div>
+          </div>
+      </fieldset>
     </section>
 
     <div class="cats">

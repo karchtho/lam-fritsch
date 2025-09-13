@@ -1838,12 +1838,20 @@ select {
 
 #plats-du-jour-admin,
 #suggestions-admin,
-#carte-admin {
+#carte-admin,
+#recipes-admin {
   border: 1px solid var(--bleu-fritsch);
   padding: 18px;
   border-radius: 10px;
   background-color: var(--bleu-moyen);
   width: 100%;
+}
+
+.recipe-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 24px;
 }
 
 #utilities {
