@@ -1,10 +1,9 @@
 # Fichiers sensibles
-config/config.php
-includes/db.php
 admin/hash.php
 .env
 *.env
 *.env.*
+!.env.example
 
 # Setup et outils de développement (à supprimer en production)
 setup/
