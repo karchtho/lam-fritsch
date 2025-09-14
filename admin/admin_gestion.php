@@ -2,8 +2,8 @@
 require_once(__DIR__ . '/../functions/auth_functions.php');
 auth_checkSession();
 ;
-require_once("../includes/db.php");
-require_once("../config/config.php");
+require_once(__DIR__ . "/../includes/db.php");
+require_once(__DIR__ . "/../config/config.php");
 
 try{
 
@@ -46,7 +46,7 @@ $pdo = null;
 </head>
 
 <body>
-  <?php require_once("../includes/header.php"); ?>
+  <?php require_once(__DIR__ . "/../includes/header.php"); ?>
 
   <div class="utilities">         
       <a class="cta" href="/../admin.php">Retour</a>
@@ -205,7 +205,7 @@ $pdo = null;
 </section>
 </main>
 
-  <?php require_once("../includes/footer.php"); ?> 
+  <?php require_once(__DIR__ . "/../includes/footer.php"); ?> 
 
   <script src="../assets/js/global.js"></script>
   <script src="../assets/js/admin-gestion-suggestions.js"></script>

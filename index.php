@@ -14,10 +14,9 @@
 
   <body>
 
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/header.php"); ?>
+    <?php require_once(__DIR__ . "/includes/header.php"); ?>
 
     <main id="index">
-   
       <!------------------------- hero --------------------->
 
       <section id="hero">
@@ -31,7 +30,6 @@
             <a href="./carte-et-menus.php" class="cta" id="deux">Consulter la carte</a>
           </div> 
         </div>
-       
         <img class="cigogne" src="./assets/img/svg/cigogne-blanche-seule-mirror.svg" alt="Cigogne du logo, en filigrane, et mirroir">
       
       </section>
@@ -73,8 +71,8 @@
             sit nisi. Lorem ipsum dolor sit amet consectetur adipisicing elit.
           </p>
           <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-             Recusandae reiciendis id rerum omnis sapiente distinctio, 
-            voluptatibus excepturi architecto quibusdam!</p>
+          Recusandae reiciendis id rerum omnis sapiente distinctio, 
+          voluptatibus excepturi architecto quibusdam!</p>
           <a class="cta" href="reservations.php">Réservations</a>
         </div>
         <img
@@ -103,7 +101,7 @@
           alt="Photo de la salle du restaurant avec les table organisées pour acueillir un groupe"
           loading="lazy"> 
 
-         <div class="texte">
+        <div class="texte">
           <h2> Groupes, événements spéciaux.</h2>
           <p>Notre espace nous permet d'accueillir des groupes 
             jusqu'à 100 personnes. Pour vos mariages, conférences, 
@@ -123,7 +121,7 @@
     </main>
 
     <!--------------------- footer ------------------>
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/footer.php"); ?>
+    <?php require_once(__DIR__ . "/includes/footer.php"); ?>
     <!-- JavaScript -->
     <script src="./assets/js/global.js"></script>
   </body>

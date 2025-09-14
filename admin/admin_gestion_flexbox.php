@@ -1,5 +1,5 @@
 <section class="gestion-table carte">
-  <h2>Carte</h2>
+<h2>Carte</h2>
 
 <!-- En-têtes UNE FOIS -->
 <div class="carte-ligne entetes" style="display:flex;gap:8px;">
@@ -40,16 +40,16 @@
         </div>
 
         <div class="colonne">
-          <select class="gestion-input" name="nouvelle_categorie">
-            <option value="plats" <?= $plat['categorie'] === 'plats' ? 'selected' : '' ?>>Plat</option>
-            <option value="tartes_flambees" <?= $plat['categorie'] === 'tartes_flambees' ? 'selected' : '' ?>>Tarte flambée</option>
-            <option value="desserts" <?= $plat['categorie'] === 'desserts' ? 'selected' : '' ?>>Dessert</option>
-          </select>
+            <select class="gestion-input" name="nouvelle_categorie">
+                <option value="plats" <?= $plat['categorie'] === 'plats' ? 'selected' : '' ?>>Plat</option>
+                <option value="tartes_flambees" <?= $plat['categorie'] === 'tartes_flambees' ? 'selected' : '' ?>>Tarte flambée</option>
+                <option value="desserts" <?= $plat['categorie'] === 'desserts' ? 'selected' : '' ?>>Dessert</option>
+            </select>
         </div>
 
         <div class="colonne">
-          <input class="gestion-input" type="number" name="nouvel_ordre" value="<?= (int)$plat['ordre'] ?>" style="width:60px;">
-          <input type="hidden" name="id" value="<?= $plat['id'] ?>">
+            <input class="gestion-input" type="number" name="nouvel_ordre" value="<?= (int)$plat['ordre'] ?>" style="width:60px;">
+            <input type="hidden" name="id" value="<?= $plat['id'] ?>">
         </div>
 
         <div class="colonne">

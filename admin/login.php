@@ -1,7 +1,7 @@
 <?php
 require_once(__DIR__ . '/../functions/auth_functions.php');
-require_once("../includes/db.php");
-require_once("../config/config.php");
+require_once(__DIR__ . "/../includes/db.php");
+require_once(__DIR__ . "/../config/config.php");
 
 session_start();
 if (!empty($_SESSION['admin'])) {
@@ -23,7 +23,7 @@ $error = isset($_GET['error']) ? "Identifiants incorrects." : "";
 </head>
 <body>
   
- <?php  require_once("../includes/header.php"); ?>
+ <?php  require_once(__DIR__ . "/../includes/header.php"); ?>
 
   <main id="login-page">
   <h1>Connexion admin</h1>
@@ -35,7 +35,7 @@ $error = isset($_GET['error']) ? "Identifiants incorrects." : "";
   </form>
   </main>
 
-  <?php require_once("../includes/footer.php");?>
+  <?php require_once(__DIR__ . "/../includes/footer.php");?>
   
   <script src="../assets/js/global.js"></script>
 </body>

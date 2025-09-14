@@ -1,8 +1,8 @@
 <?php
-require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/db.php");
-require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/get_menus_du_jour.php"); 
-require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/get_suggestions.php"); 
-require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/get_carte.php"); 
+require_once(__DIR__ . "/includes/db.php");
+require_once(__DIR__ . "/includes/get_menus_du_jour.php"); 
+require_once(__DIR__ . "/includes/get_suggestions.php"); 
+require_once(__DIR__ . "/includes/get_carte.php"); 
 $pdo = null;
 ?>
 
@@ -22,7 +22,7 @@ $pdo = null;
   <body>
 
     <!-------------------- header ------------------------------>
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/header.php"); ?>
+    <?php require_once(__DIR__ . "/includes/header.php"); ?>
 
     <main id="carte-et-menus">
       
@@ -216,7 +216,7 @@ $pdo = null;
     </main>
 
     <!-- footer -->
-    <?php require_once($_SERVER['DOCUMENT_ROOT'] . "/includes/footer.php"); ?> 
+    <?php require_once(__DIR__ . "/includes/footer.php"); ?> 
 
     <script src="/assets/js/global.js"></script>
     <script src="/assets/js/intersectionobserver.js"></script>

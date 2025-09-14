@@ -2,8 +2,8 @@
 require_once(__DIR__ . '/../functions/auth_functions.php');
 auth_checkSession();
 
-require_once("../includes/db.php");
-require_once("../config/config.php");
+require_once(__DIR__ . "/../includes/db.php");
+require_once(__DIR__ . "/../config/config.php");
 
 
 
@@ -34,7 +34,7 @@ try {
 </head>
 <body>
 
- <?php require_once("../includes/header.php");
+ <?php require_once(__DIR__ . "/../includes/header.php");
  ?>
 
   <div class="confirm-display">
@@ -176,7 +176,7 @@ try {
 
   </main>
   
-<?php require_once("../includes/footer.php"); ?>
+<?php require_once(__DIR__ . "/../includes/footer.php"); ?>
 
   
 

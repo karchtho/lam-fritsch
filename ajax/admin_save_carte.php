@@ -1,8 +1,8 @@
 <?php
 require_once(__DIR__ . '/../functions/auth_functions.php');
 auth_checkSessionJson();
-require_once("../includes/db.php");
-require_once("../config/config.php");
+require_once(__DIR__ . "/../includes/db.php");
+require_once(__DIR__ . "/../config/config.php");
 require_once(__DIR__ . '/../functions/error_handler.php');
 
 header('Content-Type: application/json');
