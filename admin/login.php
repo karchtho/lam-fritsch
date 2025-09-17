@@ -23,7 +23,7 @@ $error = isset($_GET['error']) ? "Identifiants incorrects." : "";
 </head>
 <body>
   
- <?php  require_once(__DIR__ . "/../includes/header.php"); ?>
+<?php  require_once(__DIR__ . "/../includes/header.php"); ?>
 
   <main id="login-page">
   <h1>Connexion admin</h1>

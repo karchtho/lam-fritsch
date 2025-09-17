@@ -5,10 +5,10 @@ CREATE DATABASE IF NOT EXISTS restaurant CHARACTER SET utf8mb4 COLLATE utf8mb4_u
 USE restaurant;
 
 -- Création de l'utilisateur pour l'application
-CREATE USER IF NOT EXISTS 'restaurant_app'@'%' IDENTIFIED BY 'RestaurantDB2024Secure';
-CREATE USER IF NOT EXISTS 'restaurant_app'@'localhost' IDENTIFIED BY 'RestaurantDB2024Secure';
-GRANT ALL PRIVILEGES ON restaurant.* TO 'restaurant_app'@'%';
-GRANT ALL PRIVILEGES ON restaurant.* TO 'restaurant_app'@'localhost';
+-- CREATE USER IF NOT EXISTS 'restaurant'@'%' IDENTIFIED BY 'RestaurantDB2024Secure';
+CREATE USER IF NOT EXISTS 'restaurant'@'localhost' IDENTIFIED BY '1357';
+-- GRANT ALL PRIVILEGES ON restaurant.* TO 'restaurant'@'%';
+GRANT ALL PRIVILEGES ON restaurant.* TO 'restaurant'@'localhost';
 FLUSH PRIVILEGES;
 
 drop table if exists entrees;
